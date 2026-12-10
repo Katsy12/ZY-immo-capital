@@ -102,16 +102,26 @@
       if (a.googleAnalyticsId) window.gtag('config', a.googleAnalyticsId, { anonymize_ip: true });
       if (a.googleAdsId) window.gtag('config', a.googleAdsId);
     }
+    if (a.clarityId && !window.clarity) {
+      (function (c, l, r, t, y) {
+        c[r] = c[r] || function () { (c[r].q = c[r].q || []).push(arguments); };
+        t = l.createElement('script'); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(y);
+        l.head.appendChild(t);
+      })(window, doc, 'clarity', 'script', a.clarityId);
+      window.clarity('consent');
+    }
   }
-  function track(label) {
+  function track(label, ev, params) {
     var a = DATA.analytics || {};
+    if (window.gtag && a.googleAnalyticsId && ev) window.gtag('event', ev, params || {});
+    if (window.clarity && ev) window.clarity('event', ev);
     if (window.gtag && a.googleAdsId && label) window.gtag('event', 'conversion', { send_to: a.googleAdsId + '/' + label });
   }
   doc.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('a[href*="t.me/"]');
-    if (t) track((DATA.analytics || {}).googleAdsTelegramLabel);
+    if (t) track((DATA.analytics || {}).googleAdsTelegramLabel, 'contact_telegram');
     var c = e.target.closest && e.target.closest('a[href*="calendly.com"]');
-    if (c) track((DATA.analytics || {}).googleAdsBookingLabel);
+    if (c) track((DATA.analytics || {}).googleAdsBookingLabel, 'book_consultation');
   });
   var consent = store.get('zy_consent');
   if (consent === 'analytics') loadAnalytics();
@@ -259,7 +269,7 @@
         // awaits activation; the enquiry is stored and forwarded once activated, so it counts as received.
         // Only an explicit validation-type error (Formspree style "errors") is treated as a failure.
         if (r && Array.isArray(r.errors) && r.errors.length) throw new Error('rejected');
-        track((DATA.analytics || {}).googleAdsFormLabel);
+        track((DATA.analytics || {}).googleAdsFormLabel, 'generate_lead', { form_type: (form.querySelector('[name="form"]') || {}).value || 'contact' });
         var S = T.success || {};
         showResult(form, '<div class="result-mark">' + checkSvg + '</div><h3>' + esc(S.title) + '</h3><p>' + esc(S.text) + '</p>');
       }).catch(function () {

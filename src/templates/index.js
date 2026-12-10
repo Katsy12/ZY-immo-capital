@@ -279,7 +279,7 @@ function cookieBanner(ctx) {
 
 function clientData(ctx) {
   const { cfg, c } = ctx;
-  const showBanner = cfg.cookieBanner === 'always' || ctx.preview || !!(cfg.analytics.plausibleDomain || cfg.analytics.googleAnalyticsId || cfg.analytics.googleAdsId);
+  const showBanner = cfg.cookieBanner === 'always' || ctx.preview || !!(cfg.analytics.plausibleDomain || cfg.analytics.googleAnalyticsId || cfg.analytics.googleAdsId || cfg.analytics.clarityId);
   const data = {
     lang: ctx.lang, endpoint: cfg.formEndpoint, email: cfg.contact.email,
     analytics: cfg.analytics, cookieBanner: showBanner, turnstile: !!cfg.turnstileSiteKey,
