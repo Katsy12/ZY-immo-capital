@@ -43,7 +43,7 @@ module.exports = {
   // Optional analytics. Loaded ONLY after the visitor accepts analytics cookies.
   analytics: {
     plausibleDomain: '', // e.g. 'zyimmo.com' (cookieless, recommended)
-    googleAnalyticsId: '', // e.g. 'G-XXXXXXX'
+    googleAnalyticsId: 'G-Z81CYKGBZF', // e.g. 'G-XXXXXXX'
     clarityId: '',         // Microsoft Clarity project ID, e.g. 'abc123xyz'
     // Google Ads conversion tracking (loaded only after consent):
     googleAdsId: '',            // e.g. 'AW-123456789'
