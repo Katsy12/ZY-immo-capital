@@ -110,6 +110,8 @@
   doc.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('a[href*="t.me/"]');
     if (t) track((DATA.analytics || {}).googleAdsTelegramLabel);
+    var c = e.target.closest && e.target.closest('a[href*="calendly.com"]');
+    if (c) track((DATA.analytics || {}).googleAdsBookingLabel);
   });
   var consent = store.get('zy_consent');
   if (consent === 'analytics') loadAnalytics();
