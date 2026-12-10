@@ -433,7 +433,7 @@ module.exports = {
     lead: `Короткие практичные заметки о бизнесе и жизни на Кипре. Только общая информация, не юридическая и не налоговая консультация.`,
     articles: [
       {
-        slug: `why-cyprus-banks-refuse-accounts`, date: `2026-12-10`, read: 6, cta: true,
+        slug: `why-cyprus-banks-refuse-accounts`, metaTitle: `Почему кипрский банк отказывает в счёте: 7 причин`, date: `2026-12-10`, read: 6, cta: true,
         title: `Почему кипрский банк отказывает в счёте: 7 причин и как их избежать`,
         desc: `На что на самом деле смотрит комплаенс, семь причин, которые мы видим чаще всего, и что делать, если отказ уже пришёл.`,
         body: [
@@ -479,7 +479,7 @@ module.exports = {
         ],
       },
       {
-        slug: `temporary-or-permanent-residence-cyprus`, date: `2026-12-03`, read: 3,
+        slug: `temporary-or-permanent-residence-cyprus`, metaTitle: `ВНЖ или ПМЖ на Кипре: что прояснить в первую очередь`, date: `2026-12-03`, read: 3,
         title: `ВНЖ или ПМЖ на Кипре: что стоит прояснить в первую очередь`,
         desc: `Спокойный подход к планированию проживания и вопросы, которые стоит обсудить с юридическим партнёром.`,
         body: [
@@ -496,7 +496,7 @@ module.exports = {
         ],
       },
       {
-        slug: `corporate-bank-account-cyprus-preparation`, date: `2026-12-05`, read: 3,
+        slug: `corporate-bank-account-cyprus-preparation`, metaTitle: `Корпоративный счёт на Кипре: как подготовить заявку`, date: `2026-12-05`, read: 3,
         title: `Корпоративный счёт на Кипре: как подготовить сильную заявку`,
         desc: `На что обычно смотрят банки и почему ясное, согласованное досье помогает.`,
         body: [

@@ -433,7 +433,7 @@ module.exports = {
     lead: `Kurze, praxisnahe Beiträge zu Geschäft und Leben auf Zypern. Allgemeine Informationen, keine Rechts- oder Steuerberatung.`,
     articles: [
       {
-        slug: `why-cyprus-banks-refuse-accounts`, date: `2026-12-10`, read: 6, cta: true,
+        slug: `why-cyprus-banks-refuse-accounts`, metaTitle: `Warum zyprische Banken Konten ablehnen: 7 Gründe`, date: `2026-12-10`, read: 6, cta: true,
         title: `Warum zyprische Banken Konten ablehnen: 7 Gründe und wie Sie sie vermeiden`,
         desc: `Worauf die Compliance wirklich achtet, die sieben Gründe, die wir am häufigsten sehen, und was Sie nach einer Ablehnung tun können.`,
         body: [
@@ -479,7 +479,7 @@ module.exports = {
         ],
       },
       {
-        slug: `temporary-or-permanent-residence-cyprus`, date: `2026-12-03`, read: 3,
+        slug: `temporary-or-permanent-residence-cyprus`, metaTitle: `Befristeter oder dauerhafter Aufenthalt in Zypern`, date: `2026-12-03`, read: 3,
         title: `Befristeter oder dauerhafter Aufenthalt auf Zypern: Was Sie zuerst klären sollten`,
         desc: `Ein ruhiger Ansatz für die Aufenthaltsplanung und Fragen für Ihren Rechtspartner.`,
         body: [
@@ -496,7 +496,7 @@ module.exports = {
         ],
       },
       {
-        slug: `corporate-bank-account-cyprus-preparation`, date: `2026-12-05`, read: 3,
+        slug: `corporate-bank-account-cyprus-preparation`, metaTitle: `Geschäftskonto auf Zypern: den Antrag richtig vorbereiten`, date: `2026-12-05`, read: 3,
         title: `Geschäftskonto auf Zypern: So bereiten Sie einen überzeugenden Antrag vor`,
         desc: `Worauf Banken typischerweise achten und warum eine klare, stimmige Akte hilft.`,
         body: [

@@ -529,7 +529,7 @@ ${noteBox(ctx, s.docs.note)}
   if (s.cities) {
     sections.push(`<section class="section bg-white" aria-labelledby="cities-title"><div class="container">
 <div class="section-head"><h2 id="cities-title">${s.cities.title}</h2><p>${s.cities.intro}</p></div>
-<ul class="scope">${s.cities.items.map((x) => `<li class="reveal"><h3>${x.t}</h3><p>${x.d}</p></li>`).join('')}</ul>
+<ul class="scope scope-4">${s.cities.items.map((x) => `<li class="reveal"><h3>${x.t}</h3><p>${x.d}</p></li>`).join('')}</ul>
 </div></section>`);
   }
 
@@ -594,15 +594,18 @@ function fmtDate(lang, iso) {
 
 function insightsIndex(ctx) {
   const { c, lang, url } = ctx; const p = c.insights; const u = c.ui;
-  const list = [...p.articles].sort((x, y) => (y.date > x.date ? 1 : -1)).map((a) => `<article class="post reveal">
-<p class="post-meta"><time datetime="${a.date}">${fmtDate(lang, a.date)}</time><span aria-hidden="true">·</span>${a.read} ${u.minRead}</p>
+  const sorted = [...p.articles].sort((x, y) => (y.date > x.date ? 1 : (y.date < x.date ? -1 : 0)));
+  const used = Object.keys(u.topics).filter((t) => sorted.some((a) => a.topic === t));
+  const filters = used.length > 1 ? `<div class="topic-filter" role="group" aria-label="${u.insights}"><button type="button" class="chip is-on" data-topic="">${u.allTopics}</button>${used.map((t) => `<button type="button" class="chip" data-topic="${t}">${u.topics[t]}</button>`).join('')}</div>` : '';
+  const list = sorted.map((a) => `<article class="post reveal"${a.topic ? ` data-topic="${a.topic}"` : ''}>
+${a.topic ? `<p class="post-topic">${u.topics[a.topic]}</p>` : ''}<p class="post-meta"><time datetime="${a.date}">${fmtDate(lang, a.date)}</time><span aria-hidden="true">·</span>${a.read} ${u.minRead}</p>
 <h2><a class="card-link" href="${url(lang, `insights/${a.slug}/`)}">${a.title}</a></h2>
 <p>${a.desc}</p>
 <span class="more" aria-hidden="true">${u.readArticle}${I.ui.arrow}</span>
 </article>`).join('');
   const body = `
 ${pageHero(ctx, { trail: [{ name: u.insights, path: 'insights/' }], title: p.h1, lead: p.lead })}
-<section class="section bg-ivory"><div class="container"><div class="posts">${list}</div></div></section>
+<section class="section bg-ivory"><div class="container">${filters}<div class="posts">${list}</div></div></section>
 ${finalCta(ctx)}`;
   return layout(ctx, { meta: p.meta, body, key: 'insights' });
 }

@@ -109,7 +109,7 @@ module.exports = {
       honest: [`Гарантированный ВНЖ. Решение принимают компетентные органы.`, `«Второй паспорт». ВНЖ не гражданство и не паспорт.`, `Сроки до дня. Их устанавливают органы, юрист назовёт актуальные.`],
       faq: [
         { q: `Вы даёте иммиграционные консультации?`, a: `Нет. Оценку оснований, консультации и подачу делают независимые квалифицированные юристы. Мы координируем весь процесс.` },
-        { q: `Можно ли оформить ВНЖ сотрудникам?`, a: `Для некоторых категорий компаний с иностранным участием это возможно. Условия проверяет юрист в вашем конкретном случае.` },
+        { q: `Можно ли оформить ВНЖ сотрудникам?`, a: `Компании, зарегистрированные в Business Support Centre, могут оформлять ключевых сотрудников из-за пределов ЕС по ускоренной процедуре. С 1 декабря 2026 года право на регистрацию зависит от сферы деятельности компании и её реальной работы на Кипре. Условия в вашем случае проверяет юрист.` },
         { q: `Мне нужно покупать недвижимость?`, a: `Не обязательно. Покупка сама по себе не даёт ВНЖ. Аренда часто разумнее на первом этапе.` },
         { q: `Сколько это стоит?`, a: `Первый разбор платный. Стоимость пакета называем после него, отдельно от услуг юристов и пошлин.` },
       ],
@@ -226,7 +226,7 @@ module.exports = {
       honest: [`A guaranteed permit. The competent authorities decide.`, `A "second passport". Residence is not citizenship.`, `Exact timelines. Authorities set them; your lawyer gives current estimates.`],
       faq: [
         { q: `Do you give immigration advice?`, a: `No. Independent qualified lawyers assess eligibility, advise and file. We coordinate the whole process.` },
-        { q: `Can staff get residence too?`, a: `For some categories of companies with foreign ownership this is possible. A lawyer checks the conditions in your case.` },
+        { q: `Can staff get residence too?`, a: `Companies registered with the Business Support Centre can use a faster route for key staff from outside the EU. Since 1 December 2026 eligibility depends on the company's sector and real activity in Cyprus. A lawyer checks the conditions in your case.` },
         { q: `Do I need to buy property?`, a: `Not necessarily. Buying property doesn't grant residence on its own, and renting is often smarter at first.` },
         { q: `What does it cost?`, a: `The first review is paid. The package is quoted after it, separately from legal fees and official charges.` },
       ],

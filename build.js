@@ -39,6 +39,18 @@ for (const l of cfg.languages) {
 }
 if (problems) { console.error(`\n${problems} content structure problem(s). Fix them so all languages match.`); process.exit(1); }
 
+/* ---------- editorial hub: articles written natively per language (bodies may differ in structure) ---------- */
+const hub = require('./src/content/articles/index.js');
+for (const l of cfg.languages) {
+  all[l].insights.articles.forEach((a) => { if (!a.topic && hub.topics[a.slug]) a.topic = hub.topics[a.slug]; });
+  all[l].insights.articles.push(...(hub.articles[l] || []));
+}
+for (const l of cfg.languages) {
+  const ref = all[cfg.defaultLanguage].insights.articles.map((a) => a.slug).join();
+  if (all[l].insights.articles.map((a) => a.slug).join() !== ref) { console.error(`[${l}] hub article slugs/order differ from ${cfg.defaultLanguage}`); process.exit(1); }
+  for (const a of all[l].insights.articles) for (const k of ['slug', 'date', 'title', 'desc', 'body']) if (!a[k]) { console.error(`[${l}] article ${a.slug} missing ${k}`); process.exit(1); }
+}
+
 /* ---------- routes ---------- */
 function routes(c) {
   const r = [{ key: 'home', path: '' }, { key: 'services', path: 'services/' }];

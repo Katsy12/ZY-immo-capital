@@ -433,7 +433,7 @@ module.exports = {
     lead: `Short, practical notes on doing business and living in Cyprus. General information only, not legal or tax advice.`,
     articles: [
       {
-        slug: `why-cyprus-banks-refuse-accounts`, date: `2026-12-10`, read: 6, cta: true,
+        slug: `why-cyprus-banks-refuse-accounts`, metaTitle: `Why Cyprus Banks Refuse Accounts: 7 Reasons`, date: `2026-12-10`, read: 6, cta: true,
         title: `Why Cyprus banks refuse accounts: 7 reasons and how to avoid them`,
         desc: `What compliance really looks at, the seven reasons we see most often, and what to do if you've already been turned down.`,
         body: [
@@ -479,7 +479,7 @@ module.exports = {
         ],
       },
       {
-        slug: `temporary-or-permanent-residence-cyprus`, date: `2026-12-03`, read: 3,
+        slug: `temporary-or-permanent-residence-cyprus`, metaTitle: `Temporary or Permanent Residence in Cyprus: What to Clarify`, date: `2026-12-03`, read: 3,
         title: `Temporary or permanent residence in Cyprus: questions to clarify first`,
         desc: `A calm way to approach residence planning, and what to discuss with your legal partner.`,
         body: [
@@ -496,9 +496,9 @@ module.exports = {
         ],
       },
       {
-        slug: `corporate-bank-account-cyprus-preparation`, date: `2026-12-05`, read: 3,
+        slug: `corporate-bank-account-cyprus-preparation`, metaTitle: `Cyprus Corporate Bank Account: Preparing a Strong Application`, date: `2026-12-05`, read: 3,
         title: `Corporate bank accounts in Cyprus: how to prepare a strong application`,
-        desc: `What banks typically look at, and how a clear, consistent file helps.`,
+        desc: `What Cyprus banks typically look at in a corporate account application, and why a clear, consistent file speeds things up.`,
         body: [
           `Opening a corporate account is a compliance decision made by the bank. Nobody can guarantee it. What you can do is make the bank's review straightforward.`,
           `<h2>Tell a consistent story</h2>`,

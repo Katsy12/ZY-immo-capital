@@ -84,6 +84,15 @@
     setTimeout(function () { reveals.forEach(function (el) { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in'); }); }, 1200);
   }
 
+  /* ---------- insights topic filter ---------- */
+  var tf = doc.querySelector('.topic-filter');
+  if (tf) tf.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-topic]'); if (!b) return;
+    var t = b.getAttribute('data-topic');
+    tf.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('is-on', c === b); c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+    doc.querySelectorAll('.posts .post').forEach(function (p) { p.hidden = !!t && p.getAttribute('data-topic') !== t; if (!p.hidden) p.classList.add('in'); });
+  });
+
   /* ---------- cookie consent ---------- */
   var banner = doc.querySelector('[data-cookie]');
   function loadAnalytics() {
