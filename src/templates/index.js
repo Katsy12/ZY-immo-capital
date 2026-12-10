@@ -559,7 +559,7 @@ function fmtDate(lang, iso) {
 
 function insightsIndex(ctx) {
   const { c, lang, url } = ctx; const p = c.insights; const u = c.ui;
-  const list = p.articles.map((a) => `<article class="post reveal">
+  const list = [...p.articles].sort((x, y) => (y.date > x.date ? 1 : -1)).map((a) => `<article class="post reveal">
 <p class="post-meta"><time datetime="${a.date}">${fmtDate(lang, a.date)}</time><span aria-hidden="true">·</span>${a.read} ${u.minRead}</p>
 <h2><a class="card-link" href="${url(lang, `insights/${a.slug}/`)}">${a.title}</a></h2>
 <p>${a.desc}</p>
@@ -570,6 +570,12 @@ ${pageHero(ctx, { trail: [{ name: u.insights, path: 'insights/' }], title: p.h1,
 <section class="section bg-ivory"><div class="container"><div class="posts">${list}</div></div></section>
 ${finalCta(ctx)}`;
   return layout(ctx, { meta: p.meta, body, key: 'insights' });
+}
+
+function articleCta(ctx) {
+  const { c, lang, url, cfg } = ctx; const k = c.ui.articleCta;
+  const cal = cfg.contact.calendly ? `<a class="btn btn-ghost" href="${esc(cfg.contact.calendly)}" target="_blank" rel="noopener">${c.ui.bookCall}${I.ui.arrow}</a>` : '';
+  return `<aside class="article-cta"><h2>${k.title}</h2><p>${k.text}</p><div class="btn-row"><a class="btn btn-primary" href="${url(lang, 'contact/')}">${k.button}${I.ui.arrow}</a>${cal}</div></aside>`;
 }
 
 function article(ctx, a) {
@@ -590,6 +596,7 @@ ${breadcrumbs(ctx, [{ name: u.insights, path: 'insights/' }, { name: a.title, pa
 </div></header>
 <div class="section-tight"><div class="container narrow prose">
 ${a.body.map((b) => (b.startsWith('<h2') ? b : `<p>${b}</p>`)).join('\n')}
+${a.cta ? articleCta(ctx) : ''}
 <p class="back"><a class="link-arrow" href="${url(lang, 'insights/')}">${u.backToInsights}${I.ui.arrow}</a></p>
 </div></div>
 </article>

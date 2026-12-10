@@ -491,3 +491,6 @@ main:focus{outline:none}
 .book-note{font-size:.84rem;color:var(--muted);margin-top:.7rem;max-width:36em}
 .contact-aside .book{margin-top:0}
 .final-btns{justify-content:center}
+.article-cta{margin:3rem 0 2.4rem;padding:34px 36px;background:var(--ivory,#f6f4ef);border-left:3px solid var(--gold)}.article-cta h2{margin:0 0 .6em!important;font-size:clamp(1.4rem,2.2vw,1.75rem)!important}.article-cta p{margin-bottom:0}.article-cta .btn-row{margin-top:1.6rem}@media(max-width:600px){.article-cta{padding:26px 22px}.article-cta .btn{width:100%;justify-content:center}}
+.prose .article-cta a.btn{text-decoration:none}.prose .article-cta a.btn-primary{color:var(--on-dark)}
+.posts{gap:0;background:transparent;border:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}.post{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
