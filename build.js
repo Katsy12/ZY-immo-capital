@@ -41,9 +41,18 @@ if (problems) { console.error(`\n${problems} content structure problem(s). Fix t
 
 /* ---------- editorial hub: articles written natively per language (bodies may differ in structure) ---------- */
 const hub = require('./src/content/articles/index.js');
+// Scheduled publishing: an article dated after the build date stays out of the site until a later build.
+const PUBLISH_DATE = process.env.PUBLISH_DATE || new Date().toISOString().slice(0, 10);
 for (const l of cfg.languages) {
   all[l].insights.articles.forEach((a) => { if (!a.topic && hub.topics[a.slug]) a.topic = hub.topics[a.slug]; });
-  all[l].insights.articles.push(...(hub.articles[l] || []));
+  all[l].insights.articles.push(...(hub.articles[l] || []).filter((a) => a.date <= PUBLISH_DATE));
+}
+// Links to articles that aren't published yet become plain text, so nothing points at a missing page.
+{
+  const live = new Set(all[cfg.defaultLanguage].insights.articles.map((a) => a.slug));
+  for (const l of cfg.languages) for (const a of all[l].insights.articles) {
+    a.body = a.body.map((b) => b.replace(/<a href="\.\.\/([a-z0-9-]+)\/">([\s\S]*?)<\/a>/g, (m, slug, txt) => (live.has(slug) ? m : txt)));
+  }
 }
 for (const l of cfg.languages) {
   const ref = all[cfg.defaultLanguage].insights.articles.map((a) => a.slug).join();

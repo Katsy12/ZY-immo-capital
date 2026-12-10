@@ -1,7 +1,7 @@
 /* Charge 1, Deutsch. Quellen geprüft am 10. Dezember 2026. */
 module.exports = [
   {
-    slug: `cyprus-tax-reform-2026-business-owners`, date: `2026-12-10`, read: 6, cta: true, topic: `tax`,
+    slug: `cyprus-tax-reform-2026-business-owners`, date: `2026-12-17`, read: 6, cta: true, topic: `tax`,
     metaTitle: `Steuerreform Zypern 2026: Was sich für Unternehmer ändert`,
     title: `Steuerreform Zypern 2026: Was sich für Unternehmer ändert`,
     desc: `15% Körperschaftsteuer, 5% auf Dividenden, keine fiktive Ausschüttung, keine Stempelsteuer: Was die Reform 2026 für Inhaber zyprischer Firmen bedeutet.`,
@@ -37,7 +37,7 @@ module.exports = [
     ],
   },
   {
-    slug: `cyprus-tax-residency-60-day-rule`, date: `2026-12-10`, read: 6, cta: true, topic: `tax`,
+    slug: `cyprus-tax-residency-60-day-rule`, date: `2026-12-24`, read: 6, cta: true, topic: `tax`,
     metaTitle: `Steuerwohnsitz Zypern: 183-Tage- und 60-Tage-Regel`,
     title: `Steuerwohnsitz in Zypern: die 183-Tage- und die 60-Tage-Regel`,
     desc: `Wie Sie in Zypern steuerlich ansässig werden, was sich 2026 an der 60-Tage-Regel geändert hat und wie der Non-Dom-Status funktioniert. Mit Quellen.`,
@@ -108,7 +108,7 @@ module.exports = [
     ],
   },
   {
-    slug: `property-due-diligence-cyprus`, date: `2026-12-10`, read: 6, cta: true, topic: `property`,
+    slug: `property-due-diligence-cyprus`, date: `2027-01-07`, read: 6, cta: true, topic: `property`,
     metaTitle: `Immobilienkauf in Zypern: Checkliste für die Prüfung`,
     title: `Immobilie in Zypern kaufen: Was Sie vor der Anzahlung prüfen sollten`,
     desc: `Grundbuchtitel, Belastungen, Genehmigungen, die Sechsmonatsfrist für den Kaufvertrag und die Erlaubnis für Käufer aus Drittstaaten: die Prüfungen vor dem Kauf.`,
@@ -140,7 +140,7 @@ module.exports = [
     ],
   },
   {
-    slug: `cyprus-company-formation-cost`, date: `2026-12-10`, read: 5, cta: true, topic: `company`,
+    slug: `cyprus-company-formation-cost`, date: `2026-12-31`, read: 5, cta: true, topic: `company`,
     metaTitle: `Firmengründung Zypern 2026: Was kostet eine Ltd wirklich?`,
     title: `Was kostet die Gründung einer Firma auf Zypern wirklich?`,
     desc: `Amtliche Gebühren des Handelsregisters, was abgeschafft wurde und welche laufenden Kosten selten vorab genannt werden. So planen Sie das Budget realistisch.`,

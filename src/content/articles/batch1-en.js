@@ -1,7 +1,7 @@
 /* Batch 1, English. Sources checked 10 December 2026. */
 module.exports = [
   {
-    slug: `cyprus-tax-reform-2026-business-owners`, date: `2026-12-10`, read: 6, cta: true, topic: `tax`,
+    slug: `cyprus-tax-reform-2026-business-owners`, date: `2026-12-17`, read: 6, cta: true, topic: `tax`,
     metaTitle: `Cyprus Tax Reform 2026: What Changed for Business Owners`,
     title: `Cyprus tax reform 2026: what changed for business owners`,
     desc: `Corporate tax at 15%, dividends at 5%, no more deemed distribution, no stamp duty. What the 2026 reform means if you own a Cyprus company.`,
@@ -37,7 +37,7 @@ module.exports = [
     ],
   },
   {
-    slug: `cyprus-tax-residency-60-day-rule`, date: `2026-12-10`, read: 6, cta: true, topic: `tax`,
+    slug: `cyprus-tax-residency-60-day-rule`, date: `2026-12-24`, read: 6, cta: true, topic: `tax`,
     metaTitle: `Cyprus Tax Residency: the 183-Day and 60-Day Rules`,
     title: `Cyprus tax residency: the 183-day and 60-day rules explained`,
     desc: `How individuals become Cyprus tax resident, what changed in the 60-day rule from 2026, and how non-dom status works. Plain language, with sources.`,
@@ -108,7 +108,7 @@ module.exports = [
     ],
   },
   {
-    slug: `property-due-diligence-cyprus`, date: `2026-12-10`, read: 6, cta: true, topic: `property`,
+    slug: `property-due-diligence-cyprus`, date: `2027-01-07`, read: 6, cta: true, topic: `property`,
     metaTitle: `Buying Property in Cyprus: a Due Diligence Checklist`,
     title: `Buying property in Cyprus: what to check before you pay a deposit`,
     desc: `Title deed, encumbrances, permits, the six-month contract deposit and the permit for non-EU buyers. The checks to run before you pay for property in Cyprus.`,
@@ -140,7 +140,7 @@ module.exports = [
     ],
   },
   {
-    slug: `cyprus-company-formation-cost`, date: `2026-12-10`, read: 5, cta: true, topic: `company`,
+    slug: `cyprus-company-formation-cost`, date: `2026-12-31`, read: 5, cta: true, topic: `company`,
     metaTitle: `Cyprus Company Formation Cost in 2026: Fees Explained`,
     title: `How much does it cost to set up a company in Cyprus?`,
     desc: `Official Registrar fees, what has been abolished and the running costs nobody mentions upfront. A realistic way to budget for a Cyprus company in 2026.`,
