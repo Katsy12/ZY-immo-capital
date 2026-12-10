@@ -34,14 +34,15 @@ function heroArt() {
     [336, 404, 28, 26], [368, 382, 12, 48], [384, 398, 34, 32],
   ];
   const t = towers.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('');
+  let k = 0;
   const win = towers.filter(([, , , h]) => h > 70).map(([x, y, w, h]) => {
-    let s = ''; for (let yy = y + 10; yy < y + h - 6; yy += 9) s += `<path d="M${x + 3} ${yy}h${w - 6}"/>`; return s;
+    let s = ''; for (let yy = y + 10; yy < y + h - 6; yy += 9) { k++; s += `<path d="M${x + 3} ${yy}h${w - 6}"${k % 4 === 0 ? ` class="tw" style="animation-delay:-${(k * 1.7) % 9}s"` : ''}/>`; } return s;
   }).join('');
   let sea = '';
   for (let i = 0; i < 16; i++) {
     const y = 440 + i * i * 0.8 + i * 6; const op = (0.55 - i * 0.03).toFixed(2);
     const x1 = 70 + ((i * 37) % 60); const x2 = 450 - ((i * 53) % 70);
-    sea += `<path d="M${x1} ${y.toFixed(1)}H${x2}" stroke-opacity="${op}"/>`;
+    sea += `<path class="h-wave" style="animation-duration:${(7 + (i % 5) * 1.3).toFixed(1)}s;animation-delay:-${(i * 0.9).toFixed(1)}s" d="M${x1} ${y.toFixed(1)}H${x2}" stroke-opacity="${op}"/>`;
   }
   return `<svg class="hero-art" viewBox="0 0 520 640" role="img" aria-hidden="true" focusable="false">
 <defs>
@@ -51,14 +52,16 @@ function heroArt() {
 </defs>
 <path d="M60 640V260a200 200 0 0 1 400 0v380z" fill="url(#hSky)"/>
 <g clip-path="url(#hArch)">
-<circle cx="338" cy="292" r="120" fill="url(#hSun)"/>
-<circle cx="338" cy="292" r="44" stroke="#B39A70" stroke-opacity=".8" fill="none"/>
+<g class="h-sun"><circle class="h-glow" cx="338" cy="292" r="120" fill="url(#hSun)"/>
+<circle cx="338" cy="292" r="44" stroke="#B39A70" stroke-opacity=".8" fill="none"/></g>
 <g fill="#16243a" stroke="#B39A70" stroke-width=".8" stroke-opacity=".9">${t}</g>
 <g stroke="#B39A70" stroke-width=".5" stroke-opacity=".35">${win}</g>
 <path d="M60 430H460" stroke="#B39A70" stroke-opacity=".9"/>
 <g stroke="#B39A70" stroke-width=".8">${sea}</g>
+<g class="h-boat" stroke="#B39A70" fill="none" stroke-linejoin="round"><path d="M0 0h34l-5 6H5z" fill="#16243a" stroke-width=".9"/><path d="M15 -1V-30L30 -3z" stroke-width=".8" fill="#B39A70" fill-opacity=".12"/><path d="M13 -4L4 -3L13 -22z" stroke-width=".7"/><path d="M2 11h30M8 15h18" stroke-opacity=".35" stroke-width=".6"/></g>
 </g>
 <path d="M60 640V260a200 200 0 0 1 400 0v380" fill="none" stroke="#B39A70" stroke-width="1.2"/>
+<path class="h-trace" pathLength="1000" d="M60 640V260a200 200 0 0 1 400 0v380" fill="none" stroke="#E6D3AE" stroke-width="1.6" stroke-linecap="round"/>
 <path d="M36 640V260a224 224 0 0 1 448 0v380" fill="none" stroke="#B39A70" stroke-opacity=".35"/>
 </svg>`;
 }

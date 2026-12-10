@@ -359,6 +359,15 @@ function organizationLd(ctx) {
   };
 }
 
+function heroDust() {
+  let d = '';
+  for (let i = 0; i < 18; i++) {
+    const left = (i * 53 + 7) % 100; const size = 1.5 + (i % 3) * 0.8; const dur = 16 + (i * 7) % 14; const delay = (i * 2.3) % dur;
+    d += `<span style="left:${left}%;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:-${delay.toFixed(1)}s"></span>`;
+  }
+  return `<div class="hero-dust" aria-hidden="true">${d}</div>`;
+}
+
 function home(ctx) {
   const { c, lang, url, cfg } = ctx; const h = c.home; const u = c.ui;
   ctx.jsonld.push(organizationLd(ctx), {
@@ -371,6 +380,7 @@ function home(ctx) {
   const cards = svcSlugs(c).map((s) => serviceCard(ctx, s, c.services[s])).join('');
   const body = `
 <section class="hero">
+${heroDust()}
 <div class="container hero-grid">
 <div class="hero-text">
 <p class="kicker kicker-light">${h.hero.kicker}</p>
