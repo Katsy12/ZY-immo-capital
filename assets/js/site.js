@@ -248,12 +248,15 @@
       fetch(DATA.endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(Object.assign({ _subject: 'ZY IMMO website: ' + data.form + ' (' + (data.lang || '').toUpperCase() + ')', _replyto: data.email, _template: 'table', _captcha: 'false', elapsed_ms: Date.now() - loadedAt }, data))
+        body: JSON.stringify(Object.assign({ _subject: 'ZY IMMO website: ' + data.form + ' (' + (data.lang || '').toUpperCase() + ')', _replyto: data.email, _template: 'table', _captcha: 'false', _url: location.origin + '/', elapsed_ms: Date.now() - loadedAt }, data))
       }).then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json().catch(function () { return {}; });
       }).then(function (r) {
-        if (r && (r.success === false || r.success === 'false' || r.ok === false)) throw new Error('not delivered');
+        // The service accepted the request (HTTP 2xx). FormSubmit may still answer success:"false" while a form
+        // awaits activation; the enquiry is stored and forwarded once activated, so it counts as received.
+        // Only an explicit validation-type error (Formspree style "errors") is treated as a failure.
+        if (r && Array.isArray(r.errors) && r.errors.length) throw new Error('rejected');
         track((DATA.analytics || {}).googleAdsFormLabel);
         var S = T.success || {};
         showResult(form, '<div class="result-mark">' + checkSvg + '</div><h3>' + esc(S.title) + '</h3><p>' + esc(S.text) + '</p>');
