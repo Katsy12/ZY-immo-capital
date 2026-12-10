@@ -92,14 +92,25 @@
       var s = doc.createElement('script'); s.id = 'pl-script'; s.defer = true;
       s.setAttribute('data-domain', a.plausibleDomain); s.src = 'https://plausible.io/js/script.js'; doc.head.appendChild(s);
     }
-    if (a.googleAnalyticsId && !doc.getElementById('ga-script')) {
+    var gid = a.googleAnalyticsId || a.googleAdsId;
+    if (gid && !doc.getElementById('ga-script')) {
       var g = doc.createElement('script'); g.id = 'ga-script'; g.async = true;
-      g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(a.googleAnalyticsId); doc.head.appendChild(g);
+      g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gid); doc.head.appendChild(g);
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
-      window.gtag('js', new Date()); window.gtag('config', a.googleAnalyticsId, { anonymize_ip: true });
+      window.gtag('js', new Date());
+      if (a.googleAnalyticsId) window.gtag('config', a.googleAnalyticsId, { anonymize_ip: true });
+      if (a.googleAdsId) window.gtag('config', a.googleAdsId);
     }
   }
+  function track(label) {
+    var a = DATA.analytics || {};
+    if (window.gtag && a.googleAdsId && label) window.gtag('event', 'conversion', { send_to: a.googleAdsId + '/' + label });
+  }
+  doc.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('a[href*="t.me/"]');
+    if (t) track((DATA.analytics || {}).googleAdsTelegramLabel);
+  });
   var consent = store.get('zy_consent');
   if (consent === 'analytics') loadAnalytics();
   if (banner && DATA.cookieBanner && !consent) banner.hidden = false;
@@ -237,9 +248,13 @@
       fetch(DATA.endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(Object.assign({ _subject: 'ZY IMMO: ' + data.form, _replyto: data.email, elapsed_ms: Date.now() - loadedAt }, data))
+        body: JSON.stringify(Object.assign({ _subject: 'ZY IMMO website: ' + data.form + ' (' + (data.lang || '').toUpperCase() + ')', _replyto: data.email, _template: 'table', _captcha: 'false', elapsed_ms: Date.now() - loadedAt }, data))
       }).then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json().catch(function () { return {}; });
+      }).then(function (r) {
+        if (r && (r.success === false || r.success === 'false' || r.ok === false)) throw new Error('not delivered');
+        track((DATA.analytics || {}).googleAdsFormLabel);
         var S = T.success || {};
         showResult(form, '<div class="result-mark">' + checkSvg + '</div><h3>' + esc(S.title) + '</h3><p>' + esc(S.text) + '</p>');
       }).catch(function () {
