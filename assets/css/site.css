@@ -494,3 +494,27 @@ main:focus{outline:none}
 .article-cta{margin:3rem 0 2.4rem;padding:34px 36px;background:var(--ivory,#f6f4ef);border-left:3px solid var(--gold)}.article-cta h2{margin:0 0 .6em!important;font-size:clamp(1.4rem,2.2vw,1.75rem)!important}.article-cta p{margin-bottom:0}.article-cta .btn-row{margin-top:1.6rem}@media(max-width:600px){.article-cta{padding:26px 22px}.article-cta .btn{width:100%;justify-content:center}}
 .prose .article-cta a.btn{text-decoration:none}.prose .article-cta a.btn-primary{color:var(--on-dark)}
 .posts{gap:0;background:transparent;border:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}.post{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* Hero motion: slow, quiet, premium. Disabled automatically for reduced-motion users. */
+.hero::before{content:'';position:absolute;inset:-20%;background:radial-gradient(38% 42% at 72% 38%,rgba(179,154,112,.16),transparent 70%),radial-gradient(45% 50% at 18% 80%,rgba(60,96,140,.35),transparent 70%);animation:heroDrift 26s ease-in-out infinite alternate;pointer-events:none}
+.hero-grid{position:relative;z-index:1}
+@keyframes heroDrift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-4%,3%,0) scale(1.06)}100%{transform:translate3d(3%,-2%,0) scale(1.02)}}
+.hero-dust{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.hero-dust span{position:absolute;bottom:-12px;border-radius:50%;background:#d9c49a;box-shadow:0 0 6px rgba(217,196,154,.8);opacity:0;animation-name:heroDust;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes heroDust{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.55}80%{opacity:.35}100%{transform:translate3d(28px,-760px,0);opacity:0}}
+.hero-art{animation:heroFloat 11s ease-in-out infinite;will-change:transform}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero-art .h-glow{transform-box:fill-box;transform-origin:center;animation:sunBreath 7s ease-in-out infinite}
+@keyframes sunBreath{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.12);opacity:1}}
+.hero-art .h-wave{animation-name:wave;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+@keyframes wave{0%{transform:translateX(-7px)}100%{transform:translateX(7px)}}
+.hero-art .tw{animation:twinkle 9s ease-in-out infinite}
+@keyframes twinkle{0%,100%{stroke-opacity:1}45%{stroke-opacity:1}50%{stroke-opacity:.15;stroke:#f3e3c2}55%{stroke-opacity:1}}
+.hero-art .h-boat{animation:sail 70s linear infinite}
+@keyframes sail{0%{transform:translate(30px,452px)}100%{transform:translate(470px,452px)}}
+.hero-art .h-trace{stroke-dasharray:90 910;stroke-dashoffset:1000;opacity:.9;animation:trace 16s linear infinite;filter:drop-shadow(0 0 3px rgba(230,211,174,.9))}
+@keyframes trace{to{stroke-dashoffset:0}}
+.hero-text>*{animation:heroIn 1s cubic-bezier(.2,.7,.2,1) both}
+.hero-text>*:nth-child(2){animation-delay:.12s}.hero-text>*:nth-child(3){animation-delay:.26s}.hero-text>*:nth-child(4){animation-delay:.4s}
+@keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media print{.hero::before,.hero-dust{display:none}}
