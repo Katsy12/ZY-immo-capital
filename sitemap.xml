@@ -337,6 +337,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/insights/corporate-bank-account-cyprus-preparation/"/>
   </url>
   <url>
+    <loc>https://zyimmo.com/en/insights/residence-through-own-company-cyprus/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/insights/residence-through-own-company-cyprus/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/insights/residence-through-own-company-cyprus/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/insights/residence-through-own-company-cyprus/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/insights/residence-through-own-company-cyprus/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/ru/insights/residence-through-own-company-cyprus/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/insights/residence-through-own-company-cyprus/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/insights/residence-through-own-company-cyprus/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/insights/residence-through-own-company-cyprus/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/insights/residence-through-own-company-cyprus/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/de/insights/residence-through-own-company-cyprus/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/insights/residence-through-own-company-cyprus/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/insights/residence-through-own-company-cyprus/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/insights/residence-through-own-company-cyprus/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/insights/residence-through-own-company-cyprus/"/>
+  </url>
+  <url>
     <loc>https://zyimmo.com/en/contact/</loc>
     <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/contact/"/>
@@ -455,41 +479,5 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/cookies/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/cookies/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/cookies/"/>
-  </url>
-  <url>
-    <loc>https://zyimmo.com/ru/lp/bank-account/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/lp/bank-account/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/lp/bank-account/"/>
-  </url>
-  <url>
-    <loc>https://zyimmo.com/en/lp/bank-account/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/lp/bank-account/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/lp/bank-account/"/>
-  </url>
-  <url>
-    <loc>https://zyimmo.com/ru/lp/ip-box-non-dom/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/lp/ip-box-non-dom/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/lp/ip-box-non-dom/"/>
-  </url>
-  <url>
-    <loc>https://zyimmo.com/en/lp/ip-box-non-dom/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/lp/ip-box-non-dom/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/lp/ip-box-non-dom/"/>
-  </url>
-  <url>
-    <loc>https://zyimmo.com/ru/lp/relocate-business/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/lp/relocate-business/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/lp/relocate-business/"/>
-  </url>
-  <url>
-    <loc>https://zyimmo.com/en/lp/relocate-business/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/lp/relocate-business/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/lp/relocate-business/"/>
   </url>
 </urlset>
