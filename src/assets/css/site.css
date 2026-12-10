@@ -518,3 +518,13 @@ main:focus{outline:none}
 .hero-text>*:nth-child(2){animation-delay:.12s}.hero-text>*:nth-child(3){animation-delay:.26s}.hero-text>*:nth-child(4){animation-delay:.4s}
 @keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @media print{.hero::before,.hero-dust{display:none}}
+.founder-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:start}
+.founder-head h2{margin:.3em 0 .2em}.founder-role{color:var(--gold-ink);font-size:.95rem;letter-spacing:.04em;margin-bottom:1.4rem}
+.founder-bio p{margin-bottom:1em;font-size:1.05rem;line-height:1.75}
+@media(max-width:860px){.founder-grid{grid-template-columns:1fr}}
+.prose h3{font-size:1.3rem;margin:1.5em 0 .4em}
+.prose ul,.prose ol{margin:0 0 1.2em 1.2em}.prose li{margin-bottom:.45em}
+.prose table{width:100%;border-collapse:collapse;margin:0 0 1.4em;font-size:.95rem}.prose th,.prose td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}.prose th{font-weight:600}
+.article-svc{margin:2.4rem 0}.article-svc .related{margin-top:.8rem}
+.sources{margin-top:2.6rem;padding-top:1.6rem;border-top:1px solid var(--line)}.sources h2{font-size:1.3rem!important;margin:0 0 .8em!important}.sources ol{font-size:.92rem}.sources a{word-break:break-word}
+@media(max-width:600px){.prose table{display:block;overflow-x:auto}}

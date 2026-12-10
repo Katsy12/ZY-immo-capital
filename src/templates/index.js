@@ -356,6 +356,19 @@ function organizationLd(ctx) {
     address: o.line1 ? { '@type': 'PostalAddress', streetAddress: o.line1, postalCode: o.postalCode, addressLocality: o.city, addressCountry: 'CY' } : undefined,
     areaServed: { '@type': 'Country', name: 'Cyprus' }, knowsLanguage: ['en', 'ru', 'de', 'el'],
     identifier: cfg.registrationNumber || undefined,
+    sameAs: cfg.sameAs && cfg.sameAs.length ? cfg.sameAs : undefined,
+    contactPoint: cfg.contact.email ? { '@type': 'ContactPoint', contactType: 'customer service', email: cfg.contact.email, availableLanguage: ['English', 'Russian', 'German', 'Greek'] } : undefined,
+    founder: cfg.founder ? personLd(ctx) : undefined,
+  };
+}
+
+function personLd(ctx) {
+  const { cfg, lang } = ctx; const f = cfg.founder;
+  return {
+    '@type': 'Person', '@id': `${cfg.siteUrl}/#founder`, name: f.name, jobTitle: 'Founder & Principal Advisor',
+    url: ctx.abs(lang, 'about/'), sameAs: [f.linkedin], worksFor: { '@id': `${cfg.siteUrl}/#organization` },
+    alumniOf: f.university ? { '@type': 'CollegeOrUniversity', name: f.university } : undefined,
+    knowsLanguage: ['ru', 'uk', 'en', 'de', 'el'],
   };
 }
 
@@ -457,7 +470,7 @@ function servicesIndex(ctx) {
   const cards = svcSlugs(c).map((s) => serviceCard(ctx, s, c.services[s])).join('');
   const body = `
 ${pageHero(ctx, { trail: [{ name: u.services, path: 'services/' }], title: p.h1, lead: p.lead, actions: btn(url(lang, 'contact/'), u.ctaPrimary) })}
-<section class="section bg-ivory"><div class="container"><div class="cards">${cards}</div></div></section>
+<section class="section bg-ivory" aria-labelledby="svc-list-title"><div class="container"><h2 id="svc-list-title" class="visually-hidden">${p.h1}</h2><div class="cards">${cards}</div></div></section>
 ${rolesSection(ctx, { us: p.rolesUs, legal: p.rolesLegal, third: p.rolesThird })}
 <section class="section bg-ivory how" aria-labelledby="how-title">
 <div class="container">
@@ -474,7 +487,7 @@ function servicePage(ctx, slug) {
   ctx.jsonld.push({
     '@context': 'https://schema.org', '@type': 'Service', name: strip(s.h1), description: strip(s.meta.description),
     serviceType: strip(s.nav), areaServed: { '@type': 'Country', name: 'Cyprus' }, inLanguage: lang,
-    provider: { '@type': 'Organization', name: cfg.legalName, url: `${cfg.siteUrl}/` }, url: ctx.abs(lang, ctx.path),
+    provider: { '@type': 'Organization', '@id': `${cfg.siteUrl}/#organization`, name: cfg.legalName, url: `${cfg.siteUrl}/` }, url: ctx.abs(lang, ctx.path),
   });
   const isRes = slug === 'relocation-residence';
   const ctaHref = isRes ? '#assessment' : `${url(lang, 'contact/')}?service=${slug}`;
@@ -510,6 +523,13 @@ ${s.journey ? `<ol class="journey">${s.journey.map((j, i) => `<li class="reveal"
 <div class="section-head"><h2 id="docs-title">${u.docsTitle}</h2><p>${s.docs.intro}</p></div>
 <div class="docs">${s.docs.groups.map((g) => `<div class="doc-group reveal"><h3>${g.t}</h3><ul class="ticks">${g.items.map((x) => `<li>${I.ui.check}<span>${x}</span></li>`).join('')}</ul></div>`).join('')}</div>
 ${noteBox(ctx, s.docs.note)}
+</div></section>`);
+  }
+
+  if (s.cities) {
+    sections.push(`<section class="section bg-white" aria-labelledby="cities-title"><div class="container">
+<div class="section-head"><h2 id="cities-title">${s.cities.title}</h2><p>${s.cities.intro}</p></div>
+<ul class="scope">${s.cities.items.map((x) => `<li class="reveal"><h3>${x.t}</h3><p>${x.d}</p></li>`).join('')}</ul>
 </div></section>`);
   }
 
@@ -550,6 +570,11 @@ function about(ctx) {
   const body = `
 ${pageHero(ctx, { trail: [{ name: u.about, path: 'about/' }], title: a.h1, lead: a.lead })}
 <section class="section intro"><div class="container intro-grid"><p class="lede reveal">${a.paras[0]}</p><div class="intro-body reveal"><p>${a.paras[1]}</p>${photo}</div></div></section>
+${a.founder ? `<section class="section bg-white founder" aria-labelledby="founder-title"><div class="container founder-grid">
+<div class="founder-head reveal"><p class="kicker">${a.founder.title}</p><h2 id="founder-title">${a.founder.name}</h2><p class="founder-role">${a.founder.role}</p>
+${cfg.founder && cfg.founder.linkedin ? `<a class="link-arrow" href="${esc(cfg.founder.linkedin)}" target="_blank" rel="noopener me">${a.founder.link}${I.ui.arrow}</a>` : ''}</div>
+<div class="founder-bio reveal">${a.founder.bio.map((p) => `<p>${p}</p>`).join('')}</div>
+</div></section>` : ''}
 <section class="section bg-ivory" aria-labelledby="pr-title"><div class="container">
 <div class="section-head"><h2 id="pr-title">${a.principlesTitle}</h2></div>
 <ul class="why-list why-list-4">${a.principles.map((p) => `<li class="reveal"><h3>${p.t}</h3><p>${p.d}</p></li>`).join('')}</ul>
@@ -592,10 +617,14 @@ function article(ctx, a) {
   const { c, lang, url, cfg } = ctx; const u = c.ui;
   ctx.jsonld.push({
     '@context': 'https://schema.org', '@type': 'Article', headline: strip(a.title), description: strip(a.desc),
-    datePublished: a.date, dateModified: a.date, inLanguage: lang, mainEntityOfPage: ctx.abs(lang, ctx.path),
-    author: { '@type': 'Organization', name: cfg.brand }, publisher: { '@type': 'Organization', name: cfg.legalName, logo: { '@type': 'ImageObject', url: `${cfg.siteUrl}/assets/img/logo.png` } },
+    datePublished: a.date, dateModified: a.updated || a.date, inLanguage: lang, mainEntityOfPage: ctx.abs(lang, ctx.path),
+    author: cfg.founder ? { '@type': 'Person', '@id': `${cfg.siteUrl}/#founder`, name: cfg.founder.name, url: ctx.abs(lang, 'about/'), sameAs: [cfg.founder.linkedin] } : { '@type': 'Organization', name: cfg.brand }, publisher: { '@type': 'Organization', name: cfg.legalName, logo: { '@type': 'ImageObject', url: `${cfg.siteUrl}/assets/img/logo.png` } },
     image: `${cfg.siteUrl}/assets/img/og-${lang}.png`,
+    citation: a.sources ? a.sources.map((x) => x.url) : undefined,
+    about: a.topic ? c.ui.topics[a.topic] : undefined,
   });
+  const svcBox = a.services && a.services.length ? `<aside class="article-svc"><p class="h-small">${u.related}</p><ul class="related">${a.services.map((x) => `<li><a href="${url(lang, `services/${x}/`)}"><span class="sub-ic">${I.service[c.services[x].icon]}</span><span>${c.services[x].nav}</span>${I.ui.arrow}</a></li>`).join('')}</ul></aside>` : '';
+  const src = a.sources && a.sources.length ? `<section class="sources" aria-labelledby="src-title"><h2 id="src-title">${u.sourcesTitle}</h2><ol>${a.sources.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${x.t}</a></li>`).join('')}</ol><p class="small muted">${u.sourcesNote.replace('{date}', fmtDate(lang, a.updated || a.date))}</p></section>` : '';
   const body = `
 <article class="article">
 <header class="page-hero article-hero"><div class="container narrow">
@@ -605,13 +634,16 @@ ${breadcrumbs(ctx, [{ name: u.insights, path: 'insights/' }, { name: a.title, pa
 <p class="page-lead">${a.desc}</p>
 </div></header>
 <div class="section-tight"><div class="container narrow prose">
-${a.body.map((b) => (b.startsWith('<h2') ? b : `<p>${b}</p>`)).join('\n')}
+${a.body.map((b) => (/^<(h[23]|ul|ol|table|div|aside|blockquote)/.test(b) ? b : `<p>${b}</p>`)).join('\n')}
 ${a.cta ? articleCta(ctx) : ''}
+${svcBox}
+${src}
 <p class="back"><a class="link-arrow" href="${url(lang, 'insights/')}">${u.backToInsights}${I.ui.arrow}</a></p>
 </div></div>
 </article>
 ${finalCta(ctx)}`;
-  return layout(ctx, { meta: { title: `${strip(a.title)} | ZY IMMO`, description: strip(a.desc) }, body, key: 'article', ogType: 'article' });
+  const at = strip(a.metaTitle || a.title); const metaTitle = at.length + 10 <= 65 ? `${at} | ZY IMMO` : at;
+  return layout(ctx, { meta: { title: metaTitle, description: strip(a.desc) }, body, key: 'article', ogType: 'article' });
 }
 
 function contact(ctx) {
@@ -697,7 +729,8 @@ ${rolesSection(ctx, lp.roles)}
 
 ${faqBlock(ctx, lp.faq, u.faqTitle, 'bg-white')}
 ${finalCta(ctx)}`;
-  return layout(ctx, { meta: lp.meta, body, key: `lp-${lp.slug}` });
+  // Ads landing pages are noindex so they don't compete with the main service pages in organic search.
+  return layout(ctx, { meta: lp.meta, body, key: `lp-${lp.slug}`, noindex: true });
 }
 
 function notFound(ctx) {

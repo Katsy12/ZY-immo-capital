@@ -21,6 +21,7 @@ module.exports = {
     rolesLead: `We keep responsibilities clear from the first conversation. You always know who is providing which service.`,
     rolesUs: `Coordinated by ZY IMMO`, rolesLegal: `Independent legal partners`, rolesThird: `Accounting, banking and other professionals`,
     scopeTitle: `What we coordinate`, journeyTitle: `How the process works`, docsTitle: `Documents checklist`, faqTitle: `Frequently asked questions`,
+    sourcesTitle: `Sources`, sourcesNote: `Sources checked on {date}. Rules and practice change, so confirm your own situation with a licensed professional before acting.`, topics: { company: `Company setup`, tax: `Tax residency`, banking: `Banking`, residence: `Residence & relocation`, property: `Property investment` }, allTopics: `All topics`,
     updated: `Last updated`, minRead: `min read`, published: `Published`,
     faqMore: `Can't find your question?`, faqMoreLink: `Ask us directly`,
     related: `Other services`, breadcrumb: `Breadcrumb`, backHome: `Back to the homepage`,
@@ -68,8 +69,8 @@ module.exports = {
 
   home: {
     meta: {
-      title: `ZY IMMO | Corporate & Private Client Services in Cyprus`,
-      description: `Company formation, corporate administration, banking assistance, relocation and private client services in Cyprus, coordinated through independent licensed professionals.`,
+      title: `Cyprus Company Formation, Banking & Relocation | ZY IMMO`,
+      description: `Set up a company in Cyprus, prepare your bank account and relocate with one coordinator. Licensed lawyers and accountants handle all regulated work.`,
     },
     hero: {
       kicker: `Corporate & Private Client Services in Cyprus`,
@@ -149,7 +150,7 @@ module.exports = {
   },
 
   servicesIndex: {
-    meta: { title: `Services | Corporate & Private Client Services in Cyprus | ZY IMMO`, description: `Company formation, corporate services, tax and accounting coordination, banking assistance, relocation and investment services in Cyprus.` },
+    meta: { title: `Cyprus Business Setup & Relocation Services | ZY IMMO`, description: `Company formation, corporate administration, tax and accounting, bank account preparation, relocation and property investment support in Cyprus.` },
     h1: `Our Services`,
     lead: `Each service is coordinated by ZY IMMO and delivered together with independent, licensed professionals. Choose a service to see what's included and how the process works.`,
     rolesUs: [`First consultation and case assessment`, `Selection and coordination of partners`, `Document logistics and checklists`, `Timelines, follow-up and communication`],
@@ -161,7 +162,7 @@ module.exports = {
     'company-formation': {
       icon: `formation`, nav: `Company Formation`,
       card: { title: `Company Formation`, text: `Cyprus LTD incorporation, subsidiaries, branches and corporate structuring coordination.` },
-      meta: { title: `Cyprus Company Formation | Register a Company in Cyprus | ZY IMMO`, description: `Register a company in Cyprus with coordinated support: LTD incorporation, subsidiaries, branches, documents checklist and registrar filing through authorised professionals.` },
+      meta: { title: `Company Formation in Cyprus: Register a Cyprus LTD | ZY IMMO`, description: `Register a Cyprus LTD in the right order: structure, tax position and bank file first. Incorporation is filed by authorised professionals.` },
       h1: `Company Formation in Cyprus`,
       lead: `Coordinated incorporation of Cyprus companies, subsidiaries and branches, from the first structure discussion to a properly administered entity.`,
       intro: [
@@ -215,7 +216,7 @@ module.exports = {
     'corporate-services': {
       icon: `corporate`, nav: `Corporate Services`,
       card: { title: `Corporate Services`, text: `Registered office coordination, company secretarial services, corporate administration and ongoing support.` },
-      meta: { title: `Corporate Services in Cyprus | Company Administration | ZY IMMO`, description: `Registered office, company secretary and ongoing corporate administration for Cyprus companies, coordinated through licensed providers.` },
+      meta: { title: `Cyprus Corporate Services & Company Administration | ZY IMMO`, description: `Registered office, company secretary, filings and ongoing administration for your Cyprus company, coordinated through licensed providers.` },
       h1: `Corporate Services in Cyprus`,
       lead: `Ongoing administration that keeps your Cyprus company in good standing, coordinated through one point of contact.`,
       intro: [
@@ -245,7 +246,7 @@ module.exports = {
     'tax-accounting': {
       icon: `tax`, nav: `Tax & Accounting Coordination`,
       card: { title: `Tax & Accounting`, text: `VAT registration, tax registration, bookkeeping and audit coordination through professional partners.` },
-      meta: { title: `Tax & Accounting Coordination in Cyprus | VAT, Bookkeeping, Audit | ZY IMMO`, description: `VAT and tax registration, bookkeeping, financial statements and audit in Cyprus, coordinated through licensed accountants and tax advisers.` },
+      meta: { title: `Cyprus Tax & Accounting Coordination for Companies | ZY IMMO`, description: `VAT and tax registration, bookkeeping, financial statements and audit for Cyprus companies, coordinated with licensed accountants and tax advisers.` },
       h1: `Tax & Accounting Coordination`,
       lead: `Tax and VAT registration, bookkeeping and audit, delivered by licensed professionals and coordinated by us.`,
       intro: [
@@ -276,7 +277,7 @@ module.exports = {
     'banking-assistance': {
       icon: `banking`, nav: `Banking Assistance`,
       card: { title: `Banking Assistance`, text: `Guidance and coordination throughout corporate bank account applications, including preparation of supporting documentation. No guarantee of account approval.` },
-      meta: { title: `Corporate Bank Account Assistance in Cyprus | ZY IMMO`, description: `Preparation and coordination of corporate and personal bank account applications in Cyprus. Honest guidance, careful documentation, no guarantee of approval.` },
+      meta: { title: `Cyprus Corporate Bank Account: Application Support | ZY IMMO`, description: `Prepare a Cyprus corporate or personal bank account application that answers compliance questions up front. Honest guidance, no approval guarantee.` },
       h1: `Banking Assistance`,
       lead: `Careful preparation of corporate and personal account applications. Honest guidance, no shortcuts and no guarantees.`,
       intro: [
@@ -315,7 +316,7 @@ module.exports = {
     'relocation-residence': {
       icon: `relocation`, nav: `Relocation to Cyprus`,
       card: { title: `Relocation to Cyprus`, text: `Residence permits, permanent residence applications and relocation coordination through independent legal partners.` },
-      meta: { title: `Relocation & Residence in Cyprus | Residence Permit Assistance | ZY IMMO`, description: `Cyprus residence permit and permanent residence coordination for individuals, entrepreneurs and families, through independent legal partners. Request a confidential assessment.` },
+      meta: { title: `Relocate to Cyprus: Residence Permit Coordination | ZY IMMO`, description: `Moving to Cyprus as a founder, investor or family? We coordinate residence permits, tax residency and the move itself with independent legal partners.` },
       h1: `Relocation & Residence in Cyprus`,
       lead: `Personalised residence solutions for individuals, entrepreneurs and families.`,
       intro: [
@@ -352,6 +353,12 @@ module.exports = {
       disclaimer: `Immigration services are available upon individual request and are coordinated exclusively through independent legal partners. Eligibility, applicable procedures, requirements and processing times are subject to current Cyprus legislation and the relevant authorities. No residence permit or permanent residence outcome is guaranteed.`,
       formTitle: `Request a Confidential Assessment`,
       formLead: `Share a few details. A coordinator will review them personally and suggest the next step. Your information is treated confidentially.`,
+      cities: { title: `Where in Cyprus?`, intro: `Where you settle shapes your rent, schools, commute and everyday life. We help you weigh the options before you sign a lease.`, items: [
+        { t: `Limassol`, d: `The main business and shipping hub, with the largest international community. Typically the highest rents on the island.` },
+        { t: `Nicosia`, d: `The capital, home to government departments, many bank head offices and universities. Inland and more local in feel.` },
+        { t: `Larnaca`, d: `Next to the main international airport and central for travel around the island. Often more affordable than Limassol.` },
+        { t: `Paphos`, d: `The quieter west coast with its own airport. Popular with families and remote workers, and generally less expensive than Limassol.` },
+      ] },
       faq: [
         { q: `Do you provide immigration advice?`, a: `No. ZY IMMO coordinates. Immigration advice, application preparation and representation are provided by independent, qualified legal partners.` },
         { q: `How long does a residence application take?`, a: `Processing times are set by the authorities and vary over time and between categories. Your legal partner will give you a current estimate for your route.` },
@@ -363,7 +370,7 @@ module.exports = {
     'investment-real-estate': {
       icon: `investment`, nav: `Investment & Real Estate`,
       card: { title: `Investment & Real Estate`, text: `Selected property and investment opportunities, project coordination and private investor services.` },
-      meta: { title: `Investment & Real Estate in Cyprus | Private Investor Services | ZY IMMO`, description: `Selected property and investment opportunities in Cyprus, transparent investor summaries, due diligence coordination and project coordination for private investors.` },
+      meta: { title: `Cyprus Property Investment: Audit & Due Diligence | ZY IMMO`, description: `Buy-side support for Cyprus property: investment audit, transparent investor summaries and due diligence by independent lawyers and surveyors.` },
       h1: `Investment & Real Estate`,
       lead: `Selected property and investment opportunities in Cyprus, with independent due diligence built into every step.`,
       intro: [
@@ -371,6 +378,7 @@ module.exports = {
         `Title checks, contracts and permits are reviewed by independent lawyers and surveyors. Where estate agency services are required, they are provided by licensed estate agents.`,
       ],
       scope: [
+        { t: `Investment audit`, d: `A second, independent look at a property or project you're already considering: price, assumptions, risks and what to check before you commit.` },
         { t: `Investment brief`, d: `Your goals, budget, horizon and the level of involvement you want.` },
         { t: `Opportunity sourcing`, d: `Residential property, land and selected hospitality or development projects.` },
         { t: `Transparent investor summaries`, d: `Asking price, our calculations and key risks, set out clearly.` },
@@ -385,6 +393,7 @@ module.exports = {
       },
       note: `ZY IMMO is not a licensed estate agency. Information about opportunities is not investment advice, and no return is guaranteed. Investment decisions should be made with independent legal and financial advice.`,
       faq: [
+        { q: `What is an investment audit?`, a: `It's a structured review of a deal you've already found. We look at the price against available market information, test the seller's or developer's assumptions, list the risks and set out what your lawyer and surveyor should check before you sign.` },
         { q: `Do you sell property?`, a: `We present selected opportunities and coordinate the process. Where the law requires a licensed estate agent, a licensed agent provides that service.` },
         { q: `Can you calculate expected returns?`, a: `We share our working assumptions openly so you can test them. They are estimates, not promises, and should be reviewed with your own advisers.` },
         { q: `Can foreign buyers acquire property in Cyprus?`, a: `Generally yes, though some buyers need a permit for certain acquisitions. Your lawyer confirms what applies to you.` },
@@ -393,13 +402,18 @@ module.exports = {
   },
 
   about: {
-    meta: { title: `About ZY IMMO | Cyprus Corporate & Private Client Coordination`, description: `ZY IMMO Capital Ltd is a Cyprus company that coordinates corporate, relocation and private client services through independent licensed professionals.` },
+    meta: { title: `About ZY IMMO Capital | Cyprus Business Coordination`, description: `Meet ZY IMMO Capital Ltd and its founder: a Cyprus coordination company for entrepreneurs, investors and families, working with licensed partners.` },
     h1: `About ZY IMMO`,
     lead: `A Cyprus coordination company for international entrepreneurs, investors and families.`,
     paras: [
       `ZY IMMO Capital Ltd is a company registered in Cyprus. We act as a single point of coordination between our clients and the independent professionals they need: lawyers, accountants, auditors, banks and other specialists.`,
       `Our role is to understand your objective, put the steps in the right order, choose the right people and keep the process moving. You get one calm line of communication, while every regulated service is delivered by those licensed to provide it.`,
     ],
+    founder: { title: `Who you work with`, name: `Inna Katsy Ignatiou`, role: `Founder & Principal Advisor`, link: `LinkedIn profile`, bio: [
+      `Inna founded ZY IMMO Capital to give international clients one person who sees the whole picture: company, tax residency, banking, relocation and property, in the right order.`,
+      `She has lived in Cyprus for 20 years and has been in business here for 15 of them. She holds an MSc in Real Estate from Neapolis University Pafos and works in Russian, Ukrainian, English, German and Greek.`,
+      `She's based in Paphos and works with clients across Cyprus, including Limassol, Nicosia and Larnaca. Regulated work is always carried out by independent licensed lawyers, accountants and other professionals.`,
+    ] },
     principlesTitle: `How we work`,
     principles: [
       { t: `Discretion`, d: `Your affairs are private. Information is shared only with the professionals who need it for your case.` },
@@ -414,7 +428,7 @@ module.exports = {
   },
 
   insights: {
-    meta: { title: `Insights | Cyprus Company, Banking & Residence Guides | ZY IMMO`, description: `Practical, carefully written notes on setting up a company, banking and residence in Cyprus.` },
+    meta: { title: `Cyprus Business & Relocation Guides | ZY IMMO`, description: `Practical guides on setting up a company, opening a bank account, tax residency and relocating to Cyprus, written from day-to-day client work.` },
     h1: `Insights`,
     lead: `Short, practical notes on doing business and living in Cyprus. General information only, not legal or tax advice.`,
     articles: [
@@ -502,7 +516,7 @@ module.exports = {
   },
 
   contact: {
-    meta: { title: `Contact | Request a Private Consultation | ZY IMMO`, description: `Contact ZY IMMO to discuss company formation, banking, relocation or private client services in Cyprus. Confidential enquiries in English, Russian and German.` },
+    meta: { title: `Contact | Request a Private Consultation | ZY IMMO`, description: `Discuss company formation, banking, relocation or property investment in Cyprus. Confidential enquiries in English, Russian and German.` },
     h1: `Request a Private Consultation`,
     lead: `Tell us briefly about your plans. Every enquiry is read personally and treated confidentially.`,
     asideTitle: `Direct contact`,
@@ -512,7 +526,7 @@ module.exports = {
 
   legal: {
     privacy: {
-      meta: { title: `Privacy Policy | ZY IMMO`, description: `How ZY IMMO Capital Ltd collects and uses personal data under the GDPR.` },
+      meta: { title: `Privacy Policy | ZY IMMO Capital`, description: `How ZY IMMO Capital Ltd collects and uses personal data under the GDPR.` },
       h1: `Privacy Policy`,
       body: [
         `<h2>Who we are</h2>`,
@@ -533,7 +547,7 @@ module.exports = {
       ],
     },
     terms: {
-      meta: { title: `Terms of Use | ZY IMMO`, description: `Terms governing the use of the ZY IMMO website.` },
+      meta: { title: `Terms of Use | ZY IMMO Capital`, description: `Terms governing the use of the ZY IMMO Capital website, its content and the information provided on it.` },
       h1: `Terms of Use`,
       body: [
         `<h2>About this website</h2>`,
@@ -551,7 +565,7 @@ module.exports = {
       ],
     },
     disclaimer: {
-      meta: { title: `Disclaimer | ZY IMMO`, description: `Important information about the role of ZY IMMO and its partners.` },
+      meta: { title: `Disclaimer | ZY IMMO Capital`, description: `What ZY IMMO does and doesn't do: our coordination role, the licensed partners who deliver regulated services, and the limits of website information.` },
       h1: `Disclaimer`,
       body: [
         `{legalName} is a coordination company. It is not a law firm, accounting or audit firm, bank, financial institution, licensed estate agency or licensed immigration consultancy, and it does not provide legal, tax or investment advice.`,
@@ -564,7 +578,7 @@ module.exports = {
       ],
     },
     cookies: {
-      meta: { title: `Cookie Policy | ZY IMMO`, description: `Which cookies the ZY IMMO website uses and how to manage your choice.` },
+      meta: { title: `Cookie Policy | ZY IMMO Capital`, description: `Which cookies and analytics the ZY IMMO Capital website uses, why, and how to change your choice at any time.` },
       h1: `Cookie Policy`,
       body: [
         `<h2>Necessary storage</h2>`,

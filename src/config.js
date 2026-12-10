@@ -41,6 +41,11 @@ module.exports = {
   turnstileSiteKey: '',
 
   // Optional analytics. Loaded ONLY after the visitor accepts analytics cookies.
+  // Founder (real, verifiable person: used for the About page and Article author markup)
+  founder: { name: 'Inna Katsy Ignatiou', linkedin: 'https://www.linkedin.com/in/inna-katsy-ignatiou', university: 'Neapolis University Pafos' },
+  // Official company profiles elsewhere (schema.org sameAs)
+  sameAs: ['https://t.me/zyimmocapital'],
+
   analytics: {
     plausibleDomain: '', // e.g. 'zyimmo.com' (cookieless, recommended)
     googleAnalyticsId: 'G-Z81CYKGBZF', // e.g. 'G-XXXXXXX'

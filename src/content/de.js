@@ -21,6 +21,7 @@ module.exports = {
     rolesLead: `Die Zuständigkeiten sind vom ersten Gespräch an klar geregelt. Sie wissen jederzeit, wer welche Leistung erbringt.`,
     rolesUs: `Koordiniert durch ZY IMMO`, rolesLegal: `Unabhängige Rechtspartner`, rolesThird: `Buchhaltung, Banken und weitere Fachleute`,
     scopeTitle: `Was wir koordinieren`, journeyTitle: `So läuft der Prozess ab`, docsTitle: `Unterlagen-Checkliste`, faqTitle: `Häufige Fragen`,
+    sourcesTitle: `Quellen`, sourcesNote: `Quellen geprüft am {date}. Regeln und Praxis ändern sich, klären Sie Ihre Situation daher vor jeder Entscheidung mit einer lizenzierten Fachperson.`, topics: { company: `Firmengründung`, tax: `Steuerwohnsitz`, banking: `Bankkonto`, residence: `Aufenthalt & Umzug`, property: `Immobilieninvestment` }, allTopics: `Alle Themen`,
     updated: `Stand`, minRead: `Min. Lesezeit`, published: `Veröffentlicht`,
     faqMore: `Ihre Frage ist nicht dabei?`, faqMoreLink: `Fragen Sie uns direkt`,
     related: `Weitere Leistungen`, breadcrumb: `Brotkrumennavigation`, backHome: `Zur Startseite`,
@@ -68,8 +69,8 @@ module.exports = {
 
   home: {
     meta: {
-      title: `ZY IMMO | Corporate & Private Client Services auf Zypern`,
-      description: `Firmengründung auf Zypern, Unternehmensverwaltung, Unterstützung bei der Kontoeröffnung, Umzug und Aufenthaltsgenehmigung, koordiniert über unabhängige zugelassene Fachleute.`,
+      title: `Firmengründung, Bankkonto & Umzug nach Zypern | ZY IMMO`,
+      description: `Firma auf Zypern gründen, Konto vorbereiten und umziehen, mit einem Koordinator. Regulierte Leistungen erbringen lizenzierte Anwälte und Steuerberater.`,
     },
     hero: {
       kicker: `Corporate & Private Client Services auf Zypern`,
@@ -149,7 +150,7 @@ module.exports = {
   },
 
   servicesIndex: {
-    meta: { title: `Leistungen | Corporate & Private Client Services auf Zypern | ZY IMMO`, description: `Firmengründung, Unternehmensverwaltung, Steuer- und Buchhaltungskoordination, Kontoeröffnung, Umzug und Investitionen auf Zypern.` },
+    meta: { title: `Leistungen auf Zypern: Firma, Bank, Aufenthalt | ZY IMMO`, description: `Firmengründung, Verwaltung, Steuern und Buchhaltung, Kontoeröffnung, Umzug und Aufenthalt sowie Begleitung von Immobilieninvestments auf Zypern.` },
     h1: `Unsere Leistungen`,
     lead: `Jede Leistung wird von ZY IMMO koordiniert und gemeinsam mit unabhängigen, zugelassenen Fachleuten erbracht. Wählen Sie eine Leistung, um Umfang und Ablauf zu sehen.`,
     rolesUs: [`Erstgespräch und Einschätzung`, `Auswahl und Koordination der Partner`, `Dokumentenlogistik und Checklisten`, `Fristen, Nachverfolgung und Kommunikation`],
@@ -161,7 +162,7 @@ module.exports = {
     'company-formation': {
       icon: `formation`, nav: `Firmengründung`,
       card: { title: `Firmengründung`, text: `Gründung einer zyprischen Ltd, Tochtergesellschaften, Zweigniederlassungen und Koordination der Unternehmensstruktur.` },
-      meta: { title: `Firmengründung Zypern | Unternehmen auf Zypern gründen | ZY IMMO`, description: `Firmengründung auf Zypern mit koordinierter Begleitung: Ltd, Tochtergesellschaft, Zweigniederlassung, Unterlagen-Checkliste und Anmeldung über befugte Fachleute.` },
+      meta: { title: `Firmengründung auf Zypern: Ltd gründen | ZY IMMO`, description: `Eine zyprische Ltd in der richtigen Reihenfolge gründen: erst Struktur, Steuerposition und Bankunterlagen. Die Eintragung erfolgt durch befugte Fachleute.` },
       h1: `Firmengründung auf Zypern`,
       lead: `Koordinierte Gründung zyprischer Gesellschaften, Tochtergesellschaften und Zweigniederlassungen, vom ersten Strukturgespräch bis zur ordnungsgemäß verwalteten Gesellschaft.`,
       intro: [
@@ -215,7 +216,7 @@ module.exports = {
     'corporate-services': {
       icon: `corporate`, nav: `Corporate Services`,
       card: { title: `Corporate Services`, text: `Koordination des eingetragenen Sitzes, Company-Secretary-Leistungen, Gesellschaftsverwaltung und laufende Betreuung.` },
-      meta: { title: `Corporate Services auf Zypern | Gesellschaftsverwaltung | ZY IMMO`, description: `Eingetragener Sitz, Company Secretary und laufende Gesellschaftsverwaltung für zyprische Gesellschaften, koordiniert über zugelassene Anbieter.` },
+      meta: { title: `Corporate Services & Verwaltung auf Zypern | ZY IMMO`, description: `Sitzadresse, Company Secretary, Meldungen und laufende Verwaltung Ihrer zyprischen Gesellschaft, koordiniert über lizenzierte Anbieter.` },
       h1: `Corporate Services auf Zypern`,
       lead: `Laufende Verwaltung, die Ihre zyprische Gesellschaft in gutem Stand hält, über einen einzigen Ansprechpartner koordiniert.`,
       intro: [
@@ -245,7 +246,7 @@ module.exports = {
     'tax-accounting': {
       icon: `tax`, nav: `Steuer- und Buchhaltungskoordination`,
       card: { title: `Steuern & Buchhaltung`, text: `Umsatzsteuer- und Steuerregistrierung, Buchhaltung und Koordination der Abschlussprüfung über Fachpartner.` },
-      meta: { title: `Steuern & Buchhaltung auf Zypern | Umsatzsteuer, Buchhaltung, Prüfung | ZY IMMO`, description: `Steuer- und Umsatzsteuerregistrierung, Buchhaltung, Jahresabschluss und Prüfung auf Zypern, koordiniert über zugelassene Buchhalter und Steuerberater.` },
+      meta: { title: `Steuern & Buchhaltung für Firmen auf Zypern | ZY IMMO`, description: `Steuer- und Umsatzsteuerregistrierung, Buchhaltung, Jahresabschluss und Prüfung für zyprische Gesellschaften mit lizenzierten Steuerberatern.` },
       h1: `Steuer- und Buchhaltungskoordination`,
       lead: `Steuer- und Umsatzsteuerregistrierung, Buchhaltung und Prüfung, erbracht von zugelassenen Fachleuten und koordiniert durch uns.`,
       intro: [
@@ -276,7 +277,7 @@ module.exports = {
     'banking-assistance': {
       icon: `banking`, nav: `Unterstützung bei Bankkonten`,
       card: { title: `Bankkonten`, text: `Begleitung und Koordination bei der Beantragung von Geschäftskonten, einschließlich Vorbereitung der Nachweise. Keine Garantie für die Kontoeröffnung.` },
-      meta: { title: `Geschäftskonto auf Zypern eröffnen: Unterstützung | ZY IMMO`, description: `Vorbereitung und Koordination von Anträgen für Geschäfts- und Privatkonten auf Zypern. Ehrliche Einschätzung, sorgfältige Unterlagen, keine Garantie der Kontoeröffnung.` },
+      meta: { title: `Geschäftskonto auf Zypern: Antrag vorbereiten | ZY IMMO`, description: `Wir bereiten Ihren Antrag für ein Firmen- oder Privatkonto auf Zypern so vor, dass die Compliance keine offenen Fragen hat. Ehrlich, ohne Garantie.` },
       h1: `Unterstützung bei Bankkonten`,
       lead: `Sorgfältige Vorbereitung von Anträgen für Geschäfts- und Privatkonten. Ehrlich, ohne Abkürzungen und ohne Garantien.`,
       intro: [
@@ -315,7 +316,7 @@ module.exports = {
     'relocation-residence': {
       icon: `relocation`, nav: `Umzug nach Zypern`,
       card: { title: `Umzug nach Zypern`, text: `Aufenthaltsgenehmigungen, Anträge auf Daueraufenthalt und Umzugskoordination über unabhängige Rechtspartner.` },
-      meta: { title: `Aufenthaltsgenehmigung Zypern | Umzug & Daueraufenthalt | ZY IMMO`, description: `Koordination von Aufenthaltsgenehmigung und Daueraufenthalt auf Zypern für Privatpersonen, Unternehmer und Familien über unabhängige Rechtspartner. Vertrauliche Einschätzung anfragen.` },
+      meta: { title: `Auswandern nach Zypern: Aufenthalt & Umzug | ZY IMMO`, description: `Sie ziehen als Unternehmer, Investor oder Familie nach Zypern? Wir koordinieren Aufenthaltstitel, Steuerwohnsitz und Umzug mit unabhängigen Anwälten.` },
       h1: `Umzug & Aufenthalt auf Zypern`,
       lead: `Persönliche Aufenthaltslösungen für Privatpersonen, Unternehmer und Familien.`,
       intro: [
@@ -352,6 +353,12 @@ module.exports = {
       disclaimer: `Einwanderungsleistungen sind auf individuelle Anfrage verfügbar und werden ausschließlich über unabhängige Rechtspartner koordiniert. Voraussetzungen, anwendbare Verfahren, Anforderungen und Bearbeitungszeiten richten sich nach der jeweils geltenden zyprischen Gesetzgebung und den zuständigen Behörden. Ein bestimmtes Ergebnis bei Aufenthaltserlaubnis oder Daueraufenthalt wird nicht garantiert.`,
       formTitle: `Vertrauliche Einschätzung anfragen`,
       formLead: `Teilen Sie uns einige Eckdaten mit. Eine Koordinatorin prüft sie persönlich und schlägt den nächsten Schritt vor. Ihre Angaben werden vertraulich behandelt.`,
+      cities: { title: `Wo auf Zypern?`, intro: `Der Wohnort bestimmt Miete, Schulen, Arbeitswege und Alltag. Wir helfen Ihnen, die Optionen abzuwägen, bevor Sie einen Mietvertrag unterschreiben.`, items: [
+        { t: `Limassol`, d: `Das wichtigste Wirtschafts- und Schifffahrtszentrum mit der größten internationalen Gemeinschaft. In der Regel die höchsten Mieten der Insel.` },
+        { t: `Nikosia`, d: `Die Hauptstadt mit Behörden, Zentralen vieler Banken und Universitäten. Im Landesinneren und eher lokal geprägt.` },
+        { t: `Larnaka`, d: `Direkt am wichtigsten internationalen Flughafen und zentral gelegen. Oft günstiger als Limassol.` },
+        { t: `Paphos`, d: `Die ruhigere Westküste mit eigenem Flughafen. Beliebt bei Familien und Remote-Arbeitern und meist günstiger als Limassol.` },
+      ] },
       faq: [
         { q: `Erbringen Sie Einwanderungsberatung?`, a: `Nein. ZY IMMO koordiniert. Einwanderungsberatung, Antragsvorbereitung und Vertretung erfolgen durch unabhängige, qualifizierte Rechtspartner.` },
         { q: `Wie lange dauert ein Aufenthaltsantrag?`, a: `Die Bearbeitungszeiten legen die Behörden fest; sie unterscheiden sich je nach Zeitpunkt und Kategorie. Ihr Rechtspartner gibt Ihnen eine aktuelle Einschätzung für Ihren Weg.` },
@@ -363,7 +370,7 @@ module.exports = {
     'investment-real-estate': {
       icon: `investment`, nav: `Investment & Immobilien`,
       card: { title: `Investment & Immobilien`, text: `Ausgewählte Immobilien- und Investitionsmöglichkeiten, Projektkoordination und Leistungen für Privatinvestoren.` },
-      meta: { title: `Investment & Immobilien auf Zypern | Leistungen für Privatinvestoren | ZY IMMO`, description: `Ausgewählte Immobilien- und Investitionsmöglichkeiten auf Zypern, transparente Investorenübersichten, Koordination der Due Diligence und Projektkoordination.` },
+      meta: { title: `Immobilien auf Zypern kaufen: Prüfung & Begleitung | ZY IMMO`, description: `Begleitung auf Käuferseite: Investment-Check, transparente Kalkulation und Due Diligence durch unabhängige Anwälte und Gutachter auf Zypern.` },
       h1: `Investment & Immobilien`,
       lead: `Ausgewählte Immobilien- und Investitionsmöglichkeiten auf Zypern, mit unabhängiger Prüfung in jedem Schritt.`,
       intro: [
@@ -371,6 +378,7 @@ module.exports = {
         `Eigentumsverhältnisse, Verträge und Genehmigungen werden von unabhängigen Anwälten und Gutachtern geprüft. Sind Maklerleistungen erforderlich, erbringen diese zugelassene Immobilienmakler.`,
       ],
       scope: [
+        { t: `Investment-Check`, d: `Ein unabhängiger zweiter Blick auf eine Immobilie oder ein Projekt, das Sie bereits prüfen: Preis, Annahmen, Risiken und was vor der Unterschrift zu klären ist.` },
         { t: `Investitionsprofil`, d: `Ihre Ziele, Ihr Budget, Ihr Anlagehorizont und der gewünschte Grad Ihrer Beteiligung.` },
         { t: `Auswahl von Möglichkeiten`, d: `Wohnimmobilien, Grundstücke sowie ausgewählte Hotel- oder Entwicklungsprojekte.` },
         { t: `Transparente Investorenübersichten`, d: `Angebotspreis, unsere Berechnungen und die wesentlichen Risiken, klar dargestellt.` },
@@ -385,6 +393,7 @@ module.exports = {
       },
       note: `ZY IMMO ist kein zugelassener Immobilienmakler. Informationen zu Möglichkeiten stellen keine Anlageberatung dar, und Renditen werden nicht garantiert. Investitionsentscheidungen sollten mit unabhängiger rechtlicher und finanzieller Beratung getroffen werden.`,
       faq: [
+        { q: `Was ist ein Investment-Check?`, a: `Eine strukturierte Prüfung eines Angebots, das Sie bereits gefunden haben. Wir vergleichen den Preis mit verfügbaren Marktdaten, prüfen die Annahmen von Verkäufer oder Bauträger, benennen die Risiken und listen auf, was Ihr Anwalt und Gutachter vor der Unterschrift prüfen sollten.` },
         { q: `Verkaufen Sie Immobilien?`, a: `Wir stellen ausgewählte Möglichkeiten vor und koordinieren den Prozess. Wo das Gesetz einen zugelassenen Makler vorschreibt, erbringt ein zugelassener Makler diese Leistung.` },
         { q: `Können Sie die erwartete Rendite berechnen?`, a: `Wir legen unsere Arbeitsannahmen offen, damit Sie diese prüfen können. Es sind Schätzungen, keine Zusagen, und sie sollten mit Ihren eigenen Beratern besprochen werden.` },
         { q: `Können Ausländer auf Zypern Immobilien erwerben?`, a: `Grundsätzlich ja, wobei einige Käufer für bestimmte Erwerbe eine Genehmigung benötigen. Was für Sie gilt, bestätigt Ihr Anwalt.` },
@@ -393,13 +402,18 @@ module.exports = {
   },
 
   about: {
-    meta: { title: `Über ZY IMMO | Koordination auf Zypern für Unternehmen und Privatkunden`, description: `Die ZY IMMO Capital Ltd ist ein zyprisches Unternehmen, das Corporate Services, Umzug und Private Client Services über unabhängige zugelassene Fachleute koordiniert.` },
+    meta: { title: `Über ZY IMMO Capital | Business-Koordination auf Zypern`, description: `ZY IMMO Capital Ltd und ihre Gründerin: Koordination von Firma, Bank, Umzug und Investments auf Zypern gemeinsam mit lizenzierten Partnern.` },
     h1: `Über ZY IMMO`,
     lead: `Ein zyprisches Koordinationsunternehmen für internationale Unternehmer, Investoren und Familien.`,
     paras: [
       `Die ZY IMMO Capital Ltd ist eine in Zypern eingetragene Gesellschaft. Wir sind die zentrale Koordinationsstelle zwischen unseren Mandanten und den unabhängigen Fachleuten, die sie benötigen: Rechtsanwälte, Buchhalter, Wirtschaftsprüfer, Banken und weitere Spezialisten.`,
       `Unsere Aufgabe ist es, Ihr Ziel zu verstehen, die Schritte in die richtige Reihenfolge zu bringen, die passenden Menschen auszuwählen und den Prozess in Bewegung zu halten. Sie haben eine ruhige, zentrale Kommunikationslinie, und jede regulierte Leistung wird von denjenigen erbracht, die dafür zugelassen sind.`,
     ],
+    founder: { title: `Mit wem Sie arbeiten`, name: `Inna Katsy Ignatiou`, role: `Gründerin und Principal Advisor`, link: `LinkedIn-Profil`, bio: [
+      `Inna hat ZY IMMO Capital gegründet, damit internationale Kunden eine Ansprechpartnerin haben, die das Gesamtbild sieht: Gesellschaft, Steuerwohnsitz, Bank, Umzug und Immobilien, in der richtigen Reihenfolge.`,
+      `Sie lebt seit 20 Jahren auf Zypern und ist hier seit 15 Jahren unternehmerisch tätig. Sie hat einen MSc in Real Estate der Neapolis University Pafos und arbeitet auf Russisch, Ukrainisch, Englisch, Deutsch und Griechisch.`,
+      `Sie lebt in Paphos und betreut Kunden auf ganz Zypern, darunter in Limassol, Nikosia und Larnaka. Regulierte Leistungen erbringen stets unabhängige, lizenzierte Anwälte, Steuerberater und andere Fachleute.`,
+    ] },
     principlesTitle: `Unsere Grundsätze`,
     principles: [
       { t: `Diskretion`, d: `Ihre Angelegenheiten bleiben privat. Informationen erhalten nur die Fachleute, die sie für Ihren Fall benötigen.` },
@@ -414,7 +428,7 @@ module.exports = {
   },
 
   insights: {
-    meta: { title: `Fachbeiträge | Firmengründung, Bank & Aufenthalt auf Zypern | ZY IMMO`, description: `Praktische, sorgfältig formulierte Beiträge zu Firmengründung, Bankkonten und Aufenthalt auf Zypern.` },
+    meta: { title: `Ratgeber: Firma, Bank & Auswandern nach Zypern | ZY IMMO`, description: `Praxisnahe Beiträge: Firma und Konto auf Zypern eröffnen, Steuerwohnsitz begründen und ohne teure Fehler umziehen.` },
     h1: `Fachbeiträge`,
     lead: `Kurze, praxisnahe Beiträge zu Geschäft und Leben auf Zypern. Allgemeine Informationen, keine Rechts- oder Steuerberatung.`,
     articles: [
@@ -502,7 +516,7 @@ module.exports = {
   },
 
   contact: {
-    meta: { title: `Kontakt | Persönliches Beratungsgespräch anfragen | ZY IMMO`, description: `Kontaktieren Sie ZY IMMO zu Firmengründung, Bankkonto, Umzug oder Aufenthaltsgenehmigung auf Zypern. Vertrauliche Anfragen auf Deutsch, Englisch und Russisch.` },
+    meta: { title: `Kontakt | Persönliches Beratungsgespräch anfragen | ZY IMMO`, description: `Sprechen Sie mit uns über Firmengründung, Bankkonto, Umzug oder Immobilieninvestment auf Zypern. Vertraulich, auf Deutsch, Englisch und Russisch.` },
     h1: `Persönliches Beratungsgespräch anfragen`,
     lead: `Beschreiben Sie uns kurz Ihr Vorhaben. Jede Anfrage wird persönlich gelesen und vertraulich behandelt.`,
     asideTitle: `Direkter Kontakt`,
@@ -533,7 +547,7 @@ module.exports = {
       ],
     },
     terms: {
-      meta: { title: `Nutzungsbedingungen | ZY IMMO`, description: `Bedingungen für die Nutzung der Website von ZY IMMO.` },
+      meta: { title: `Nutzungsbedingungen | ZY IMMO Capital`, description: `Bedingungen für die Nutzung der Website von ZY IMMO Capital, ihrer Inhalte und der dort bereitgestellten Informationen.` },
       h1: `Nutzungsbedingungen`,
       body: [
         `<h2>Über diese Website</h2>`,
@@ -551,7 +565,7 @@ module.exports = {
       ],
     },
     disclaimer: {
-      meta: { title: `Haftungshinweis | ZY IMMO`, description: `Wichtige Informationen zur Rolle von ZY IMMO und ihren Partnern.` },
+      meta: { title: `Rechtlicher Hinweis | ZY IMMO Capital`, description: `Was ZY IMMO tut und was nicht: unsere Rolle als Koordinator, die lizenzierten Partner und die Grenzen der Informationen auf dieser Website.` },
       h1: `Haftungshinweis`,
       body: [
         `Die {legalName} ist ein Koordinationsunternehmen. Sie ist weder Anwaltskanzlei noch Buchhaltungs- oder Wirtschaftsprüfungsgesellschaft, Bank, Finanzinstitut, zugelassener Immobilienmakler oder zugelassene Einwanderungsberatung und erbringt keine Rechts-, Steuer- oder Anlageberatung.`,
@@ -564,7 +578,7 @@ module.exports = {
       ],
     },
     cookies: {
-      meta: { title: `Cookie-Richtlinie | ZY IMMO`, description: `Welche Cookies die Website von ZY IMMO verwendet und wie Sie Ihre Auswahl verwalten.` },
+      meta: { title: `Cookie-Richtlinie | ZY IMMO`, description: `Welche Cookies und Analysedienste die Website von ZY IMMO Capital nutzt, warum und wie Sie Ihre Auswahl jederzeit ändern.` },
       h1: `Cookie-Richtlinie`,
       body: [
         `<h2>Notwendige Speicherung</h2>`,
