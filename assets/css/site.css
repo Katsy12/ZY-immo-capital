@@ -534,3 +534,5 @@ main:focus{outline:none}
 .post-topic{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:.6rem}
 .post[hidden]{display:none}
 .scope.scope-4{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:980px){.scope.scope-4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.scope.scope-4{grid-template-columns:1fr}}
+/* Fix: closed mobile menu must never catch taps (an open submenu used to stay clickable while invisible) */
+@media (max-width:1180px){.sub,.has-sub.open .sub,.has-sub:hover .sub{visibility:inherit}body:not(.nav-open) .main-nav{pointer-events:none}.nav-open .main-nav{pointer-events:auto}}
