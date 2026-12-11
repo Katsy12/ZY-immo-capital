@@ -131,6 +131,19 @@
     if (t) track((DATA.analytics || {}).googleAdsTelegramLabel, 'contact_telegram');
     var c = e.target.closest && e.target.closest('a[href*="calendly.com"]');
     if (c) track((DATA.analytics || {}).googleAdsBookingLabel, 'book_consultation');
+    var w = e.target.closest && e.target.closest('a[href*="wa.me/"],a[href*="api.whatsapp.com"]');
+    if (w) track((DATA.analytics || {}).googleAdsWhatsappLabel, 'contact_whatsapp');
+    var ph = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (ph) track('', 'contact_phone');
+  });
+
+  /* ---------- configurable prices (shown only when set in the page data) ---------- */
+  var PR = DATA.prices || {};
+  doc.querySelectorAll('[data-price-key]').forEach(function (el) {
+    var v = PR[el.getAttribute('data-price-key')];
+    if (!v) return;
+    var slot = el.querySelector('[data-price-value]'); if (slot) slot.textContent = v;
+    el.hidden = false;
   });
   var consent = store.get('zy_consent');
   if (consent === 'analytics') loadAnalytics();
