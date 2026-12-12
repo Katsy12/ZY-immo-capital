@@ -536,3 +536,11 @@ main:focus{outline:none}
 .scope.scope-4{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:980px){.scope.scope-4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.scope.scope-4{grid-template-columns:1fr}}
 /* Fix: closed mobile menu must never catch taps (an open submenu used to stay clickable while invisible) */
 @media (max-width:1180px){.sub,.has-sub.open .sub,.has-sub:hover .sub{visibility:inherit}body:not(.nav-open) .main-nav{pointer-events:none}.nav-open .main-nav{pointer-events:auto}}
+.guide-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.guide-head h2{margin-bottom:.6em}.guide-head h3,.guide-steps h3{font-size:1.25rem;margin:1.6em 0 .8em}.guide-steps h3{margin-top:0}
+.checks{list-style:none;padding:0;margin:0}.checks li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.checks .i-check{flex:0 0 18px;margin-top:.25em;color:var(--gold-ink)}
+.steps-list{list-style:none;counter-reset:st;padding:0;margin:0}.steps-list li{counter-increment:st;position:relative;padding:0 0 18px 52px;display:flex;flex-direction:column;gap:4px}
+.steps-list li::before{content:counter(st);position:absolute;left:0;top:-2px;width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif,inherit);color:var(--gold-ink)}
+.steps-list strong{font-weight:600}.steps-list span{color:var(--muted)}
+.guide-note{margin-top:10px;font-size:.95rem}.guide-note a{color:var(--navy)}
+@media(max-width:900px){.guide-grid{grid-template-columns:1fr}}

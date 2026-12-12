@@ -53,6 +53,9 @@ for (const l of cfg.languages) {
   for (const l of cfg.languages) for (const a of all[l].insights.articles) {
     a.body = a.body.map((b) => b.replace(/<a href="\.\.\/([a-z0-9-]+)\/">([\s\S]*?)<\/a>/g, (m, slug, txt) => (live.has(slug) ? m : txt)));
   }
+  for (const l of cfg.languages) for (const sv of Object.values(all[l].services)) {
+    if (sv.guide && sv.guide.note) sv.guide.note = sv.guide.note.replace(/<a href="\.\.\/\.\.\/insights\/([a-z0-9-]+)\/">([\s\S]*?)<\/a>/g, (m, slug, txt) => (live.has(slug) ? m : txt));
+  }
 }
 for (const l of cfg.languages) {
   const ref = all[cfg.defaultLanguage].insights.articles.map((a) => a.slug).join();

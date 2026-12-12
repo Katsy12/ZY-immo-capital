@@ -160,7 +160,7 @@ module.exports = [
       `Am teuersten ist meist die falsche Reihenfolge. Eine Gesellschaft, die gegründet wird, bevor Steuerposition und Bankunterlagen geklärt sind, kann zu einem abgelehnten Konto oder einem ungeplanten Steuerergebnis führen. Mehr dazu in unseren Beiträgen <a href="../company-in-cyprus-order-of-steps/">zur richtigen Reihenfolge</a> und <a href="../why-cyprus-banks-refuse-accounts/">zu Kontoablehnungen</a>.`,
       `<h2>Nach der Gründung</h2>`,
       `Eine neue Gesellschaft lässt sich innerhalb von 60 Tagen nach der Gründung bei der Steuerbehörde registrieren und erhält ihre Steuernummer. Seit dem 1. Juli 2026 erledigen Gesellschaften mit HE-Nummer das über das System Tax For All mit CY Login.`,
-      `Unsere <a href="../../services/company-formation/">Koordination der Firmengründung</a> deckt den gesamten Ablauf ab, die Eintragung übernehmen befugte Fachleute.`,
+      `Wenn Sie bereit sind, eine <a href="../../services/company-formation/">Firma auf Zypern zu gründen</a>, koordinieren wir den gesamten Ablauf. Die Eintragung übernehmen befugte Fachleute.`,
       `<em>Allgemeine Information. Amtliche Gebühren können sich ändern, prüfen Sie vor der Einreichung die aktuelle Gebührenordnung des Handelsregisters.</em>`,
     ],
     sources: [

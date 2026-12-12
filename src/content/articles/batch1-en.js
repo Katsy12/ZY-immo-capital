@@ -160,7 +160,7 @@ module.exports = [
       `The most expensive part is usually the order of the steps. A company set up before the tax position and the bank file are clear can mean a refused bank account or a tax result you didn't plan for. We cover this in <a href="../company-in-cyprus-order-of-steps/">why the order of steps matters</a> and <a href="../why-cyprus-banks-refuse-accounts/">why Cyprus banks refuse accounts</a>.`,
       `<h2>After incorporation</h2>`,
       `A new company registers with the Tax Department to get its tax identification number, within 60 days of incorporation. Since 1 July 2026 companies with an HE number do this through the Tax For All system using CY Login.`,
-      `Our <a href="../../services/company-formation/">company formation coordination</a> covers the whole sequence, with incorporation filed by authorised professionals.`,
+      `When you're ready to <a href="../../services/company-formation/">set up a company in Cyprus</a>, we coordinate the whole sequence, with incorporation filed by authorised professionals.`,
       `<em>General information only. Official fees can change, so check the Registrar's current schedule before you file.</em>`,
     ],
     sources: [

@@ -495,6 +495,13 @@ function servicePage(ctx, slug) {
   const sections = [];
 
   sections.push(`<section class="section intro intro-svc"><div class="container intro-grid"><p class="lede reveal">${s.intro[0]}</p><div class="intro-body reveal">${s.intro.slice(1).map((p) => `<p>${p}</p>`).join('')}</div></div></section>`);
+  if (s.guide) {
+    const g = s.guide;
+    sections.push(`<section class="section bg-ivory" aria-labelledby="guide-title"><div class="container guide-grid">
+<div class="guide-head reveal"><h2 id="guide-title">${g.title}</h2><p>${g.intro}</p><h3>${g.reqTitle}</h3><ul class="checks">${g.req.map((x) => `<li>${I.ui.check || ''}<span>${x}</span></li>`).join('')}</ul></div>
+<div class="guide-steps reveal"><h3>${g.stepsTitle}</h3><ol class="steps-list">${g.steps.map((x) => `<li><strong>${x.t}</strong><span>${x.d}</span></li>`).join('')}</ol><p class="guide-note">${g.note}</p></div>
+</div></section>`);
+  }
 
   if (s.tracks) {
     sections.push(`<section class="section bg-ivory" aria-labelledby="tracks-title"><div class="container">
