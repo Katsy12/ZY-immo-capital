@@ -45,6 +45,19 @@ module.exports = {
         ],
         note: `Buying property does not give residence on its own. Read more in our articles on <a href="../../insights/residence-through-own-company-cyprus/">residence through your own company</a> and <a href="../../insights/cyprus-tax-residency-60-day-rule/">Cyprus tax residency</a>. Sources: ${src.mig}, ${src.dn}, ${src.pr}.`,
       },
+      table: {
+        title: `Residence routes compared`,
+        intro: `A quick view of which route is closest to your situation. A lawyer makes the final call on the ground.`,
+        head: [`Route`, `Who it suits`, `Main condition`, `Status`, `Work in Cyprus`],
+        rows: [
+          [`EU citizens (MEU1)`, `EU nationals`, `Register within 4 months of arrival`, `Registration`, `Yes, freely`],
+          [`Your own company (BSC)`, `Founders and key staff`, `Company on the BSC register, at least €200,000 invested, a real office`, `Temporary`, `For that company`],
+          [`Permanent residence by investment`, `Non-EU investors`, `At least €300,000 invested and €50,000 annual income`, `Permanent`, `Not a general work permit`],
+          [`Digital Nomad Visa`, `Non-EU remote workers`, `Net income of at least €3,500 a month from abroad`, `Temporary, 1 year plus 2 on renewal`, `Only for employers and clients abroad`],
+          [`Category F`, `People living on income from abroad`, `Stable income from abroad, amount confirmed by a lawyer`, `Permanent`, `Generally no`],
+        ],
+        note: `General information as of December 2026, not legal advice. Requirements change, so a licensed lawyer checks them before you apply.`,
+      },
       faqAdd: [
         { q: `Can UK citizens move to Cyprus after Brexit?`, a: `Yes, but UK nationals arriving now are treated as non-EU citizens and need a residence permit on one of the routes above. People who were already registered under the Withdrawal Agreement keep their own status.` },
         { q: `Can I work in Cyprus with a residence permit?`, a: `It depends on the ground. EU citizens work freely. A permit through a BSC company lets you work for that company. The Digital Nomad Visa does not allow work for a Cyprus employer, and permanent residence by investment is not a general work permit. Your lawyer confirms the details for your case.` },

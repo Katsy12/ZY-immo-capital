@@ -45,6 +45,19 @@ module.exports = {
         ],
         note: `Ein Immobilienkauf allein begründet kein Aufenthaltsrecht. Mehr dazu in unseren Artikeln über den <a href="../../insights/residence-through-own-company-cyprus/">Aufenthalt über die eigene Firma</a> und den <a href="../../insights/cyprus-tax-residency-60-day-rule/">Steuerwohnsitz auf Zypern</a>. Quellen: ${src.mig}, ${src.dn}, ${src.pr}.`,
       },
+      table: {
+        title: `Aufenthaltswege im Vergleich`,
+        intro: `Ein schneller Überblick, welcher Weg zu Ihrer Situation passt. Die endgültige Wahl trifft ein Anwalt.`,
+        head: [`Weg`, `Für wen`, `Hauptbedingung`, `Status`, `Arbeit auf Zypern`],
+        rows: [
+          [`EU-Bürger (MEU1)`, `Staatsangehörige der EU`, `Anmeldung innerhalb von 4 Monaten nach Einreise`, `Anmeldung`, `Ja, frei`],
+          [`Eigene Firma (BSC)`, `Gründer und Schlüsselpersonal`, `Firma im BSC-Register, mindestens 200.000 Euro Investition, echtes Büro`, `Befristet`, `Für diese Firma`],
+          [`Daueraufenthalt durch Investition`, `Investoren aus Drittstaaten`, `Mindestens 300.000 Euro Investition und 50.000 Euro Jahreseinkommen`, `Dauerhaft`, `Keine allgemeine Arbeitserlaubnis`],
+          [`Digital-Nomad-Visum`, `Remote-Arbeitende aus Drittstaaten`, `Nettoeinkommen ab 3.500 Euro im Monat aus dem Ausland`, `Befristet, 1 Jahr plus 2 bei Verlängerung`, `Nur für Arbeitgeber und Kunden im Ausland`],
+          [`Kategorie F`, `Menschen mit Einkommen aus dem Ausland`, `Stabiles Auslandseinkommen, Höhe klärt ein Anwalt`, `Dauerhaft`, `In der Regel nein`],
+        ],
+        note: `Allgemeine Information, Stand Dezember 2026, keine Rechtsberatung. Die Anforderungen ändern sich, deshalb prüft ein lizenzierter Anwalt sie vor dem Antrag.`,
+      },
       faqAdd: [
         { q: `Können Rentner nach Zypern auswandern?`, a: `Ja. EU-Bürger melden sich mit Nachweis ausreichender Mittel und einer Krankenversicherung über MEU1 an. Rentner aus Drittstaaten nutzen meist die Kategorie F oder eine Besuchergenehmigung. Welche Unterlagen nötig sind, prüft Ihr Anwalt.` },
         { q: `Darf ich mit einer Aufenthaltsgenehmigung auf Zypern arbeiten?`, a: `Das hängt vom Aufenthaltsgrund ab. EU-Bürger arbeiten frei. Eine Genehmigung über eine BSC-Firma erlaubt die Arbeit für diese Firma. Das Digital-Nomad-Visum erlaubt keine Arbeit für einen zyprischen Arbeitgeber, und der Daueraufenthalt durch Investition ist keine allgemeine Arbeitserlaubnis. Details klärt Ihr Anwalt.` },

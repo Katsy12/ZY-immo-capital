@@ -21,7 +21,7 @@ module.exports = {
     rolesLead: `We keep responsibilities clear from the first conversation. You always know who is providing which service.`,
     rolesUs: `Coordinated by ZY IMMO`, rolesLegal: `Independent legal partners`, rolesThird: `Accounting, banking and other professionals`,
     scopeTitle: `What we coordinate`, journeyTitle: `How the process works`, docsTitle: `Documents checklist`, faqTitle: `Frequently asked questions`,
-    sourcesTitle: `Sources`, sourcesNote: `Sources checked on {date}. Rules and practice change, so confirm your own situation with a licensed professional before acting.`, topics: { company: `Company setup`, tax: `Tax residency`, banking: `Banking`, residence: `Residence & relocation`, property: `Property investment` }, allTopics: `All topics`,
+    toc: `Contents`, authorBio: `Founder of ZY IMMO Capital. She has lived in Cyprus for 20 years and run businesses here for 15, and holds an MSc in Real Estate from Neapolis University Pafos. She coordinates companies, banking, tax residency and relocation with licensed lawyers and accountants.`, authorMore: `About the author`, sourcesTitle: `Sources`, sourcesNote: `Sources checked on {date}. Rules and practice change, so confirm your own situation with a licensed professional before acting.`, topics: { company: `Company setup`, tax: `Tax residency`, banking: `Banking`, residence: `Residence & relocation`, property: `Property investment` }, allTopics: `All topics`,
     updated: `Last updated`, minRead: `min read`, published: `Published`,
     faqMore: `Can't find your question?`, faqMoreLink: `Ask us directly`,
     related: `Other services`, breadcrumb: `Breadcrumb`, backHome: `Back to the homepage`,

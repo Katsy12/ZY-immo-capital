@@ -504,6 +504,15 @@ function servicePage(ctx, slug) {
 </div></section>`);
   }
 
+  if (s.table) {
+    const t = s.table;
+    sections.push(`<section class="section" aria-labelledby="cmp-title"><div class="container">
+<div class="section-head"><h2 id="cmp-title">${t.title}</h2>${t.intro ? `<p>${t.intro}</p>` : ''}</div>
+<div class="cmp-wrap reveal"><table class="cmp"><thead><tr>${t.head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((x, i) => (i === 0 ? `<th scope="row">${x}</th>` : `<td>${x}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>
+${t.note ? `<p class="small muted cmp-note">${t.note}</p>` : ''}
+</div></section>`);
+  }
+
   if (s.tracks) {
     sections.push(`<section class="section bg-ivory" aria-labelledby="tracks-title"><div class="container">
 <div class="section-head"><h2 id="tracks-title">${u.scopeTitle}</h2></div>
@@ -636,17 +645,29 @@ function article(ctx, a) {
   });
   const svcBox = a.services && a.services.length ? `<aside class="article-svc"><p class="h-small">${u.related}</p><ul class="related">${a.services.map((x) => `<li><a href="${url(lang, `services/${x}/`)}"><span class="sub-ic">${I.service[c.services[x].icon]}</span><span>${c.services[x].nav}</span>${I.ui.arrow}</a></li>`).join('')}</ul></aside>` : '';
   const src = a.sources && a.sources.length ? `<section class="sources" aria-labelledby="src-title"><h2 id="src-title">${u.sourcesTitle}</h2><ol>${a.sources.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${x.t}</a></li>`).join('')}</ol><p class="small muted">${u.sourcesNote.replace('{date}', fmtDate(lang, a.updated || a.date))}</p></section>` : '';
+  // Table of contents from H2s (3 or more), with anchor ids
+  let n = 0; const toc = [];
+  const blocks = a.body.map((b) => b.replace(/^<h2>([\s\S]*?)<\/h2>/, (m, t) => { n++; toc.push({ id: `s${n}`, t: strip(t) }); return `<h2 id="s${n}">${t}</h2>`; }));
+  const tocBox = toc.length >= 3 ? `<nav class="toc" aria-label="${u.toc}"><p class="h-small">${u.toc}</p><ol>${toc.map((x) => `<li><a href="#${x.id}">${x.t}</a></li>`).join('')}</ol></nav>` : '';
+  const f = cfg.founder; const af = c.about.founder;
+  const ph = (sz) => (f && f.photo ? `<img src="${ctx.asset(`img/${f.photo}-320.jpg`)}" width="${sz}" height="${sz}" alt="${esc(f.name)}" loading="lazy" decoding="async">` : '');
+  const byline = f && af ? `<p class="byline">${ph(40)}<span><a href="${url(lang, 'about/')}">${af.name}</a><span class="byline-role">${af.role}</span></span></p>` : '';
+  const upd = a.updated && a.updated !== a.date ? `<span aria-hidden="true">·</span>${u.updated} <time datetime="${a.updated}">${fmtDate(lang, a.updated)}</time>` : '';
+  const authorBox = f && af ? `<aside class="author-box">${ph(72)}<div><p class="h-small">${af.title}</p><p class="author-name"><a href="${url(lang, 'about/')}">${af.name}</a></p><p>${u.authorBio}</p><p class="author-links"><a class="link-arrow" href="${url(lang, 'about/')}">${u.authorMore}${I.ui.arrow}</a>${f.linkedin ? `<a class="link-arrow" href="${esc(f.linkedin)}" target="_blank" rel="noopener me">LinkedIn${I.ui.arrow}</a>` : ''}</p></div></aside>` : '';
   const body = `
 <article class="article">
 <header class="page-hero article-hero"><div class="container narrow">
 ${breadcrumbs(ctx, [{ name: u.insights, path: 'insights/' }, { name: a.title, path: ctx.path }])}
-<p class="post-meta"><time datetime="${a.date}">${fmtDate(lang, a.date)}</time><span aria-hidden="true">·</span>${a.read} ${u.minRead}</p>
+<p class="post-meta"><time datetime="${a.date}">${fmtDate(lang, a.date)}</time>${upd}<span aria-hidden="true">·</span>${a.read} ${u.minRead}</p>
 <h1>${a.title}</h1>
 <p class="page-lead">${a.desc}</p>
+${byline}
 </div></header>
 <div class="section-tight"><div class="container narrow prose">
-${a.body.map((b) => (/^<(h[23]|ul|ol|table|div|aside|blockquote)/.test(b) ? b : `<p>${b}</p>`)).join('\n')}
+${tocBox}
+${blocks.map((b) => (/^<(h[23]|ul|ol|table|div|aside|blockquote)/.test(b) ? b : `<p>${b}</p>`)).join('\n')}
 ${a.cta ? articleCta(ctx) : ''}
+${authorBox}
 ${svcBox}
 ${src}
 <p class="back"><a class="link-arrow" href="${url(lang, 'insights/')}">${u.backToInsights}${I.ui.arrow}</a></p>

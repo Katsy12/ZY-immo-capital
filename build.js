@@ -33,6 +33,7 @@ for (const l of cfg.languages) {
     if (p.h1) s.h1 = p.h1;
     if (p.lead) s.lead = p.lead;
     if (p.guide) s.guide = p.guide;
+    if (p.table) s.table = p.table;
     if (p.faqAdd && p.faqAdd.length) s.faq = [...(s.faq || []), ...p.faqAdd];
   }
 }
