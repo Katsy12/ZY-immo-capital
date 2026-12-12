@@ -113,6 +113,8 @@ for (const f of ['css/site.css', 'js/site.js']) hash.update(fs.readFileSync(path
 const version = hash.digest('hex').slice(0, 8);
 
 copyDir(path.join(ROOT, 'src/assets'), path.join(OUT, 'assets'));
+// Files that must sit at the site root (e.g. Google Search Console verification)
+if (fs.existsSync(path.join(ROOT, 'src/root'))) copyDir(path.join(ROOT, 'src/root'), OUT);
 
 let count = 0;
 const sitemap = [];
