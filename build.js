@@ -57,6 +57,21 @@ for (const l of cfg.languages) {
 }
 if (problems) { console.error(`\n${problems} content structure problem(s). Fix them so all languages match.`); process.exit(1); }
 
+/* Dedicated residence-route pages (src/content/residence/<lang>.js), same structure in every language */
+for (const l of cfg.languages) {
+  const f = path.join(ROOT, `src/content/residence/${l}.js`);
+  if (fs.existsSync(f)) all[l].residence = require(f);
+}
+{
+  const ref = all[cfg.defaultLanguage].residence;
+  if (ref) for (const l of cfg.languages) {
+    const r = all[l].residence;
+    const a = new Set(shape(ref)); const b = new Set(r ? shape(r) : []);
+    const diff = [...a].filter((k) => !b.has(k)).concat([...b].filter((k) => !a.has(k)));
+    if (diff.length || r.pages.map((x) => x.slug).join() !== ref.pages.map((x) => x.slug).join()) { console.error(`[${l}] residence pages differ: ${diff.slice(0, 5).join(', ')}`); process.exit(1); }
+  }
+}
+
 /* ---------- editorial hub: articles written natively per language (bodies may differ in structure) ---------- */
 const hub = require('./src/content/articles/index.js');
 // Scheduled publishing: an article dated after the build date stays out of the site until a later build.
@@ -85,6 +100,7 @@ for (const l of cfg.languages) {
 function routes(c) {
   const r = [{ key: 'home', path: '' }, { key: 'services', path: 'services/' }];
   for (const slug of Object.keys(c.services)) r.push({ key: 'service', slug, path: `services/${slug}/` });
+  if (c.residence) for (const pg of c.residence.pages) r.push({ key: 'residence', page: pg, path: `services/${c.residence.parent}/${pg.slug}/` });
   r.push({ key: 'about', path: 'about/' }, { key: 'insights', path: 'insights/' });
   for (const a of c.insights.articles) r.push({ key: 'article', article: a, path: `insights/${a.slug}/` });
   r.push({ key: 'contact', path: 'contact/' });
@@ -145,6 +161,7 @@ for (const lang of cfg.languages) {
       case 'home': html = T.home(ctx); break;
       case 'services': html = T.servicesIndex(ctx); break;
       case 'service': html = T.servicePage(ctx, r.slug); break;
+      case 'residence': html = T.residencePage(ctx, r.page); break;
       case 'about': html = T.about(ctx); break;
       case 'insights': html = T.insightsIndex(ctx); break;
       case 'article': html = T.article(ctx, r.article); break;

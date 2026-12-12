@@ -504,11 +504,19 @@ function servicePage(ctx, slug) {
 </div></section>`);
   }
 
+  const R = c.residence && c.residence.parent === slug ? c.residence : null;
+  const subUrl = (i) => (R && R.pages[i] ? url(lang, `services/${slug}/${R.pages[i].slug}/`) : '');
+  if (R) {
+    sections.push(`<section class="section bg-white" aria-labelledby="routes-title"><div class="container">
+<div class="section-head"><h2 id="routes-title">${R.hubTitle}</h2><p>${R.hubIntro}</p></div>
+<ul class="related routes">${R.pages.map((pg) => `<li><a href="${url(lang, `services/${slug}/${pg.slug}/`)}"><span>${pg.nav}</span>${I.ui.arrow}</a></li>`).join('')}</ul>
+</div></section>`);
+  }
   if (s.table) {
     const t = s.table;
     sections.push(`<section class="section" aria-labelledby="cmp-title"><div class="container">
 <div class="section-head"><h2 id="cmp-title">${t.title}</h2>${t.intro ? `<p>${t.intro}</p>` : ''}</div>
-<div class="cmp-wrap reveal"><table class="cmp"><thead><tr>${t.head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((x, i) => (i === 0 ? `<th scope="row">${x}</th>` : `<td>${x}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>
+<div class="cmp-wrap reveal"><table class="cmp"><thead><tr>${t.head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r, ri) => `<tr>${r.map((x, i) => (i === 0 ? `<th scope="row">${subUrl(ri) ? `<a href="${subUrl(ri)}">${x}</a>` : x}</th>` : `<td>${x}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>
 ${t.note ? `<p class="small muted cmp-note">${t.note}</p>` : ''}
 </div></section>`);
   }
@@ -578,6 +586,43 @@ ${pageHero(ctx, {
 ${sections.join('\n')}
 ${finalCta(ctx)}`;
   return layout(ctx, { meta: s.meta, body, key: `service-${slug}` });
+}
+
+function residencePage(ctx, pg) {
+  const { c, lang, url, cfg } = ctx; const R = c.residence; const u = c.ui; const parent = c.services[R.parent];
+  ctx.jsonld.push({
+    '@context': 'https://schema.org', '@type': 'Service', name: strip(pg.h1), description: strip(pg.meta.description),
+    serviceType: strip(pg.nav), areaServed: { '@type': 'Country', name: 'Cyprus' }, inLanguage: lang,
+    provider: { '@type': 'Organization', '@id': `${cfg.siteUrl}/#organization`, name: cfg.legalName, url: `${cfg.siteUrl}/` }, url: ctx.abs(lang, ctx.path),
+  });
+  const parentUrl = url(lang, `services/${R.parent}/`);
+  const ctaHref = `${parentUrl}#assessment`;
+  const others = R.pages.filter((x) => x.slug !== pg.slug).map((x) => `<li><a href="${url(lang, `services/${R.parent}/${x.slug}/`)}"><span>${x.nav}</span>${I.ui.arrow}</a></li>`).join('');
+  const body = `
+${pageHero(ctx, {
+    trail: [{ name: u.services, path: 'services/' }, { name: parent.nav, path: `services/${R.parent}/` }, { name: pg.nav, path: ctx.path }],
+    title: pg.h1, lead: pg.lead, icon: I.service[parent.icon],
+    actions: btn(ctaHref, u.form.submitAssessment) + (cfg.contact.calendly ? `<a class="btn btn-ghost" href="${esc(cfg.contact.calendly)}" target="_blank" rel="noopener">${c.ui.bookCall}${I.ui.arrow}</a>` : ''),
+  })}
+<section class="section intro intro-svc"><div class="container intro-grid"><p class="lede reveal">${pg.intro[0]}</p><div class="intro-body reveal">${pg.intro.slice(1).map((p) => `<p>${p}</p>`).join('')}</div></div></section>
+<section class="section bg-ivory" aria-labelledby="facts-title"><div class="container">
+<div class="section-head"><h2 id="facts-title">${R.factsTitle}</h2></div>
+<dl class="facts reveal">${pg.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+</div></section>
+<section class="section" aria-labelledby="req-title"><div class="container guide-grid">
+<div class="guide-head reveal"><h2 id="req-title">${pg.reqTitle}</h2><ul class="checks">${pg.req.map((x) => `<li>${I.ui.check || ''}<span>${x}</span></li>`).join('')}</ul>
+<h3>${R.limitsTitle}</h3><ul class="limits">${pg.limits.map((x) => `<li>${x}</li>`).join('')}</ul></div>
+<div class="guide-steps reveal"><h2 class="h3-like">${pg.stepsTitle}</h2><ol class="steps-list">${pg.steps.map((x) => `<li><strong>${x.t}</strong><span>${x.d}</span></li>`).join('')}</ol></div>
+</div></section>
+<section class="section-tight"><div class="container"><div class="cta-panel reveal"><div><h2>${parent.formTitle}</h2><p>${parent.formLead}</p></div>${btn(ctaHref, u.form.submitAssessment, 'btn-light')}</div></div></section>
+${faqBlock(ctx, pg.faq, u.faqTitle, 'bg-white')}
+<section class="section-tight"><div class="container narrow">
+<section class="sources" aria-labelledby="src-title"><h2 id="src-title">${u.sourcesTitle}</h2><ol>${pg.sources.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${x.t}</a></li>`).join('')}</ol></section>
+${noteBox(ctx, R.disclaimer, true)}
+</div></section>
+<section class="section-tight related-sec" aria-labelledby="other-title"><div class="container"><h2 id="other-title" class="h-small">${R.otherTitle}</h2><ul class="related">${others}<li><a href="${parentUrl}"><span class="sub-ic">${I.service[parent.icon]}</span><span>${parent.nav}</span>${I.ui.arrow}</a></li></ul></div></section>
+${finalCta(ctx)}`;
+  return layout(ctx, { meta: pg.meta, body, key: `service-${R.parent}` });
 }
 
 function about(ctx) {
@@ -776,4 +821,4 @@ function notFound(ctx) {
   return layout(ctx, { meta: p.meta, body, key: 'notfound', noindex: true });
 }
 
-module.exports = { landing, home, servicesIndex, servicePage, about, insightsIndex, article, contact, legal, notFound, esc };
+module.exports = { landing, home, servicesIndex, servicePage, residencePage, about, insightsIndex, article, contact, legal, notFound, esc };

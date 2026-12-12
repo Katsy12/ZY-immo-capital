@@ -552,3 +552,10 @@ main:focus{outline:none}
 .prose .author-box{display:flex;gap:20px;align-items:flex-start;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0;margin:2.4em 0}.prose .author-box img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}.prose .author-box p{margin:0 0 .5em}.prose .author-name{font-weight:600;font-size:1.1rem}.prose .author-name a{text-decoration:none}.author-links{display:flex;gap:20px;flex-wrap:wrap}
 /* Service comparison table */
 .cmp-wrap{overflow-x:auto}.cmp{width:100%;border-collapse:collapse;font-size:.95rem;min-width:720px}.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:14px 12px;text-align:left;vertical-align:top}.cmp thead th{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-ink)}.cmp tbody th{font-weight:600}.cmp-note{margin-top:1rem}
+
+/* Residence route pages */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px;gap:0;border-top:1px solid var(--line);margin:0}.facts>div{padding:20px 24px 20px 0;border-bottom:1px solid var(--line)}.facts dt{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:.4em}.facts dd{margin:0;font-size:1.02rem;line-height:1.55}
+.limits{list-style:none;padding:0;margin:.6em 0 0}.limits li{position:relative;padding:10px 0 10px 26px;border-bottom:1px solid var(--line)}.limits li::before{content:"";position:absolute;left:4px;top:19px;width:10px;height:1.5px;background:var(--gold-ink)}
+.guide-head h3{margin-top:2rem}.h3-like{font-size:1.25rem;margin-bottom:1rem}
+.routes{grid-template-columns:repeat(5,minmax(0,1fr))}@media (max-width:980px){.routes{grid-template-columns:1fr}}
+@media (max-width:860px){.facts{grid-template-columns:1fr}}
