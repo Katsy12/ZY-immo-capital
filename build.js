@@ -161,16 +161,13 @@ for (const l of lpLangs) {
 /* Root: language redirect (stored choice > browser language > English) */
 {
   const target = PREVIEW ? "l+'/index.html'" : `'${BASE}/'+l+'/'`;
-  const alts = cfg.languages.map((l) => `<link rel="alternate" hreflang="${l}" href="${cfg.siteUrl}/${l}/">`).join('\n');
   const links = cfg.languages.map((l) => `<li><a href="${PREVIEW ? `${l}/index.html` : `${BASE}/${l}/`}" hreflang="${l}" lang="${l}">${all[l].name}</a></li>`).join('');
   write('index.html', `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZY IMMO | Corporate &amp; Private Client Services in Cyprus</title>
 ${PREVIEW ? '<meta name="claude:search" content="Preview of the ZY IMMO corporate website in English, Russian and German. Opens the visitor\'s language automatically; navy, ivory and gold private-banking style.">' : ''}
 <meta name="description" content="${T.esc(all.en.home.meta.description)}">
-<link rel="canonical" href="${cfg.siteUrl}/">
-${alts}
-<link rel="alternate" hreflang="x-default" href="${cfg.siteUrl}/">
+<link rel="canonical" href="${cfg.siteUrl}/${cfg.defaultLanguage}/">
 <link rel="icon" href="${PREVIEW ? '' : `${BASE}/`}assets/img/favicon.svg" type="image/svg+xml">
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#17263B;color:#F7F6F2;font:16px/1.6 system-ui,sans-serif}ul{list-style:none;padding:0;display:flex;gap:24px}a{color:#F7F6F2}</style>
 <script>(function(){var L=${JSON.stringify(cfg.languages)},l=null;try{l=localStorage.getItem('zy_lang')}catch(e){}
@@ -186,7 +183,7 @@ if (!PREVIEW) {
     <loc>${cfg.siteUrl}/${l}/${p}</loc>
     <lastmod>${today}</lastmod>
 ${cfg.languages.map((x) => `    <xhtml:link rel="alternate" hreflang="${x}" href="${cfg.siteUrl}/${x}/${p}"/>`).join('\n')}
-    <xhtml:link rel="alternate" hreflang="x-default" href="${p === '' ? `${cfg.siteUrl}/` : `${cfg.siteUrl}/${cfg.defaultLanguage}/${p}`}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${cfg.siteUrl}/${cfg.defaultLanguage}/${p}"/>
   </url>`).join('\n')).join('\n');
   const lpUrls = lpBase.map((lp) => lpLangs.map((l) => `  <url>
     <loc>${cfg.siteUrl}/${l}/lp/${lp.slug}/</loc>

@@ -292,7 +292,7 @@ function layout(ctx, { meta, body, key, ogType = 'website', noindex = false }) {
   const { cfg, lang } = ctx;
   const canonical = ctx.abs(lang, ctx.path);
   const alts = (ctx.langs || cfg.languages).map((l) => `<link rel="alternate" hreflang="${l}" href="${ctx.abs(l, ctx.path)}">`).join('\n');
-  const xdef = ctx.path === '' ? `${cfg.siteUrl}/` : ctx.abs(cfg.defaultLanguage, ctx.path);
+  const xdef = ctx.abs(cfg.defaultLanguage, ctx.path);
   const ogAlt = (ctx.langs || cfg.languages).filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${cfg.locales[l]}">`).join('\n');
   const ogImg = `${cfg.siteUrl}/assets/img/og-${lang}.png`;
   const fontPreload = lang === 'ru'
