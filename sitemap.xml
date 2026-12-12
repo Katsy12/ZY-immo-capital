@@ -6,7 +6,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/"/>
   </url>
   <url>
     <loc>https://zyimmo.com/ru/</loc>
@@ -14,7 +14,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/"/>
   </url>
   <url>
     <loc>https://zyimmo.com/de/</loc>
@@ -22,7 +22,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/"/>
   </url>
   <url>
     <loc>https://zyimmo.com/en/services/</loc>
