@@ -155,7 +155,7 @@ module.exports = [
       `<h2>The real costs: professional and running</h2>`,
       `These depend on your structure and on who you work with, so we don't publish a single figure. Budget for:`,
       `<ul><li>the lawyer who prepares and signs the incorporation documents;</li><li>a registered office address and a company secretary;</li><li>bookkeeping and annual financial statements, and an audit where it applies;</li><li>tax registration and, if relevant, VAT registration;</li><li>payroll and social insurance if the company employs anyone, including you;</li><li>bank account fees;</li><li>real office premises if you need substance in Cyprus or plan a <a href="../residence-through-own-company-cyprus/">registration with the Business Support Centre</a>.</li></ul>`,
-      `Ask every provider to separate their own fee from official charges and partner fees. That's how we quote too.`,
+      `Ask every provider exactly what's included and which official fees come on top. That's how we work too: one package price, with government fees charged separately at cost.`,
       `<h2>The cost that isn't on any invoice</h2>`,
       `The most expensive part is usually the order of the steps. A company set up before the tax position and the bank file are clear can mean a refused bank account or a tax result you didn't plan for. We cover this in <a href="../company-in-cyprus-order-of-steps/">why the order of steps matters</a> and <a href="../why-cyprus-banks-refuse-accounts/">why Cyprus banks refuse accounts</a>.`,
       `<h2>After incorporation</h2>`,

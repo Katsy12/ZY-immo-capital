@@ -155,7 +155,7 @@ module.exports = [
       `<h2>Die eigentlichen Kosten: Honorare und laufender Betrieb</h2>`,
       `Sie hängen von Ihrer Struktur und Ihren Dienstleistern ab, deshalb nennen wir keine Pauschalzahl. Planen Sie ein:`,
       `<ul><li>den Anwalt, der die Gründungsunterlagen erstellt und unterzeichnet;</li><li>eine Sitzadresse und einen Company Secretary;</li><li>Buchhaltung und Jahresabschluss sowie gegebenenfalls eine Abschlussprüfung;</li><li>die steuerliche Registrierung und, falls nötig, die Umsatzsteuerregistrierung;</li><li>Lohnsteuer und Sozialversicherung, sobald die Gesellschaft jemanden beschäftigt, auch Sie selbst;</li><li>Kontoführungsgebühren;</li><li>echte Büroräume, wenn Sie Substanz in Zypern brauchen oder eine <a href="../residence-through-own-company-cyprus/">Registrierung beim Business Support Centre</a> planen.</li></ul>`,
-      `Bitten Sie jeden Anbieter, sein Honorar von amtlichen Gebühren und Partnerkosten zu trennen. So kalkulieren auch wir.`,
+      `Fragen Sie jeden Anbieter, was genau enthalten ist und welche amtlichen Gebühren hinzukommen. So arbeiten auch wir: ein Paketpreis, amtliche Gebühren separat zum Selbstkostenpreis.`,
       `<h2>Die Kosten, die auf keiner Rechnung stehen</h2>`,
       `Am teuersten ist meist die falsche Reihenfolge. Eine Gesellschaft, die gegründet wird, bevor Steuerposition und Bankunterlagen geklärt sind, kann zu einem abgelehnten Konto oder einem ungeplanten Steuerergebnis führen. Mehr dazu in unseren Beiträgen <a href="../company-in-cyprus-order-of-steps/">zur richtigen Reihenfolge</a> und <a href="../why-cyprus-banks-refuse-accounts/">zu Kontoablehnungen</a>.`,
       `<h2>Nach der Gründung</h2>`,

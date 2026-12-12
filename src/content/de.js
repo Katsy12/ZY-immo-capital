@@ -223,14 +223,14 @@ module.exports = {
       },
       faq: [
         { q: `Kann ich alleiniger Gesellschafter und Geschäftsführer sein?`, a: `Häufig kann eine Person beide Rollen übernehmen. Jede zyprische Gesellschaft benötigt jedoch zusätzlich einen Company Secretary, und Banken sowie Steuerregeln achten genau darauf, wo die Gesellschaft tatsächlich geleitet wird. Was für Sie sinnvoll ist, klären wir gemeinsam mit den zuständigen Fachleuten.` },
-        { q: `Was kostet die Firmengründung auf Zypern?`, a: `Die amtlichen Gebühren sind gering: 10 Euro für die Namensgenehmigung und 165 Euro für die Eintragung. Die Hauptkosten sind Anwalt, Company Secretary, Sitzadresse und Buchhaltung, abhängig von Ihrer Struktur. Unser Angebot weist jede Position einzeln aus.` },
+        { q: `Was kostet die Firmengründung auf Zypern?`, a: `Die amtlichen Gebühren sind gering: 10 Euro für die Namensgenehmigung und 165 Euro für die Eintragung. Die Hauptkosten sind Anwalt, Company Secretary, Sitzadresse und Buchhaltung, abhängig von Ihrer Struktur. Den Paketpreis nennen wir nach einem Gespräch über Ihre Situation, amtliche Gebühren werden separat zum Selbstkostenpreis berechnet.` },
         { q: `Kann ich eine zyprische Firma gründen, ohne dort zu wohnen?`, a: `Ja, Eigentümer und Direktor dürfen Nicht-Ansässige sein. Für die steuerliche Ansässigkeit der Gesellschaft und für die Bank zählt aber, von wo sie tatsächlich geführt wird. Ohne durchdachte Struktur hat die Bank meist Fragen.` },
         { q: `Welche Steuern zahlt eine zyprische Gesellschaft?`, a: `Seit dem 1. Januar 2026 beträgt die Körperschaftsteuer auf Zypern 15%. Steuern auf Dividenden, Umsatzsteuer und alles Weitere hängen von Ihrer Situation ab, die genaue Rechnung macht ein lizenzierter Steuerberater.` },
         { q: `Bekomme ich mit meiner eigenen Firma einen Aufenthaltstitel?`, a: `Nicht automatisch. Eine beim Business Support Centre registrierte Gesellschaft kann aber Arbeitserlaubnisse für Direktoren und Schlüsselpersonal beantragen. Seit dem 1. Dezember 2026 hängt das von Branche und echter Tätigkeit der Gesellschaft auf Zypern ab.` },
         { q: `Unterstützen Sie beim Aufbau von Substanz auf Zypern?`, a: `Ja. Wir können Geschäftsanschrift, Büroräume und lokale Verwaltungsunterstützung über zugelassene Anbieter koordinieren. Ob dies in Ihrer Situation ausreicht, sollte Ihr Steuerberater bestätigen.` },
         { q: `Was geschieht nach der Gründung?`, a: `Eine Gesellschaft hat laufende Pflichten: Jahresmeldungen, Abschlüsse, Prüfung, Steuererklärungen und aktuelle Register. All das können wir im Rahmen unserer Corporate Services koordinieren.` },
       ],
-      cta: { title: `Angebot anfordern`, text: `Beschreiben Sie uns die geplante Gesellschaft. Sie erhalten ein individuelles Angebot, in dem alle Beteiligten und Kosten klar getrennt ausgewiesen sind.`, button: `Angebot anfordern` },
+      cta: { title: `Angebot anfordern`, text: `Beschreiben Sie uns die geplante Gesellschaft. Wir besprechen Ihre Situation und nennen Ihnen den Paketpreis, amtliche Gebühren werden separat zum Selbstkostenpreis berechnet.`, button: `Angebot anfordern` },
     },
 
     'corporate-services': {

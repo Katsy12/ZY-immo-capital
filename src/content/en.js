@@ -223,14 +223,14 @@ module.exports = {
       },
       faq: [
         { q: `Can I be the only shareholder and director?`, a: `Often a single person can hold both roles, but every Cyprus company also needs a company secretary, and banks and tax rules look closely at where a company is actually managed. We'll go through what makes sense for you with the relevant professionals.` },
-        { q: `How much does it cost to set up a company in Cyprus?`, a: `Official fees are small: €10 for name approval and €165 for incorporation. The main costs are the lawyer, company secretary, registered office and accounting, and they depend on your structure. Our quote shows every item separately.` },
+        { q: `How much does it cost to set up a company in Cyprus?`, a: `Official fees are small: €10 for name approval and €165 for incorporation. The main costs are the lawyer, company secretary, registered office and accounting, and they depend on your structure. We name the package price after a conversation about your situation; government fees are charged separately at cost.` },
         { q: `Can I set up a Cyprus company without living there?`, a: `Yes, a non-resident can be the owner and director. But for the company's tax residence and for the bank, where it's really managed from matters, so without a clear structure banks usually have questions.` },
         { q: `What tax does a Cyprus company pay?`, a: `From 1 January 2026 the corporate tax rate in Cyprus is 15%. Tax on dividends, VAT and the rest depend on your situation; a licensed tax adviser calculates your case.` },
         { q: `Does my own Cyprus company give me residence?`, a: `Not by itself. But a company registered with the Business Support Centre can obtain work permits for directors and key staff. Since 1 December 2026 that depends on the company's sector and its real activity in Cyprus.` },
         { q: `Can you help with substance in Cyprus?`, a: `Yes. We can coordinate a registered office, office space and local administrative support through licensed providers. Whether this is enough for your situation is something your tax adviser should confirm.` },
         { q: `What happens after incorporation?`, a: `A company has ongoing obligations: annual returns, accounts, audit, tax filings and keeping registers up to date. We can coordinate this through our corporate services.` },
       ],
-      cta: { title: `Request a quotation`, text: `Tell us about the company you plan to set up. You'll receive a tailored proposal with every party and cost clearly separated.`, button: `Request a Quotation` },
+      cta: { title: `Request a quotation`, text: `Tell us about the company you plan to set up. We'll look at your situation and name the package price; government fees are charged separately at cost.`, button: `Request a Quotation` },
     },
 
     'corporate-services': {
