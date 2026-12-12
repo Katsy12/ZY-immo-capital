@@ -280,6 +280,10 @@
         if (r && Array.isArray(r.errors) && r.errors.length) throw new Error('rejected');
         track((DATA.analytics || {}).googleAdsFormLabel, 'generate_lead', { form_type: (form.querySelector('[name="form"]') || {}).value || 'contact' });
         var S = T.success || {};
+        if (form.dataset.download) {
+          showResult(form, '<div class="result-mark">' + checkSvg + '</div><h3>' + esc(form.dataset.successTitle) + '</h3><p>' + esc(form.dataset.successText) + '</p><div class="btn-row"><a class="btn btn-primary" href="' + esc(form.dataset.download) + '" download target="_blank" rel="noopener">' + esc(form.dataset.downloadLabel) + '</a></div>');
+          return;
+        }
         showResult(form, '<div class="result-mark">' + checkSvg + '</div><h3>' + esc(S.title) + '</h3><p>' + esc(S.text) + '</p>');
       }).catch(function () {
         var F = T.failed || {};
