@@ -20,6 +20,23 @@ if (process.env.LANGS) cfg.languages = process.env.LANGS.split(','); // e.g. LAN
 const all = {};
 for (const l of cfg.languages) all[l] = require(`./src/content/${l}.js`);
 
+/* SEO additions (src/content/seo/<lang>.js): search-led titles, H1, guide blocks and extra FAQs per service */
+for (const l of cfg.languages) {
+  const f = path.join(ROOT, `src/content/seo/${l}.js`);
+  if (!fs.existsSync(f)) continue;
+  const seo = require(f);
+  if (seo.home && seo.home.meta) Object.assign(all[l].home.meta, seo.home.meta);
+  for (const [slug, p] of Object.entries(seo.services || {})) {
+    const s = all[l].services[slug];
+    if (!s) { console.error(`[${l}] seo: unknown service ${slug}`); process.exit(1); }
+    if (p.meta) Object.assign(s.meta, p.meta);
+    if (p.h1) s.h1 = p.h1;
+    if (p.lead) s.lead = p.lead;
+    if (p.guide) s.guide = p.guide;
+    if (p.faqAdd && p.faqAdd.length) s.faq = [...(s.faq || []), ...p.faqAdd];
+  }
+}
+
 /* ---------- consistency check: every language must have the same structure ---------- */
 function shape(o, p = '') {
   if (Array.isArray(o)) return [`${p}[${o.length}]`, ...o.flatMap((x, i) => shape(x, `${p}[${i}]`))];
