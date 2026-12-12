@@ -368,6 +368,7 @@ function personLd(ctx) {
     '@type': 'Person', '@id': `${cfg.siteUrl}/#founder`, name: f.name, jobTitle: 'Founder & Principal Advisor',
     url: ctx.abs(lang, 'about/'), sameAs: [f.linkedin], worksFor: { '@id': `${cfg.siteUrl}/#organization` },
     alumniOf: f.university ? { '@type': 'CollegeOrUniversity', name: f.university } : undefined,
+    image: f.photo ? `${cfg.siteUrl}/assets/img/${f.photo}-640.jpg` : undefined,
     knowsLanguage: ['ru', 'uk', 'en', 'de', 'el'],
   };
 }
@@ -578,7 +579,7 @@ function about(ctx) {
 ${pageHero(ctx, { trail: [{ name: u.about, path: 'about/' }], title: a.h1, lead: a.lead })}
 <section class="section intro"><div class="container intro-grid"><p class="lede reveal">${a.paras[0]}</p><div class="intro-body reveal"><p>${a.paras[1]}</p>${photo}</div></div></section>
 ${a.founder ? `<section class="section bg-white founder" aria-labelledby="founder-title"><div class="container founder-grid">
-<div class="founder-head reveal"><p class="kicker">${a.founder.title}</p><h2 id="founder-title">${a.founder.name}</h2><p class="founder-role">${a.founder.role}</p>
+<div class="founder-head reveal">${cfg.founder && cfg.founder.photo ? `<picture class="founder-photo"><source type="image/webp" srcset="${ctx.asset(`img/${cfg.founder.photo}-320.webp`)} 320w, ${ctx.asset(`img/${cfg.founder.photo}-640.webp`)} 640w" sizes="240px"><img src="${ctx.asset(`img/${cfg.founder.photo}-640.jpg`)}" srcset="${ctx.asset(`img/${cfg.founder.photo}-320.jpg`)} 320w, ${ctx.asset(`img/${cfg.founder.photo}-640.jpg`)} 640w" sizes="240px" width="240" height="240" alt="${esc(a.founder.name)}" loading="lazy" decoding="async"></picture>` : ''}<p class="kicker">${a.founder.title}</p><h2 id="founder-title">${a.founder.name}</h2><p class="founder-role">${a.founder.role}</p>
 ${cfg.founder && cfg.founder.linkedin ? `<a class="link-arrow" href="${esc(cfg.founder.linkedin)}" target="_blank" rel="noopener me">${a.founder.link}${I.ui.arrow}</a>` : ''}</div>
 <div class="founder-bio reveal">${a.founder.bio.map((p) => `<p>${p}</p>`).join('')}</div>
 </div></section>` : ''}
