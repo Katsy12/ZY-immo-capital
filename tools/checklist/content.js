@@ -1,0 +1,193 @@
+/* Lead magnet: "Moving to Cyprus" checklist (RU/EN/DE). Facts mirror the sourced pages on zyimmo.com.
+   Render: node tools/checklist/render.js  ->  src/assets/docs/zyimmo-cyprus-checklist-<lang>.pdf */
+module.exports = {
+  ru: {
+    file: 'Чек-лист переезда на Кипр',
+    kicker: `Чек-лист 2026`,
+    title: `Переезд на Кипр: что сделать и в каком порядке`,
+    lead: `Самые дорогие ошибки при переезде случаются не из-за сложности, а из-за порядка шагов. Компания открыта раньше, чем понятна налоговая позиция. Квартира снята на два месяца. Справки без апостиля. Этот чек-лист помогает пройти путь в правильной последовательности.`,
+    howTo: `Отмечайте пункты по мере выполнения. Пункты со звёздочкой* нужны не всем, проверьте их для своего случая.`,
+    sections: [
+      {
+        t: `1. До переезда: решения`,
+        items: [
+          [`Выберите основание для ВНЖ`, `Граждане ЕС регистрируются (MEU1). Остальным нужен ВНЖ: через свою компанию (BSC), ПМЖ за инвестиции от 300 000 евро, виза цифрового кочевника или категория F.`],
+          [`Определите налоговую позицию`, `Как вы станете налоговым резидентом Кипра (правило 183 или 60 дней) и когда перестанете им быть в своей стране. Это решает налоговый консультант до любых регистраций.`],
+          [`Зафиксируйте порядок шагов`, `Сначала налоговая позиция и досье, потом компания, потом банк. Обратный порядок чаще всего и приводит к отказам.`],
+          [`Посчитайте доход для своего основания`, `Например, для визы кочевника нужно от 3 500 евро в месяц чистыми, плюс 20% на супруга и 15% на каждого ребёнка.`],
+        ],
+      },
+      {
+        t: `2. До переезда: документы`,
+        items: [
+          [`Справки о несудимости`, `Обычно с апостилем и заверенным переводом. Проверьте срок действия, многие ведомства принимают только свежие.`],
+          [`Свидетельства о браке и рождении детей`, `С апостилем и переводом, если переезжаете с семьёй.`],
+          [`Подтверждение дохода и выписки`, `Как правило, выписки за последние шесть месяцев и документы о доходе: договоры, справки, пенсия, дивиденды.`],
+          [`Досье о происхождении средств`, `Откуда капитал и откуда деньги на счету. Это первый вопрос банка и миграционной службы.`],
+          [`Медицинская страховка`, `Действующая на Кипре. Для некоторых оснований нужны также анализы и флюорография.`],
+        ],
+      },
+      {
+        t: `3. Первые три-четыре месяца на Кипре`,
+        items: [
+          [`Сохраните отметку о въезде`, `От даты въезда считаются сроки подачи.`],
+          [`Долгосрочная аренда жилья`, `Краткосрочная аренда на время визита обычно не подходит ни для ВНЖ, ни для правила 60 дней.`],
+          [`Подайте заявление по своему основанию`, `Граждане ЕС: MEU1 в течение четырёх месяцев после въезда. Виза кочевника: в течение трёх месяцев после въезда.`],
+          [`Налоговый номер`, `Регистрация в Налоговой службе Кипра.`],
+          [`Соцстрах и GeSY*`, `Если вы работаете, ведёте бизнес или директор компании.`],
+          [`Банковский счёт`, `Подавайте с готовым досье: паспорт, адрес, источник средств, связь с Кипром.`],
+          [`Компания*`, `Регистрация Ltd через юриста. Налоговый номер компании оформляется в течение 60 дней после регистрации.`],
+        ],
+      },
+      {
+        t: `4. Первый год`,
+        items: [
+          [`Учёт дней`, `Ведите учёт дней на Кипре и в других странах с первого дня. Для правила 60 дней не больше 183 дней ни в одной другой стране.`],
+          [`Сертификат налогового резидентства`, `Выдаёт Налоговая служба Кипра. По правилу 60 дней подаётся форма T.D. 126.`],
+          [`Отчётность компании*`, `Бухгалтерия, финансовая отчётность, аудит и налоговая декларация. С 2026 года корпоративный налог 15%.`],
+          [`Продление ВНЖ`, `Подавайте заранее. Для визы кочевника минимум за месяц до окончания разрешения.`],
+          [`Договор на недвижимость*`, `Если купили жильё, депонируйте договор в земельном офисе в течение шести месяцев после подписания.`],
+        ],
+      },
+    ],
+    mistakesTitle: `Пять ошибок, которые стоят дороже всего`,
+    mistakes: [
+      `Открыть компанию раньше, чем понятна налоговая позиция и досье для банка.`,
+      `Снять жильё на время визита и рассчитывать на правило 60 дней.`,
+      `Стать директором «на бумаге» без реальной связи с бизнесом.`,
+      `Пропустить срок подачи MEU1 или заявления на ВНЖ.`,
+      `Купить недвижимость и ждать, что она сама по себе даст ВНЖ.`,
+    ],
+    ctaTitle: `Хотите пройти этот список без ошибок?`,
+    ctaText: `На консультации мы разбираем вашу ситуацию и выстраиваем порядок шагов: ВНЖ, налоги, компания, банк. Консультация платная. Если после неё вы поручаете кейс нашей команде, её стоимость засчитывается в пакет. Регулируемую работу выполняют лицензированные юристы и бухгалтеры.`,
+    contact: `info@zyimmo.com · Telegram @inna_zyimmo · zyimmo.com`,
+    disclaimer: `Общая информация на декабрь 2026 года, не юридическая и не налоговая консультация. Правила меняются, перед действиями проверьте свою ситуацию у лицензированного специалиста. ZY IMMO Capital Ltd (HE 475591) координирует работу и не является юридической, налоговой или иммиграционной фирмой.`,
+    page: `Стр.`,
+  },
+  en: {
+    file: 'Moving to Cyprus checklist',
+    kicker: `Checklist 2026`,
+    title: `Moving to Cyprus: what to do, and in what order`,
+    lead: `The costliest relocation mistakes are not about complexity, they are about sequence. A company set up before the tax position is clear. A flat rented for two months. Certificates without an apostille. This checklist walks you through the steps in the right order.`,
+    howTo: `Tick items off as you go. Items marked with an asterisk* do not apply to everyone, so check them for your case.`,
+    sections: [
+      {
+        t: `1. Before the move: decisions`,
+        items: [
+          [`Choose your residence ground`, `EU citizens register (MEU1). Everyone else needs a permit: through your own company (BSC), permanent residence by investment from €300,000, the Digital Nomad Visa or Category F.`],
+          [`Settle your tax position`, `How you will become Cyprus tax resident (183-day or 60-day rule) and when you stop being resident at home. A tax adviser decides this before any registrations.`],
+          [`Fix the order of steps`, `Tax position and file first, then the company, then the bank. Doing it the other way round is the most common cause of refusals.`],
+          [`Check the income for your ground`, `For example, the Digital Nomad Visa needs at least €3,500 net a month, plus 20% for a spouse and 15% for each child.`],
+        ],
+      },
+      {
+        t: `2. Before the move: documents`,
+        items: [
+          [`Criminal record certificates`, `Usually apostilled with a certified translation. Check validity, many authorities only accept recent ones.`],
+          [`Marriage and birth certificates`, `Apostilled and translated if you move with family.`],
+          [`Proof of income and statements`, `Usually six months of bank statements plus income documents: contracts, payslips, pension, dividends.`],
+          [`Source of funds file`, `Where your wealth and the money in your account come from. It is the first question for the bank and the Migration Department.`],
+          [`Health insurance`, `Valid in Cyprus. Some grounds also need medical tests and a chest X-ray.`],
+        ],
+      },
+      {
+        t: `3. The first three to four months in Cyprus`,
+        items: [
+          [`Keep your entry stamp`, `Filing deadlines run from your date of entry.`],
+          [`A long-term lease`, `A short let for the length of your visit usually works neither for residence nor for the 60-day rule.`],
+          [`File for your residence ground`, `EU citizens: MEU1 within four months of arrival. Digital Nomad Visa: within three months of arrival.`],
+          [`Tax number`, `Registration with the Cyprus Tax Department.`],
+          [`Social insurance and GeSY*`, `If you work, run a business or are a company director.`],
+          [`Bank account`, `Apply with a ready file: passport, address, source of funds, link to Cyprus.`],
+          [`Company*`, `Incorporating a Ltd through a lawyer. The company's tax number is due within 60 days of incorporation.`],
+        ],
+      },
+      {
+        t: `4. The first year`,
+        items: [
+          [`Count your days`, `Log days in Cyprus and elsewhere from day one. Under the 60-day rule, no more than 183 days in any other single country.`],
+          [`Tax residence certificate`, `Issued by the Cyprus Tax Department. Under the 60-day rule you file form T.D. 126.`],
+          [`Company reporting*`, `Bookkeeping, financial statements, audit and tax return. Corporate tax is 15% from 2026.`],
+          [`Permit renewal`, `File early. For the Digital Nomad Visa, at least one month before the permit expires.`],
+          [`Property contract*`, `If you bought a home, deposit the contract at the Land Office within six months of signing.`],
+        ],
+      },
+    ],
+    mistakesTitle: `Five mistakes that cost the most`,
+    mistakes: [
+      `Setting up a company before the tax position and the bank file are clear.`,
+      `Renting only for your visit and relying on the 60-day rule.`,
+      `Becoming a director on paper with no real link to the business.`,
+      `Missing the MEU1 or residence filing deadline.`,
+      `Buying property and expecting it to give residence on its own.`,
+    ],
+    ctaTitle: `Want to get through this list without mistakes?`,
+    ctaText: `In a consultation we review your situation and set the order of steps: residence, tax, company, bank. The consultation is paid. If you then hand the case to our team, its fee is credited to the package. Licensed lawyers and accountants do the regulated work.`,
+    contact: `info@zyimmo.com · Telegram @inna_zyimmo · zyimmo.com`,
+    disclaimer: `General information as of December 2026, not legal or tax advice. Rules change, so check your situation with a licensed professional before acting. ZY IMMO Capital Ltd (HE 475591) coordinates and is not a law, tax or immigration firm.`,
+    page: `Page`,
+  },
+  de: {
+    file: 'Checkliste Auswandern nach Zypern',
+    kicker: `Checkliste 2026`,
+    title: `Auswandern nach Zypern: was zu tun ist, und in welcher Reihenfolge`,
+    lead: `Die teuersten Fehler beim Umzug entstehen nicht durch Komplexität, sondern durch die falsche Reihenfolge. Eine Firma, gegründet bevor die Steuerposition klar ist. Eine Wohnung für zwei Monate. Urkunden ohne Apostille. Diese Checkliste führt Sie Schritt für Schritt in der richtigen Reihenfolge.`,
+    howTo: `Haken Sie die Punkte ab. Punkte mit Sternchen* betreffen nicht alle, prüfen Sie sie für Ihren Fall.`,
+    sections: [
+      {
+        t: `1. Vor dem Umzug: Entscheidungen`,
+        items: [
+          [`Aufenthaltsgrund wählen`, `EU-Bürger melden sich an (MEU1). Alle anderen brauchen einen Titel: über die eigene Firma (BSC), Daueraufenthalt durch Investition ab 300.000 Euro, Digital-Nomad-Visum oder Kategorie F.`],
+          [`Steuerposition klären`, `Wie Sie in Zypern steuerlich ansässig werden (183- oder 60-Tage-Regel) und wann die Ansässigkeit im Heimatland endet. Das klärt ein Steuerberater vor jeder Registrierung.`],
+          [`Reihenfolge festlegen`, `Erst Steuerposition und Unterlagen, dann die Firma, dann die Bank. Die umgekehrte Reihenfolge ist der häufigste Grund für Ablehnungen.`],
+          [`Einkommen für Ihren Weg prüfen`, `Für das Digital-Nomad-Visum etwa mindestens 3.500 Euro netto im Monat, plus 20% für den Ehepartner und 15% je Kind.`],
+        ],
+      },
+      {
+        t: `2. Vor dem Umzug: Unterlagen`,
+        items: [
+          [`Führungszeugnisse`, `Meist mit Apostille und beglaubigter Übersetzung. Achten Sie auf das Ausstellungsdatum, viele Behörden akzeptieren nur aktuelle.`],
+          [`Heirats- und Geburtsurkunden`, `Mit Apostille und Übersetzung, wenn Sie mit Familie umziehen.`],
+          [`Einkommensnachweise und Kontoauszüge`, `In der Regel Kontoauszüge der letzten sechs Monate und Einkommensbelege: Verträge, Gehaltsnachweise, Rente, Dividenden.`],
+          [`Nachweis der Mittelherkunft`, `Woher Vermögen und Kontoguthaben stammen. Das ist die erste Frage der Bank und der Migrationsbehörde.`],
+          [`Krankenversicherung`, `Mit Deckung auf Zypern. Für manche Wege sind auch medizinische Tests und ein Lungenröntgen nötig.`],
+        ],
+      },
+      {
+        t: `3. Die ersten drei bis vier Monate auf Zypern`,
+        items: [
+          [`Einreisestempel aufbewahren`, `Ab dem Einreisedatum laufen die Antragsfristen.`],
+          [`Langfristiger Mietvertrag`, `Eine kurze Miete nur für den Aufenthalt reicht meist weder für den Aufenthaltstitel noch für die 60-Tage-Regel.`],
+          [`Antrag für Ihren Weg stellen`, `EU-Bürger: MEU1 binnen vier Monaten nach Einreise. Digital-Nomad-Visum: binnen drei Monaten nach Einreise.`],
+          [`Steuernummer`, `Registrierung beim zyprischen Steueramt.`],
+          [`Sozialversicherung und GeSY*`, `Wenn Sie arbeiten, ein Geschäft führen oder Geschäftsführer sind.`],
+          [`Bankkonto`, `Mit fertigen Unterlagen beantragen: Pass, Adresse, Mittelherkunft, Bezug zu Zypern.`],
+          [`Firma*`, `Gründung einer Ltd über einen Anwalt. Die Steuernummer der Firma ist binnen 60 Tagen nach der Gründung fällig.`],
+        ],
+      },
+      {
+        t: `4. Das erste Jahr`,
+        items: [
+          [`Tage zählen`, `Führen Sie ab dem ersten Tag Buch über Tage auf Zypern und anderswo. Nach der 60-Tage-Regel höchstens 183 Tage in einem anderen Land.`],
+          [`Ansässigkeitsbescheinigung`, `Stellt das zyprische Steueramt aus. Nach der 60-Tage-Regel mit Formular T.D. 126.`],
+          [`Berichtspflichten der Firma*`, `Buchhaltung, Jahresabschluss, Prüfung und Steuererklärung. Die Körperschaftsteuer beträgt seit 2026 15%.`],
+          [`Verlängerung des Titels`, `Rechtzeitig beantragen. Beim Digital-Nomad-Visum mindestens einen Monat vor Ablauf.`],
+          [`Immobilienvertrag*`, `Wenn Sie gekauft haben: Vertrag binnen sechs Monaten nach Unterzeichnung beim Katasteramt hinterlegen.`],
+        ],
+      },
+    ],
+    mistakesTitle: `Fünf Fehler, die am meisten kosten`,
+    mistakes: [
+      `Eine Firma gründen, bevor Steuerposition und Bankunterlagen klar sind.`,
+      `Nur für den Aufenthalt mieten und auf die 60-Tage-Regel setzen.`,
+      `Geschäftsführer nur auf dem Papier werden, ohne echten Bezug zum Geschäft.`,
+      `Die Frist für MEU1 oder den Aufenthaltsantrag verpassen.`,
+      `Eine Immobilie kaufen und erwarten, dass sie allein ein Aufenthaltsrecht bringt.`,
+    ],
+    ctaTitle: `Diese Liste ohne Fehler abarbeiten?`,
+    ctaText: `In der Beratung prüfen wir Ihre Situation und legen die Reihenfolge fest: Aufenthalt, Steuern, Firma, Bank. Die Beratung ist kostenpflichtig. Wenn Sie den Fall danach unserem Team übergeben, wird das Honorar auf das Paket angerechnet. Regulierte Leistungen erbringen lizenzierte Anwälte und Steuerberater.`,
+    contact: `info@zyimmo.com · Telegram @inna_zyimmo · zyimmo.com`,
+    disclaimer: `Allgemeine Information, Stand Dezember 2026, keine Rechts- oder Steuerberatung. Regeln ändern sich, prüfen Sie Ihre Situation vor jedem Schritt mit einem lizenzierten Fachmann. ZY IMMO Capital Ltd (HE 475591) koordiniert und ist keine Anwalts-, Steuer- oder Einwanderungskanzlei.`,
+    page: `Seite`,
+  },
+};

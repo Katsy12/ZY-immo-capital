@@ -512,6 +512,7 @@ function servicePage(ctx, slug) {
 <ul class="related routes">${R.pages.map((pg) => `<li><a href="${url(lang, `services/${slug}/${pg.slug}/`)}"><span>${pg.nav}</span>${I.ui.arrow}</a></li>`).join('')}</ul>
 </div></section>`);
   }
+  if (R) sections.push(checklistBlock(ctx));
   if (s.table) {
     const t = s.table;
     sections.push(`<section class="section" aria-labelledby="cmp-title"><div class="container">
@@ -588,6 +589,21 @@ ${finalCta(ctx)}`;
   return layout(ctx, { meta: s.meta, body, key: `service-${slug}` });
 }
 
+function checklistBlock(ctx, cls = 'bg-ivory') {
+  const { c, lang } = ctx; const k = c.ui.checklist; const u = c.ui.form;
+  const f = { id: 'ck', type: 'checklist', u };
+  const inner = [
+    field(f, { name: 'name', label: u.fullName, req: true, auto: 'name' }),
+    field(f, { name: 'email', label: u.email, type: 'email', req: true, auto: 'email' }),
+  ].join('\n');
+  const form = formShell(ctx, f, inner, k.button)
+    .replace('data-form="checklist"', `data-form="checklist" data-download="${ctx.asset(`docs/zyimmo-cyprus-checklist-${lang}.pdf`)}" data-success-title="${esc(k.successTitle)}" data-success-text="${esc(k.successText)}" data-download-label="${esc(k.download)}"`);
+  return `<section class="section ${cls} checklist-sec" id="checklist" aria-labelledby="ck-title"><div class="container form-layout">
+<div class="form-intro"><p class="kicker">${k.kicker}</p><h2 id="ck-title">${k.title}</h2><p class="lead">${k.text}</p></div>
+<div class="form-card">${form}</div>
+</div></section>`;
+}
+
 function residencePage(ctx, pg) {
   const { c, lang, url, cfg } = ctx; const R = c.residence; const u = c.ui; const parent = c.services[R.parent];
   ctx.jsonld.push({
@@ -615,6 +631,7 @@ ${pageHero(ctx, {
 <div class="guide-steps reveal"><h2 class="h3-like">${pg.stepsTitle}</h2><ol class="steps-list">${pg.steps.map((x) => `<li><strong>${x.t}</strong><span>${x.d}</span></li>`).join('')}</ol></div>
 </div></section>
 <section class="section-tight"><div class="container"><div class="cta-panel reveal"><div><h2>${parent.formTitle}</h2><p>${parent.formLead}</p></div>${btn(ctaHref, u.form.submitAssessment, 'btn-light')}</div></div></section>
+${checklistBlock(ctx)}
 ${faqBlock(ctx, pg.faq, u.faqTitle, 'bg-white')}
 <section class="section-tight"><div class="container narrow">
 <section class="sources" aria-labelledby="src-title"><h2 id="src-title">${u.sourcesTitle}</h2><ol>${pg.sources.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${x.t}</a></li>`).join('')}</ol></section>
@@ -668,6 +685,7 @@ ${a.topic ? `<p class="post-topic">${u.topics[a.topic]}</p>` : ''}<p class="post
   const body = `
 ${pageHero(ctx, { trail: [{ name: u.insights, path: 'insights/' }], title: p.h1, lead: p.lead })}
 <section class="section bg-ivory"><div class="container">${filters}<div class="posts">${list}</div></div></section>
+${checklistBlock(ctx, 'bg-white')}
 ${finalCta(ctx)}`;
   return layout(ctx, { meta: p.meta, body, key: 'insights' });
 }
