@@ -132,6 +132,17 @@
     var c = e.target.closest && e.target.closest('a[href*="calendly.com"]');
     if (c) track((DATA.analytics || {}).googleAdsBookingLabel, 'book_consultation');
   });
+  /* Floating Telegram button (all pages) */
+  (function () {
+    if (doc.querySelector('.tg-float')) return;
+    var L = { en: 'Message me on Telegram', ru: 'Написать в Telegram', de: 'Auf Telegram schreiben' };
+    var lbl = L[DATA.lang] || L.en;
+    var a = doc.createElement('a');
+    a.className = 'tg-float'; a.href = 'https://t.me/inna_zyimmo'; a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('aria-label', lbl + ' (@inna_zyimmo)');
+    a.innerHTML = '<span class="tg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></span><span class="tg-lbl">' + lbl + '</span>';
+    doc.body.appendChild(a);
+  })();
   var consent = store.get('zy_consent');
   if (consent === 'analytics') loadAnalytics();
   if (banner && DATA.cookieBanner && !consent) banner.hidden = false;
