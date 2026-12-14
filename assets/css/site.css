@@ -567,3 +567,4 @@ body.nav-open .tg-float{display:none}
 .guide-head h3{margin-top:2rem}.h3-like{font-size:1.25rem;margin-bottom:1rem}
 .routes{grid-template-columns:repeat(5,minmax(0,1fr))}@media (max-width:980px){.routes{grid-template-columns:1fr}}
 @media (max-width:860px){.facts{grid-template-columns:1fr}}
+.pkg h3{margin-bottom:.3em}.card .pkg-price{font-family:'Cormorant Garamond',Georgia,serif;font-size:2rem;color:var(--gold);margin:0 0 .6em;flex:0!important}.card .pkg-price span{font-family:'Inter',sans-serif;font-size:.9rem;color:var(--muted)}.pkg>p:not(.pkg-price){flex:0!important;margin-bottom:1em}.pkg-list{list-style:none;padding:0;margin:0}.pkg-list li{position:relative;padding:.45em 0 .45em 1.4em;border-top:1px solid var(--line);font-size:.95rem}.pkg-list li::before{content:'';position:absolute;left:0;top:1.05em;width:.55em;height:1px;background:var(--gold)}.pkg-note{color:var(--muted);font-size:.88rem;margin-top:1.4em;max-width:62em}
