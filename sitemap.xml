@@ -600,4 +600,28 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/cookies/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/cookies/"/>
   </url>
+  <url>
+    <loc>https://zyimmo.com/en/services/company-care/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/services/company-care/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/services/company-care/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/services/company-care/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/services/company-care/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/ru/services/company-care/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/services/company-care/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/services/company-care/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/services/company-care/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/services/company-care/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/de/services/company-care/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/services/company-care/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/services/company-care/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/services/company-care/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/services/company-care/"/>
+  </url>
 </urlset>
