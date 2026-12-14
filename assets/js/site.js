@@ -150,6 +150,16 @@
   /* ---------- forms ---------- */
   var loadedAt = Date.now();
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  /* Temporary / throwaway inboxes: refused so checklist leads leave a real address. */
+  var DISPOSABLE = 'mailinator.com guerrillamail.com guerrillamail.net guerrillamail.org guerrillamailblock.com sharklasers.com grr.la pokemail.net spam4.me 10minutemail.com 10minutemail.net 10minemail.com temp-mail.org temp-mail.io tempmail.com tempmail.net tempmail.dev tempmail.plus tempmailo.com tempmail.email tmpmail.org tmpmail.net tempr.email mytemp.email yopmail.com yopmail.net yopmail.fr trashmail.com trashmail.de trashmail.net throwawaymail.com getnada.com nada.email dispostable.com maildrop.cc mailnesia.com mintemail.com mohmal.com emailondeck.com fakeinbox.com spamgourmet.com discard.email mailcatch.com inboxkitten.com moakt.com burnermail.io emailfake.com fakemail.net mail.tm mail.gw byom.de wegwerfmail.de einrot.com spambog.com mailtemp.net linshiyouxiang.net 1secmail.com 1secmail.org 1secmail.net esiix.com wwjmp.com xojxe.com yoggm.com kzccv.com qiott.com cuvox.de armyspy.com dayrep.com fleckens.hu gustr.com jourrapide.com rhyta.com superrito.com teleworm.us emailnax.com tempinbox.com getairmail.com mailpoof.com tempmailaddress.com fakemailgenerator.com dropmail.me minuteinbox.com'.split(' ');
+  var DISPOSABLE_TLD = /\.(click)$/;
+  var DISPOSABLE_MSG = { en: 'Please use your permanent email address. Temporary addresses aren\'t accepted.', ru: 'Пожалуйста, укажите вашу постоянную почту. Временные адреса мы не принимаем.', de: 'Bitte verwenden Sie Ihre dauerhafte E-Mail-Adresse. Temporäre Adressen werden nicht akzeptiert.' };
+  function isDisposable(v) {
+    var d = (v.split('@')[1] || '').toLowerCase();
+    if (DISPOSABLE_TLD.test(d)) return true;
+    for (var i = 0; i < DISPOSABLE.length; i++) { var x = DISPOSABLE[i]; if (d === x || d.slice(-(x.length + 1)) === '.' + x) return true; }
+    return false;
+  }
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var checkSvg = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>';
   var warnSvg = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M12 7v6M12 17h.01"/></svg>';
@@ -179,6 +189,7 @@
     if (el.type === 'checkbox') msg = el.required && !el.checked ? E.consent : '';
     else if (el.required && !v) msg = el.tagName === 'SELECT' ? E.choose : E.required;
     else if (el.type === 'email' && v && !EMAIL.test(v)) msg = E.email;
+    else if (el.type === 'email' && v && isDisposable(v)) msg = DISPOSABLE_MSG[DATA.lang] || DISPOSABLE_MSG.en;
     else if (el.type === 'number' && v && (isNaN(+v) || +v < 0 || +v > 20 || +v % 1 !== 0)) msg = E.number;
     setError(el, msg); return !msg;
   }
