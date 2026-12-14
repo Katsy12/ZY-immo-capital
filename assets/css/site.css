@@ -452,6 +452,14 @@ main:focus{outline:none}
 @media (max-width:980px){.f-top{grid-template-columns:1fr 1fr}.f-brand{grid-column:1/-1}}
 @media (max-width:560px){.f-top{grid-template-columns:1fr}}
 
+/* ---------- floating Telegram button ---------- */
+.tg-float{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;background:var(--white);color:var(--navy);border:1px solid var(--grey);border-radius:999px;text-decoration:none;font:500 .9rem/1 var(--sans);box-shadow:0 14px 34px -12px rgba(17,29,46,.55);animation:fadeUp .5s var(--ease);transition:transform .2s var(--ease),background .2s}
+.tg-float:hover{background:var(--ivory);transform:translateY(-2px)}
+.tg-float:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.tg-float .tg-ic{width:40px;height:40px;border-radius:50%;background:#229ED9;display:grid;place-items:center;flex:none}
+.tg-float .tg-ic svg{width:21px;height:21px;margin-left:-2px}
+@media (max-width:640px){.tg-float{padding:0;border:0;background:transparent}.tg-float .tg-ic{width:54px;height:54px}.tg-float .tg-ic svg{width:27px;height:27px}.tg-float .tg-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+body.nav-open .tg-float{display:none}
 /* ---------- cookie banner ---------- */
 .cookie{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;width:min(440px,calc(100% - 32px));background:var(--white);border:1px solid var(--grey);box-shadow:0 24px 60px -24px rgba(23,38,59,.45);padding:24px;font-size:.9rem;animation:fadeUp .5s var(--ease)}
 .cookie-title{font:600 1.2rem/1.2 var(--serif);color:var(--navy);margin-bottom:.5em}
@@ -464,7 +472,7 @@ main:focus{outline:none}
 .nf-langs{display:flex;gap:24px;flex-wrap:wrap;margin-top:3rem;font-size:.9rem}
 
 /* ---------- print ---------- */
-@media print{.site-header,.cookie,.final,.site-footer .f-top,.btn-row,.form-card{display:none!important}body{font-size:12pt}.hero{background:none;color:#000}.hero h1{color:#000}}
+@media print{.site-header,.cookie,.tg-float,.final,.site-footer .f-top,.btn-row,.form-card{display:none!important}body{font-size:12pt}.hero{background:none;color:#000}.hero h1{color:#000}}
 
 /* ---------- language specifics ---------- */
 :lang(de) h1,:lang(de) h2,:lang(de) h3,:lang(de) .private-list li,:lang(de) .faq-item summary{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
