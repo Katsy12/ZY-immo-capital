@@ -600,4 +600,28 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/cookies/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/cookies/"/>
   </url>
+  <url>
+    <loc>https://zyimmo.com/en/hotel-projects/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/hotel-projects/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/hotel-projects/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/hotel-projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/hotel-projects/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/ru/hotel-projects/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/hotel-projects/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/hotel-projects/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/hotel-projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/hotel-projects/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/de/hotel-projects/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/hotel-projects/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/hotel-projects/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/hotel-projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/hotel-projects/"/>
+  </url>
 </urlset>
