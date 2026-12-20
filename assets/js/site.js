@@ -266,6 +266,14 @@
       if (Date.now() - loadedAt < 3000) { summary.textContent = (T.errors || {}).tooFast; summary.hidden = false; return; }
 
       var data = collect(form);
+      // send the visible option text (not internal codes) so the enquiry email reads cleanly
+      var sent = {};
+      Object.keys(data).forEach(function (k) {
+        var v = data[k], el = form.querySelector('[name="' + k + '"]');
+        if (el && el.tagName === 'SELECT' && k !== 'form') { var o = el.querySelector('option[value="' + v + '"]'); if (o && v) v = o.textContent.trim(); }
+        else if (el && el.type === 'radio') { var r = form.querySelector('[name="' + k + '"][value="' + v + '"]'); if (r && r.nextElementSibling) v = r.nextElementSibling.textContent.trim(); }
+        sent[k] = v;
+      });
       var mailTo = DATA.email || '';
 
       if (!DATA.endpoint) {
@@ -291,7 +299,7 @@
       fetch(DATA.endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(Object.assign({ _subject: 'ZY IMMO website: ' + data.form + ' (' + (data.lang || '').toUpperCase() + ')', _replyto: data.email, _template: 'table', _captcha: 'false', _url: location.origin + '/', elapsed_ms: Date.now() - loadedAt }, data))
+        body: JSON.stringify(Object.assign({ _subject: 'ZY IMMO website: ' + data.form + ' (' + (data.lang || '').toUpperCase() + ')', _replyto: data.email, _template: 'table', _captcha: 'false', _url: location.origin + '/', elapsed_ms: Date.now() - loadedAt }, sent))
       }).then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json().catch(function () { return {}; });
