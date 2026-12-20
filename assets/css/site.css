@@ -1,7 +1,8 @@
 /* ZY IMMO design system
    VOICE   Swiss private bank in the Mediterranean: quiet, exact, discreet.
    IDEA    The arch: Cypriot architecture as the frame for a structured life.
-   COLOUR  Deep navy and warm ivory fields, graphite for depth, champagne gold only for lines and numerals.
+   COLOUR  Swiss corporate: warm white and white fields, graphite type, slate for secondary text.
+           Muted navy for buttons, active states and small emphasis; champagne bronze for hairlines and numerals.
    TYPE    Cormorant Garamond for headings, Inter for reading. Self-hosted, latin + cyrillic.
    LAYOUT  1240px grid, generous air, hairline separators, sparing radius. */
 
@@ -17,10 +18,11 @@
 
 /* ---------- tokens ---------- */
 :root{
-  --navy:#17263B; --navy-deep:#111d2e; --graphite:#292D32; --ivory:#F7F6F2; --white:#FFFFFF;
-  --gold:#B39A70; --gold-ink:#7a6644; --grey:#E8E7E2; --line:#dcdad3;
-  --ink:#1f2731; --body:#3d434b; --muted:#666b72; --on-dark:#F7F6F2; --on-dark-2:rgba(247,246,242,.74);
-  --error:#9a2f2a; --ok:#2f5d46;
+  /* Swiss corporate palette (Dec 2026): light fields, graphite type, navy and bronze as accents only */
+  --navy:#26384B; --navy-deep:#1C2B3B; --graphite:#292D32; --ivory:#F6F6F3; --white:#FFFFFF;
+  --gold:#B29B76; --gold-ink:#75664C; --grey:#E5E5DF; --line:#E5E5DF; --slate:#626970;
+  --ink:#292D32; --body:#3A3F45; --muted:#626970; --on-dark:#F6F6F3; --on-dark-2:rgba(246,246,243,.78);
+  --field:#8E949A; --error:#9a2f2a; --ok:#2f5d46;
   --serif:'Cormorant Garamond','Cormorant',Garamond,'Times New Roman',serif;
   --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
   --max:1240px; --gutter:clamp(20px,5vw,48px); --header:76px;
@@ -567,3 +569,243 @@ body.nav-open .tg-float{display:none}
 .guide-head h3{margin-top:2rem}.h3-like{font-size:1.25rem;margin-bottom:1rem}
 .routes{grid-template-columns:repeat(5,minmax(0,1fr))}@media (max-width:980px){.routes{grid-template-columns:1fr}}
 @media (max-width:860px){.facts{grid-template-columns:1fr}}
+
+/* ---------- commercial rework 2027: consultation fee, 6-part service pages, diagnostic ---------- */
+.fee-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:1.2rem;font-size:.9rem;color:var(--muted);max-width:40em}
+.fee-line-light{color:var(--on-dark-2)}
+.fee-badge{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border:1px solid var(--gold);color:var(--gold-ink);font:600 .95rem/1 var(--sans);letter-spacing:.02em;white-space:nowrap}
+.fee-line-light .fee-badge,.final .fee-badge,.private .fee-badge{color:var(--gold)}
+.hero .fee-line{color:var(--on-dark-2)}
+.hero .fee-badge{color:var(--gold)}
+.assess-card{background:var(--white);border:1px solid var(--grey);padding:clamp(24px,3.5vw,44px)}
+.assess-card .kicker,.guide-head .kicker{margin-bottom:1rem}
+.guide-head>p{margin-bottom:1em}
+.steps-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1180px){.steps-5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.steps-5{grid-template-columns:1fr}}
+.cta-actions{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.link-light{color:var(--on-dark);font-size:.92rem;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.link-light:hover{color:var(--white)}
+.cta-panel .kicker{margin-bottom:1rem}
+.f-sub{margin-top:1.6rem}
+.form-title{font-size:clamp(1.5rem,2.4vw,1.9rem);margin-bottom:1.2rem}
+.form-fee{display:flex;gap:16px;align-items:flex-start;margin:8px 0 22px;padding:16px 18px;background:var(--ivory);border-left:2px solid var(--gold)}
+.form-fee p{font-size:.9rem;color:var(--body);margin:0}
+.diag-teaser{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,3vw,40px);align-items:center;border:1px solid var(--line);background:var(--white);padding:clamp(24px,4vw,48px)}
+.diag-teaser h2{font-size:clamp(1.6rem,2.6vw,2.1rem);margin-bottom:.3em}
+.diag-teaser p:not(.kicker){color:var(--muted);max-width:46em}
+.diag-teaser .kicker{margin-bottom:.8rem}
+.diag-teaser-ic{color:var(--gold-ink)}
+@media (max-width:860px){.diag-teaser{grid-template-columns:1fr}.diag-teaser-ic{display:none}}
+.problems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,56px);list-style:none;padding:0;margin:0}
+.problems li{border-top:1px solid var(--line);padding:26px 0 34px}
+.problems h3{font-size:1.35rem;margin-bottom:.4em}
+.problems p{color:var(--muted);font-size:.96rem;margin-bottom:.8em}
+.problems a.link-arrow{font-size:.9rem}
+@media (max-width:980px){.problems{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.problems{grid-template-columns:1fr}}
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.fit>div{border-top:1px solid var(--line);padding-top:24px}
+.fit h3{font-size:1.35rem;margin-bottom:.6em}
+@media (max-width:760px){.fit{grid-template-columns:1fr}}
+.fee-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.fee-figure{font:500 clamp(3rem,6vw,4.6rem)/1 var(--serif);color:var(--navy);margin:.1em 0 .2em}
+.fee-figure small{font:400 .95rem/1.4 var(--sans);color:var(--muted);display:block;margin-top:.6em}
+@media (max-width:860px){.fee-panel{grid-template-columns:1fr}}
+/* diagnostic */
+.dg{max-width:860px;margin:0 auto}
+.dg-progress{height:2px;background:var(--grey);margin:0 0 28px;position:relative}
+.dg-progress span{position:absolute;left:0;top:0;bottom:0;background:var(--gold);transition:width .3s var(--ease)}
+.dg-count{font-size:.85rem;color:var(--muted);margin-bottom:10px;letter-spacing:.04em}
+.dg-q{border:0;padding:0;margin:0}
+.dg-q legend{font:500 clamp(1.4rem,2.4vw,1.8rem)/1.25 var(--serif);color:var(--navy);margin-bottom:.4em;padding:0}
+.dg-q .dg-help{color:var(--muted);font-size:.94rem;margin-bottom:18px}
+.dg-opts{display:grid;gap:10px}
+.dg-opt{position:relative;display:block;cursor:pointer}
+.dg-opt input{position:absolute;opacity:0;width:1px;height:1px}
+.dg-opt span{display:block;padding:14px 18px;border:1px solid #cdcac2;background:var(--white);font-size:.98rem;line-height:1.45;transition:border-color .2s,background .2s}
+.dg-opt:hover span{border-color:var(--navy)}
+.dg-opt input:checked+span{border-color:var(--navy);background:var(--ivory);box-shadow:inset 3px 0 0 var(--gold)}
+.dg-opt input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.dg-nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.dg-step[hidden]{display:none}
+.dg-result{max-width:860px;margin:0 auto}
+.dg-band{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid currentColor;font:600 .9rem/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;margin-bottom:1rem}
+.dg-band.low{color:var(--ok)}.dg-band.moderate{color:var(--gold-ink)}.dg-band.elevated{color:var(--error)}
+.dg-zones{list-style:none;padding:0;margin:24px 0;display:grid;gap:0}
+.dg-zones li{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:6px 24px;align-items:center}
+.dg-zones h3{font-size:1.2rem;margin:0}
+.dg-zones p{grid-column:1/-1;color:var(--muted);font-size:.94rem;margin:0}
+.dg-meter{height:6px;background:var(--grey);position:relative}
+.dg-meter i{position:absolute;left:0;top:0;bottom:0}
+.dg-meter i.low{background:var(--ok)}.dg-meter i.moderate{background:var(--gold)}.dg-meter i.elevated{background:var(--error)}
+@media (max-width:560px){.dg-zones li{grid-template-columns:1fr}}
+/* compact cookie notice on phones, so the first screen stays usable */
+@media (max-width:620px){
+.cookie{left:10px;right:10px;bottom:10px;width:auto;padding:14px 16px;font-size:.8rem;line-height:1.45}
+.cookie-title{font-size:1rem;margin-bottom:.25em}
+.cookie-actions{margin-top:10px;gap:8px}
+.cookie-actions .btn{flex:1 1 0;min-height:40px;padding:0 10px}
+}
+/* two divisions (round 2) */
+.divisions{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,32px);align-items:stretch}
+.division{padding:clamp(28px,4vw,48px);border:1px solid var(--line);background:var(--ivory);display:flex;flex-direction:column}
+.division h3{font-size:clamp(1.5rem,2.4vw,1.9rem);margin-bottom:.5em}
+.division>p{color:var(--muted);margin-bottom:1em}
+.division .checks{margin-bottom:24px}
+.division .btn-row{margin-top:auto;align-items:center}
+.division .kicker{margin-bottom:1rem}
+.division-inv{background:var(--navy);border-color:var(--navy);color:var(--on-dark)}
+.division-inv h3{color:var(--white)}
+.division-inv>p{color:var(--on-dark-2)}
+.hero-inv{margin-top:14px;font-size:.92rem}
+@media (max-width:860px){.divisions{grid-template-columns:1fr}}
+
+
+/* =====================================================================
+   SWISS CORPORATE REFINEMENT (Dec 2026)
+   Light surfaces everywhere; navy kept for primary buttons, active
+   navigation, small emphasis. No decorative gradients or particles.
+   Overrides only: earlier rules stay for reference and for RU/DE.
+   ===================================================================== */
+h1{font-size:clamp(2.05rem,4.4vw,3.7rem);line-height:1.06;letter-spacing:-.005em}
+h2{letter-spacing:-.003em}
+.page-hero h1{font-size:clamp(2.05rem,4.2vw,3.5rem)}
+p,li{text-wrap:pretty}
+.kicker{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.kicker::before{width:28px}
+.section-head p,.page-lead{color:var(--body)}
+.section{border-top:1px solid var(--line)}
+.page-hero+.section,.hero+.section{border-top:0}
+
+/* light-on-dark utilities now render dark-on-light, since no large dark fields remain */
+.kicker-light{color:var(--gold-ink)}
+.btn-light{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.btn-light:hover{background:var(--navy-deep);border-color:var(--navy-deep);color:var(--white)}
+.btn-ghost-light{border-color:#B9BDC1;color:var(--ink);background:transparent}
+.btn-ghost-light:hover{border-color:var(--navy);color:var(--navy)}
+.link-light{color:var(--navy);text-decoration-color:var(--gold)}
+.link-light:hover{color:var(--navy-deep)}
+.fee-line-light,.hero .fee-line{color:var(--muted)}
+.fee-badge,.hero .fee-badge,.final .fee-badge,.private .fee-badge,.fee-line-light .fee-badge{color:var(--navy);border-color:var(--gold);background:var(--white)}
+
+/* home hero: light, graphite type, structured facts instead of illustration */
+.hero{background:#FAF9F6;color:#1A1A1A;border-bottom:1px solid var(--line)}
+.hero::before,.hero::after,.hero-dust{display:none}
+.hero h1{color:#1A1A1A;font-size:clamp(2.1rem,4.6vw,3.9rem);max-width:15em}
+.hero h1 .h1-last{color:#1A1A1A}
+.hero-sub{color:#1A1A1A;font-size:clamp(1.02rem,1.3vw,1.15rem);max-width:38em}
+.hero-grid{min-height:0;align-items:center;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,80px)}
+.hero-text{padding-bottom:0}
+.hero-text>*{animation:none}
+.hero-media{display:none}
+.hero-grid:not(:has(.hero-facts)){grid-template-columns:minmax(0,1fr)}
+.hero-facts{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--navy);padding:clamp(24px,3vw,36px);align-self:center}
+.hero-facts h2{font:600 .78rem/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 14px}
+.hero-facts dl{margin:0;display:grid;gap:0}
+.hero-facts dl>div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.hero-facts dt{font-size:.8rem;color:var(--muted);letter-spacing:.02em}
+.hero-facts dd{margin:0;font-size:.95rem;color:#1A1A1A;line-height:1.45}
+.hero-facts dd a{color:var(--navy)}
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr;gap:28px}.hero-facts{max-width:none}}
+@media (max-width:480px){.hero-facts dl>div{grid-template-columns:1fr;gap:2px}}
+
+/* landing pages share the hero: keep their card readable on light */
+.lp-card{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--navy)}
+.lp-card .ticks li{color:var(--ink);border-color:var(--line)}
+.lp-card .ticks .i-check{color:var(--gold-ink)}
+.j-n{color:var(--gold-ink)}
+
+/* closing CTA: white field, thin rules, navy only on the button */
+.final{background:var(--white);color:var(--body);border-top:1px solid var(--line);padding-block:clamp(64px,8vw,104px)}
+.final::before{background:var(--gold);height:40px}
+.final h2{color:var(--ink);font-size:clamp(1.9rem,3.6vw,3rem)}
+.final p{color:var(--body)}
+
+/* CTA panel: framed white box with a navy rule */
+.cta-panel{background:var(--white);color:var(--body);border:1px solid var(--line);border-left:3px solid var(--navy)}
+.cta-panel h2{color:var(--ink)}
+.cta-panel p{color:var(--body)}
+
+/* responsibilities: column 1 marked with a navy rule, not a navy block */
+.role-us{background:var(--white);color:var(--body);box-shadow:inset 0 3px 0 var(--navy)}
+.role-us h3{color:var(--ink)}
+.role-us li{border-color:var(--line)}
+.role-n{color:var(--gold-ink)}
+.role-us .role-n{color:var(--navy)}
+.roles{background:var(--white)}
+
+/* graphite "private" band (older pages) becomes a warm-white section */
+.private{background:var(--ivory);color:var(--body)}
+.private h2,.private-list li{color:var(--ink)}
+.private .lead{color:var(--body)}
+.private .bg-arch{display:none}
+.private-note{color:var(--muted)}
+.private-list{border-color:var(--line)}
+.private-list li{border-color:var(--line)}
+.private-list .i-check{color:var(--gold-ink)}
+
+/* divisions: corporate primary (white, navy rule), investments secondary (warm white, bronze rule) */
+.division{background:var(--white);border:1px solid var(--line)}
+.division-main{border-top:3px solid var(--navy)}
+.division-inv{background:var(--ivory);color:var(--body);border:1px solid var(--line);border-top:3px solid var(--gold)}
+.division-inv h3{color:var(--ink)}
+.division-inv>p{color:var(--body)}
+.division>p.small{color:var(--muted)}
+
+/* cards and numbered processes */
+.card{background:var(--white);border:1px solid var(--line)}
+.step-n,.steps .step-n{color:var(--gold-ink);font-variant-numeric:tabular-nums}
+.steps li::before{background:var(--navy)}
+.checks .i-check{color:var(--navy)}
+.assess-card{border-top:3px solid var(--navy)}
+
+/* forms: white surfaces, clear labels, visible borders, strong submit */
+.form-card{background:var(--white);border:1px solid var(--line)}
+.field label,.field legend,fieldset.choice legend{color:var(--ink);font-weight:500}
+.field input,.field select,.field textarea{border-color:var(--field);background:var(--white);color:var(--ink)}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:var(--graphite)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(38,56,75,.18)}
+.hint,.form-note{color:var(--muted)}
+.chip span{border-color:var(--field)}
+.btn-submit{min-height:54px;padding-inline:28px;font-weight:600}
+.form-fee{background:var(--ivory);border-left-color:var(--navy)}
+.dg-opt span{border-color:var(--field)}
+.dg-opt input:checked+span{box-shadow:inset 3px 0 0 var(--navy)}
+
+/* footer: light, thin top rule, graphite text */
+.site-footer{background:var(--ivory);color:var(--body);border-top:1px solid var(--line)}
+.logo-light{color:var(--navy)}
+.site-footer h2{color:var(--gold-ink)}
+.f-col a,.f-legal a,.linkish{color:var(--body)}
+.f-col a:hover,.f-legal a:hover,.linkish:hover{color:var(--navy)}
+.f-contact svg{color:var(--gold-ink)}
+.lang-footer a{color:var(--muted)}
+.lang-footer a:hover,.lang-footer a[aria-current]{color:var(--navy)}
+.lang-footer li+li a::before{background:var(--line)}
+.f-note{color:var(--muted);border-top-color:var(--line)}
+.f-bottom{color:var(--muted)}
+
+/* header: active state in navy */
+.nav-list a[aria-current="page"],.has-sub.is-active>.sub-toggle{color:var(--navy);text-decoration-color:var(--navy)}
+
+/* tables and data blocks, for investor summaries and fee schedules */
+.data-table{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums;background:var(--white)}
+.data-table th,.data-table td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.data-table thead th{font:600 .75rem/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--graphite)}
+.data-table td.num,.data-table th.num{text-align:right}
+
+/* mobile: comfortable measure, no screen-filling headings */
+@media (max-width:620px){
+  h1,.hero h1,.page-hero h1{font-size:clamp(1.85rem,8vw,2.3rem)}
+  h2{font-size:clamp(1.5rem,6.4vw,1.9rem)}
+  .final h2{font-size:clamp(1.6rem,7vw,2rem)}
+  .hero-grid{padding-top:32px;padding-bottom:36px}
+  .page-lead,.hero-sub{font-size:1rem}
+  .btn-row .btn{width:100%;justify-content:center}
+}
+/* eight-card grids (home, services index) fill four columns, no empty cell */
+@media (min-width:1181px){.cards:has(>.card:nth-child(8):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:761px) and (max-width:1180px){.cards:has(>.card:nth-child(8):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.form-fee .fee-badge{flex:none}
+@media (max-width:620px){.form-fee{flex-direction:column;gap:10px}}
