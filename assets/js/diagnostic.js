@@ -120,9 +120,9 @@
     var r = score();
     var g = function (n) { var el = form.querySelector('[name="' + n + '"]'); return el ? (el.type === 'checkbox' ? (el.checked ? 'yes' : 'no') : el.value.trim()) : ''; };
     var payload = {
-      _subject: 'ZY IMMO website: structure risk diagnostic (EN) ' + C.bands[r.overall],
+      _subject: 'ZY IMMO website: structure risk diagnostic (' + (doc.documentElement.lang || 'en').slice(0, 2).toUpperCase() + ') ' + C.bands[r.overall],
       _replyto: g('email'), _template: 'table', _captcha: 'false',
-      form: 'diagnostic', lang: 'en', page: location.href.split('#')[0],
+      form: 'diagnostic', lang: (doc.documentElement.lang || 'en').slice(0, 2), page: location.href.split('#')[0],
       name: g('name'), email: g('email'), country: g('country'), citizenship: g('citizenship'),
       consent: g('consent'), marketing_consent: g('marketing_consent'),
       result_overall: C.bands[r.overall], elapsed_ms: Date.now() - loadedAt

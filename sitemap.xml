@@ -628,54 +628,216 @@
     <loc>https://zyimmo.com/en/consultation/</loc>
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/consultation/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/consultation/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/consultation/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/consultation/"/>
   </url>
   <url>
     <loc>https://zyimmo.com/en/diagnostic/</loc>
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/diagnostic/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/diagnostic/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/diagnostic/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/diagnostic/"/>
   </url>
   <url>
     <loc>https://zyimmo.com/en/uk-founders/</loc>
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/uk-founders/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/uk-founders/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/uk-founders/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/uk-founders/"/>
   </url>
   <url>
     <loc>https://zyimmo.com/en/private-clients/</loc>
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/private-clients/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/private-clients/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/private-clients/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/private-clients/"/>
   </url>
   <url>
     <loc>https://zyimmo.com/en/services/international-structuring/</loc>
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/services/international-structuring/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/services/international-structuring/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/services/international-structuring/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/services/international-structuring/"/>
   </url>
   <url>
     <loc>https://zyimmo.com/en/services/corporate-tax-residency/</loc>
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/services/corporate-tax-residency/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/services/corporate-tax-residency/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/services/corporate-tax-residency/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/services/corporate-tax-residency/"/>
   </url>
   <url>
     <loc>https://zyimmo.com/en/services/non-dom-tax-residency/</loc>
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/services/non-dom-tax-residency/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/services/non-dom-tax-residency/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/services/non-dom-tax-residency/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/services/non-dom-tax-residency/"/>
   </url>
   <url>
     <loc>https://zyimmo.com/en/services/corporate-management/</loc>
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/services/corporate-management/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/services/corporate-management/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/services/corporate-management/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/services/corporate-management/"/>
   </url>
   <url>
     <loc>https://zyimmo.com/en/private-investments/</loc>
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/private-investments/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/private-investments/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/private-investments/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/private-investments/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/ru/consultation/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/consultation/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/consultation/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/consultation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/consultation/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/de/consultation/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/consultation/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/consultation/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/consultation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/consultation/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/ru/diagnostic/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/diagnostic/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/diagnostic/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/diagnostic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/diagnostic/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/de/diagnostic/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/diagnostic/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/diagnostic/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/diagnostic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/diagnostic/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/ru/services/international-structuring/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/services/international-structuring/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/services/international-structuring/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/services/international-structuring/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/services/international-structuring/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/de/services/international-structuring/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/services/international-structuring/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/services/international-structuring/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/services/international-structuring/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/services/international-structuring/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/ru/services/corporate-management/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/services/corporate-management/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/services/corporate-management/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/services/corporate-management/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/services/corporate-management/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/de/services/corporate-management/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/services/corporate-management/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/services/corporate-management/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/services/corporate-management/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/services/corporate-management/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/ru/services/corporate-tax-residency/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/services/corporate-tax-residency/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/services/corporate-tax-residency/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/services/corporate-tax-residency/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/services/corporate-tax-residency/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/de/services/corporate-tax-residency/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/services/corporate-tax-residency/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/services/corporate-tax-residency/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/services/corporate-tax-residency/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/services/corporate-tax-residency/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/ru/services/non-dom-tax-residency/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/services/non-dom-tax-residency/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/services/non-dom-tax-residency/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/services/non-dom-tax-residency/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/services/non-dom-tax-residency/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/de/services/non-dom-tax-residency/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/services/non-dom-tax-residency/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/services/non-dom-tax-residency/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/services/non-dom-tax-residency/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/services/non-dom-tax-residency/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/ru/private-investments/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/private-investments/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/private-investments/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/private-investments/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/private-investments/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/de/private-investments/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/private-investments/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/private-investments/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/private-investments/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/private-investments/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/ru/private-clients/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/private-clients/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/private-clients/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/private-clients/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/private-clients/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/de/private-clients/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/private-clients/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/private-clients/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/private-clients/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/private-clients/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/ru/uk-founders/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/uk-founders/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/uk-founders/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/uk-founders/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/uk-founders/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/de/uk-founders/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/uk-founders/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/uk-founders/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/uk-founders/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/uk-founders/"/>
   </url>
 </urlset>
