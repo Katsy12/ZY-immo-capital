@@ -447,10 +447,8 @@
       }).catch(function () {
         var F = T.failed || {};
         var TG = { en: 'or on Telegram', ru: 'или в Telegram', de: 'oder per Telegram' };
-        var DL = { en: 'You can still open the guide here', ru: 'Гид можно открыть и сейчас', de: 'Den Leitfaden können Sie trotzdem hier öffnen' };
         summary.innerHTML = '<strong>' + esc(F.title) + '.</strong> ' + esc(F.text) + (mailTo ? ' <a href="mailto:' + esc(mailTo) + '">' + esc(mailTo) + '</a>' : '') +
-          ' ' + (TG[DATA.lang] || TG.en) + ' <a href="https://t.me/inna_zyimmo" target="_blank" rel="noopener">@inna_zyimmo</a>.' +
-          (form.dataset.download ? ' ' + (DL[DATA.lang] || DL.en) + ': <a href="' + esc(form.dataset.download) + '" target="_blank" rel="noopener">PDF</a>.' : '');
+          ' ' + (TG[DATA.lang] || TG.en) + ' <a href="https://t.me/inna_zyimmo" target="_blank" rel="noopener">@inna_zyimmo</a>.';
         summary.hidden = false; summary.focus();
       }).then(function () {
         if (timer) clearTimeout(timer);
