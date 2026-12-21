@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://zyimmo.com/en/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/"/>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://zyimmo.com/ru/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/"/>
@@ -18,15 +18,63 @@
   </url>
   <url>
     <loc>https://zyimmo.com/de/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/"/>
   </url>
   <url>
+    <loc>https://zyimmo.com/en/cyprus-company-setup/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/cyprus-company-setup/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/cyprus-company-setup/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/cyprus-company-setup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/cyprus-company-setup/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/ru/cyprus-company-setup/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/cyprus-company-setup/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/cyprus-company-setup/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/cyprus-company-setup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/cyprus-company-setup/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/de/cyprus-company-setup/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/cyprus-company-setup/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/cyprus-company-setup/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/cyprus-company-setup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/cyprus-company-setup/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/en/cyprus-company-support/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/cyprus-company-support/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/cyprus-company-support/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/cyprus-company-support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/cyprus-company-support/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/ru/cyprus-company-support/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/cyprus-company-support/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/cyprus-company-support/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/cyprus-company-support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/cyprus-company-support/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/de/cyprus-company-support/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/cyprus-company-support/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/cyprus-company-support/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/cyprus-company-support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/cyprus-company-support/"/>
+  </url>
+  <url>
     <loc>https://zyimmo.com/en/services/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/services/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/services/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/services/"/>
@@ -34,7 +82,7 @@
   </url>
   <url>
     <loc>https://zyimmo.com/ru/services/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/services/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/services/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/services/"/>
@@ -42,7 +90,7 @@
   </url>
   <url>
     <loc>https://zyimmo.com/de/services/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/services/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/services/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/services/"/>
@@ -50,7 +98,7 @@
   </url>
   <url>
     <loc>https://zyimmo.com/en/services/company-formation/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/services/company-formation/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/services/company-formation/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/services/company-formation/"/>
@@ -58,7 +106,7 @@
   </url>
   <url>
     <loc>https://zyimmo.com/ru/services/company-formation/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/services/company-formation/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/services/company-formation/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/services/company-formation/"/>
@@ -66,7 +114,7 @@
   </url>
   <url>
     <loc>https://zyimmo.com/de/services/company-formation/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/services/company-formation/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/services/company-formation/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/services/company-formation/"/>
@@ -74,7 +122,7 @@
   </url>
   <url>
     <loc>https://zyimmo.com/en/services/corporate-services/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/services/corporate-services/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/services/corporate-services/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/services/corporate-services/"/>
@@ -82,7 +130,7 @@
   </url>
   <url>
     <loc>https://zyimmo.com/ru/services/corporate-services/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/services/corporate-services/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/services/corporate-services/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/services/corporate-services/"/>
@@ -90,7 +138,7 @@
   </url>
   <url>
     <loc>https://zyimmo.com/de/services/corporate-services/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/services/corporate-services/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/services/corporate-services/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/services/corporate-services/"/>
@@ -506,7 +554,7 @@
   </url>
   <url>
     <loc>https://zyimmo.com/en/privacy/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/privacy/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/privacy/"/>
@@ -514,7 +562,7 @@
   </url>
   <url>
     <loc>https://zyimmo.com/ru/privacy/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/privacy/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/privacy/"/>
@@ -522,7 +570,7 @@
   </url>
   <url>
     <loc>https://zyimmo.com/de/privacy/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/privacy/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/privacy/"/>
@@ -578,7 +626,7 @@
   </url>
   <url>
     <loc>https://zyimmo.com/en/cookies/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/cookies/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/cookies/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/cookies/"/>
@@ -586,7 +634,7 @@
   </url>
   <url>
     <loc>https://zyimmo.com/ru/cookies/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/cookies/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/cookies/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/cookies/"/>
@@ -594,7 +642,7 @@
   </url>
   <url>
     <loc>https://zyimmo.com/de/cookies/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/cookies/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/cookies/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/cookies/"/>

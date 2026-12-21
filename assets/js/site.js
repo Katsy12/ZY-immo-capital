@@ -95,42 +95,155 @@
 
   /* ---------- cookie consent ---------- */
   var banner = doc.querySelector('[data-cookie]');
-  function loadAnalytics() {
-    var a = DATA.analytics || {};
-    if (a.plausibleDomain && !doc.getElementById('pl-script')) {
-      var s = doc.createElement('script'); s.id = 'pl-script'; s.defer = true;
-      s.setAttribute('data-domain', a.plausibleDomain); s.src = 'https://plausible.io/js/script.js'; doc.head.appendChild(s);
+  /* ---------- analytics, consent and lead source (Dec 2026) ----------
+     Nothing below loads Google or Microsoft scripts, or writes analytics storage, until the visitor accepts
+     analytics in the cookie banner. Events carry no personal data: only funnel, form type, language, file. */
+  var A = DATA.analytics || {};
+  var FUNNEL_PAGE = (doc.body && doc.body.getAttribute('data-funnel')) || 'general';
+  var FORM_META = {
+    roadmap: ['new_business_setup', 'roadmap_request'],
+    'company-support': ['existing_company_support', 'initial_assessment'],
+    consultation: [null, 'consultation_request'],
+    contact: [null, 'contact'],
+    diagnostic: [null, 'diagnostic']
+  };
+  function formMeta(name) {
+    var m = FORM_META[name] || [null, name || 'contact'];
+    return { funnel_type: m[0] || FUNNEL_PAGE, form_type: m[1] };
+  }
+  window.zyFormMeta = formMeta;
+  function hasConsent() { return store.get('zy_consent') === 'analytics'; }
+  var SAFE = ['funnel_type', 'form_type', 'site_language', 'file_name', 'result', 'content_type'];
+  function zyTrack(name, params, adsLabel) {
+    if (!hasConsent() || !window.gtag) return;
+    var p = { funnel_type: FUNNEL_PAGE, site_language: DATA.lang || '' }, k;
+    params = params || {};
+    for (k in params) if (SAFE.indexOf(k) >= 0 && params[k] != null) p[k] = String(params[k]).slice(0, 100);
+    if (A.googleAnalyticsId) window.gtag('event', name, p);
+    if (A.googleAdsId && adsLabel) window.gtag('event', 'conversion', { send_to: A.googleAdsId + '/' + adsLabel });
+    if (window.clarity) window.clarity('event', name);
+  }
+  window.zyTrack = zyTrack;
+
+  /* Lead source: utm_* parameters and ad click ids. Without consent they only travel in the page address
+     (nothing is stored on the device); after analytics consent the first visit is kept in localStorage for 90 days. */
+  var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id'];
+  var CLICK = ['gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid'];
+  var qs = {};
+  try { new URLSearchParams(location.search).forEach(function (v, k) { if ((UTM.indexOf(k) >= 0 || CLICK.indexOf(k) >= 0) && v) qs[k] = v.slice(0, 150); }); } catch (e) {}
+  function refHost() {
+    try { var h = new URL(doc.referrer).hostname; return h && h !== location.hostname ? h.replace(/^www\./, '') : ''; } catch (e) { return ''; }
+  }
+  function sourceFromRef(h) {
+    if (!h) return ['(direct)', '(none)'];
+    if (/(^|\.)(google|bing|yandex|duckduckgo|yahoo|ecosia|baidu)\./.test(h)) return [h.replace(/^(.*\.)?(google|bing|yandex|duckduckgo|yahoo|ecosia|baidu)\..*$/, '$2'), 'organic'];
+    if (/(facebook|instagram|linkedin|threads|(^|\.)t\.co$|(^|\.)x\.com$|twitter|(^|\.)t\.me$|telegram|youtube|tiktok|vk\.com)/.test(h)) return [h, 'social'];
+    return [h, 'referral'];
+  }
+  function touchNow() {
+    var h = refHost(), sm = sourceFromRef(h), click = '';
+    CLICK.forEach(function (c) { if (!click && qs[c]) click = c + ':' + qs[c]; });
+    var gads = /^(gclid|gbraid|wbraid):/.test(click);
+    return {
+      source: qs.utm_source || (gads ? 'google' : sm[0]),
+      medium: qs.utm_medium || (gads ? 'cpc' : sm[1]),
+      campaign: qs.utm_campaign || '', term: qs.utm_term || '', content: qs.utm_content || '',
+      landing_page: location.pathname, referrer: h, click_id: click, date: new Date().toISOString().slice(0, 10)
+    };
+  }
+  var ATTR_KEY = 'zy_attr', ATTR_DAYS = 90;
+  function storedTouch() {
+    try { var t = JSON.parse(store.get(ATTR_KEY) || 'null'); if (t && Date.now() - t.ts < ATTR_DAYS * 864e5) return t; } catch (e) {}
+    return null;
+  }
+  function rememberTouch() {
+    if (!hasConsent()) return;
+    var now = touchNow(), first = storedTouch();
+    if (!first) { now.ts = Date.now(); store.set(ATTR_KEY, JSON.stringify(now)); return; }
+    if (now.referrer || Object.keys(qs).length) {
+      first.last = { source: now.source, medium: now.medium, campaign: now.campaign, landing_page: now.landing_page, date: now.date };
+      store.set(ATTR_KEY, JSON.stringify(first));
     }
-    var gid = a.googleAnalyticsId || a.googleAdsId;
+  }
+  function forgetTouch() { try { localStorage.removeItem(ATTR_KEY); } catch (e) {} }
+  // Without stored consent, campaign parameters are carried to the next page through internal link addresses only.
+  if (Object.keys(qs).length && !storedTouch()) {
+    var carry = Object.keys(qs).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(qs[k]); }).join('&');
+    doc.querySelectorAll('a[href^="/"]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (/^\/\//.test(h) || /^\/assets\//.test(h) || /^\/[^?#]*\.[a-z0-9]{2,5}(?:[?#]|$)/i.test(h) || /[?&](utm_|gclid|fbclid)/.test(h)) return;
+      var i = h.indexOf('#'), base = i >= 0 ? h.slice(0, i) : h, hash = i >= 0 ? h.slice(i) : '';
+      a.setAttribute('href', base + (base.indexOf('?') >= 0 ? '&' : '?') + carry + hash);
+    });
+  }
+  function gaClientId() {
+    var m = doc.cookie.match(/(?:^|;\s*)_ga=GA\d\.\d\.(\d+\.\d+)/);
+    return m ? m[1] : '';
+  }
+  // Fields added to every enquiry email. They go to info@zyimmo.com only, never to Google.
+  window.zyLeadSource = function (formName) {
+    var t = storedTouch(), basis = 'first visit (stored with analytics consent)';
+    if (!t) { t = touchNow(); basis = hasConsent() ? 'this visit' : 'this page only (no analytics consent)'; }
+    var o = {
+      lead_funnel: formMeta(formName).funnel_type,
+      src_source: t.source, src_medium: t.medium, src_campaign: t.campaign, src_term: t.term, src_content: t.content,
+      src_landing_page: t.landing_page, src_referrer: t.referrer, src_click_id: t.click_id, src_first_visit: t.date,
+      src_basis: basis
+    };
+    if (t.last) o.src_latest_visit = [t.last.source, t.last.medium, t.last.campaign, t.last.landing_page, t.last.date].join(' | ');
+    if (hasConsent()) o.ga_client_id = gaClientId();
+    Object.keys(o).forEach(function (k) { if (!o[k]) delete o[k]; });
+    return o;
+  };
+
+  function loadAnalytics() {
+    rememberTouch();
+    if (A.plausibleDomain && !doc.getElementById('pl-script')) {
+      var s = doc.createElement('script'); s.id = 'pl-script'; s.defer = true;
+      s.setAttribute('data-domain', A.plausibleDomain); s.src = 'https://plausible.io/js/script.js'; doc.head.appendChild(s);
+    }
+    var gid = A.googleAnalyticsId || A.googleAdsId;
     if (gid && !doc.getElementById('ga-script')) {
-      var g = doc.createElement('script'); g.id = 'ga-script'; g.async = true;
-      g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gid); doc.head.appendChild(g);
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
+      // The visitor has just accepted analytics and Google Ads measurement. Ad personalisation is not part of that consent.
+      window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied' });
       window.gtag('js', new Date());
-      if (a.googleAnalyticsId) window.gtag('config', a.googleAnalyticsId, { anonymize_ip: true });
-      if (a.googleAdsId) window.gtag('config', a.googleAdsId);
+      if (A.googleAnalyticsId) window.gtag('config', A.googleAnalyticsId, { content_group: FUNNEL_PAGE, funnel_type: FUNNEL_PAGE });
+      if (A.googleAdsId) window.gtag('config', A.googleAdsId);
+      var g = doc.createElement('script'); g.id = 'ga-script'; g.async = true;
+      g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gid); doc.head.appendChild(g);
     }
-    if (a.clarityId && !window.clarity) {
+    if (A.clarityId && !window.clarity) {
       (function (c, l, r, t, y) {
         c[r] = c[r] || function () { (c[r].q = c[r].q || []).push(arguments); };
         t = l.createElement('script'); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(y);
         l.head.appendChild(t);
-      })(window, doc, 'clarity', 'script', a.clarityId);
+      })(window, doc, 'clarity', 'script', A.clarityId);
       window.clarity('consent');
     }
   }
-  function track(label, ev, params) {
-    var a = DATA.analytics || {};
-    if (window.gtag && a.googleAnalyticsId && ev) window.gtag('event', ev, params || {});
-    if (window.clarity && ev) window.clarity('event', ev);
-    if (window.gtag && a.googleAdsId && label) window.gtag('event', 'conversion', { send_to: a.googleAdsId + '/' + label });
+  // The visitor withdrew consent: stop sending, delete analytics cookies and the stored lead source.
+  function revokeAnalytics() {
+    if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    if (window.clarity) { try { window.clarity('consent', false); } catch (e) {} }
+    forgetTouch();
+    var host = location.hostname, parts = host.split('.'), doms = ['', host];
+    for (var i = 1; i < parts.length - 1; i++) doms.push('.' + parts.slice(i).join('.'));
+    doc.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim();
+      if (!/^(_ga|_gid|_gat|_gcl_|_clck|_clsk)/.test(n)) return;
+      doms.forEach(function (d) { doc.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : ''); });
+    });
   }
   doc.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('a[href*="t.me/"]');
-    if (t) track((DATA.analytics || {}).googleAdsTelegramLabel, 'contact_telegram');
-    var c = e.target.closest && e.target.closest('a[href*="calendly.com"]');
-    if (c) track((DATA.analytics || {}).googleAdsBookingLabel, 'book_consultation');
+    if (!e.target.closest) return;
+    if (e.target.closest('a[href*="t.me/"]')) zyTrack('contact_telegram', { content_type: 'telegram' }, A.googleAdsTelegramLabel);
+    if (e.target.closest('a[href*="calendly.com"]')) zyTrack('book_consultation', { form_type: 'calendly' }, A.googleAdsBookingLabel);
+    var d = e.target.closest('a[href*="zyimmo-cyprus-setup-roadmap-"]');
+    if (d) zyTrack('roadmap_download', { funnel_type: 'new_business_setup', form_type: 'roadmap_request', file_name: d.getAttribute('href').split('/').pop() });
+    var f = e.target.closest('[data-funnel-link]');
+    if (f) zyTrack('select_funnel', { funnel_type: f.getAttribute('data-funnel-link'), content_type: 'funnel_entry' });
   });
   /* Floating Telegram button (all pages) */
   (function () {
@@ -148,8 +261,9 @@
   if (banner && DATA.cookieBanner && !consent) banner.hidden = false;
   if (banner) banner.addEventListener('click', function (e) {
     var b = e.target.closest('[data-consent]'); if (!b) return;
-    var v = b.getAttribute('data-consent'); store.set('zy_consent', v);
-    banner.hidden = true; if (v === 'analytics') loadAnalytics();
+    var v = b.getAttribute('data-consent'), was = store.get('zy_consent'); store.set('zy_consent', v);
+    banner.hidden = true;
+    if (v === 'analytics') loadAnalytics(); else if (was === 'analytics') revokeAnalytics();
   });
   doc.querySelectorAll('[data-cookie-settings]').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -211,7 +325,11 @@
 
   function collect(form) {
     var fd = new FormData(form), out = {};
-    fd.forEach(function (v, k) { if (k !== 'website') out[k] = typeof v === 'string' ? v.trim() : v; });
+    fd.forEach(function (v, k) {
+      if (k === 'website') return;
+      v = typeof v === 'string' ? v.trim() : v;
+      out[k] = out[k] ? out[k] + ', ' + v : v; // checkbox groups: keep every ticked value
+    });
     return out;
   }
 
@@ -225,7 +343,7 @@
   function readable(form, data) {
     var lines = [];
     Object.keys(data).forEach(function (k) {
-      if (['form', 'lang', 'page', 'consent', 'cf-turnstile-response'].indexOf(k) >= 0 || !data[k]) return;
+      if (['form', 'lang', 'page', 'consent', 'cf-turnstile-response'].indexOf(k) >= 0 || k.charAt(0) === '_' || !data[k]) return;
       var el = form.querySelector('[name="' + k + '"]'), val = data[k];
       if (el && el.tagName === 'SELECT') { var o = el.querySelector('option[value="' + val + '"]'); if (o) val = o.textContent; }
       if (el && el.type === 'radio') { var r = form.querySelector('[name="' + k + '"][value="' + val + '"]'); if (r) val = r.nextElementSibling.textContent; }
@@ -274,6 +392,9 @@
         else if (el && el.type === 'radio') { var r = form.querySelector('[name="' + k + '"][value="' + v + '"]'); if (r && r.nextElementSibling) v = r.nextElementSibling.textContent.trim(); }
         sent[k] = v;
       });
+      var formName = data.form || form.dataset.form || 'contact';
+      var leadSrc = window.zyLeadSource ? window.zyLeadSource(formName) : {};
+      Object.keys(leadSrc).forEach(function (k) { if (!(k in sent)) sent[k] = leadSrc[k]; });
       var mailTo = DATA.email || '';
 
       if (!DATA.endpoint) {
@@ -308,13 +429,18 @@
         // awaits activation; the enquiry is stored and forwarded once activated, so it counts as received.
         // Only an explicit validation-type error (Formspree style "errors") is treated as a failure.
         if (r && Array.isArray(r.errors) && r.errors.length) throw new Error('rejected');
-        track((DATA.analytics || {}).googleAdsFormLabel, 'generate_lead', { form_type: (form.querySelector('[name="form"]') || {}).value || 'contact' });
+        // fires only after the form service has accepted the submission (HTTP 2xx), never on a button click
+        var meta = formMeta(formName);
+        zyTrack('generate_lead', meta, A.googleAdsFormLabel);
+        if (meta.form_type === 'consultation_request') zyTrack('consultation_request', meta);
+        var box = form.nextElementSibling;
+        box.setAttribute('data-form-success', meta.form_type); box.setAttribute('data-funnel', meta.funnel_type);
         var S = T.success || {};
         if (form.dataset.download) {
           showResult(form, '<div class="result-mark">' + checkSvg + '</div><h3>' + esc(form.dataset.successTitle) + '</h3><p>' + esc(form.dataset.successText) + '</p><div class="btn-row"><a class="btn btn-primary" href="' + esc(form.dataset.download) + '" download target="_blank" rel="noopener">' + esc(form.dataset.downloadLabel) + '</a></div>');
           return;
         }
-        showResult(form, '<div class="result-mark">' + checkSvg + '</div><h3>' + esc(S.title) + '</h3><p>' + esc(S.text) + '</p>');
+        showResult(form, '<div class="result-mark">' + checkSvg + '</div><h3>' + esc(form.dataset.successTitle || S.title) + '</h3><p>' + esc(form.dataset.successText || S.text) + '</p>');
       }).catch(function () {
         var F = T.failed || {};
         summary.innerHTML = '<strong>' + esc(F.title) + '.</strong> ' + esc(F.text) + (mailTo ? ' <a href="mailto:' + esc(mailTo) + '">' + esc(mailTo) + '</a>.' : '');

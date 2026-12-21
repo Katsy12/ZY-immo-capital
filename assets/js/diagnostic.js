@@ -128,14 +128,15 @@
       result_overall: C.bands[r.overall], elapsed_ms: Date.now() - loadedAt
     };
     Object.keys(C.zones).forEach(function (z) { payload['result_' + C.zones[z]] = C.bands[r.zones[z]]; });
+    if (window.zyLeadSource) { var src = window.zyLeadSource('diagnostic'); Object.keys(src).forEach(function (k) { payload[k] = src[k]; }); }
     r.answers.forEach(function (a) { payload['Q' + (a.n < 10 ? '0' : '') + a.n + ' ' + a.q] = a.a; });
     var btn = form.querySelector('button[type=submit]'), label = btn.querySelector('.btn-label'), orig = label.textContent;
     btn.disabled = true; label.textContent = M.sending;
     fetch(C.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
       .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json().catch(function () { return {}; }); })
       .then(function () {
-        if (window.gtag) window.gtag('event', 'generate_lead', { form_type: 'diagnostic', result: r.overall });
-        if (window.clarity) window.clarity('event', 'generate_lead');
+        // only after the form service accepted the submission; site.js sends nothing without analytics consent
+        if (window.zyTrack) window.zyTrack('generate_lead', { form_type: 'diagnostic', result: r.overall });
         renderResult(r, false);
       })
       .catch(function () { renderResult(r, true); })
