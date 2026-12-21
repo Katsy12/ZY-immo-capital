@@ -132,7 +132,9 @@
     r.answers.forEach(function (a) { payload['Q' + (a.n < 10 ? '0' : '') + a.n + ' ' + a.q] = a.a; });
     var btn = form.querySelector('button[type=submit]'), label = btn.querySelector('.btn-label'), orig = label.textContent;
     btn.disabled = true; label.textContent = M.sending;
-    fetch(C.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
+    var ctrl = window.AbortController ? new AbortController() : null;
+    if (ctrl) setTimeout(function () { ctrl.abort(); }, 25000);
+    fetch(C.endpoint, { method: 'POST', signal: ctrl ? ctrl.signal : undefined, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
       .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json().catch(function () { return {}; }); })
       .then(function () {
         // only after the form service accepted the submission; site.js sends nothing without analytics consent

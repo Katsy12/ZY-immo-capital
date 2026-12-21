@@ -417,8 +417,11 @@
 
       btn.disabled = true; btn.classList.add('is-sending');
       var label = btn.querySelector('.btn-label'), orig = label.textContent; label.textContent = T.sending;
+      // never leave the visitor waiting: give up after 25 s and show the error with direct contacts
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
       fetch(DATA.endpoint, {
-        method: 'POST',
+        method: 'POST', signal: ctrl ? ctrl.signal : undefined,
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(Object.assign({ _subject: 'ZY IMMO website: ' + data.form + ' (' + (data.lang || '').toUpperCase() + ')', _replyto: data.email, _template: 'table', _captcha: 'false', _url: location.origin + '/', elapsed_ms: Date.now() - loadedAt }, sent))
       }).then(function (res) {
@@ -437,15 +440,20 @@
         box.setAttribute('data-form-success', meta.form_type); box.setAttribute('data-funnel', meta.funnel_type);
         var S = T.success || {};
         if (form.dataset.download) {
-          showResult(form, '<div class="result-mark">' + checkSvg + '</div><h3>' + esc(form.dataset.successTitle) + '</h3><p>' + esc(form.dataset.successText) + '</p><div class="btn-row"><a class="btn btn-primary" href="' + esc(form.dataset.download) + '" download target="_blank" rel="noopener">' + esc(form.dataset.downloadLabel) + '</a></div>');
+          showResult(form, '<div class="result-mark">' + checkSvg + '</div><h3>' + esc(form.dataset.successTitle) + '</h3><p>' + esc(form.dataset.successText) + '</p><div class="btn-row"><a class="btn btn-primary" href="' + esc(form.dataset.download) + '" target="_blank" rel="noopener">' + esc(form.dataset.downloadLabel) + '</a></div>');
           return;
         }
         showResult(form, '<div class="result-mark">' + checkSvg + '</div><h3>' + esc(form.dataset.successTitle || S.title) + '</h3><p>' + esc(form.dataset.successText || S.text) + '</p>');
       }).catch(function () {
         var F = T.failed || {};
-        summary.innerHTML = '<strong>' + esc(F.title) + '.</strong> ' + esc(F.text) + (mailTo ? ' <a href="mailto:' + esc(mailTo) + '">' + esc(mailTo) + '</a>.' : '');
+        var TG = { en: 'or on Telegram', ru: 'или в Telegram', de: 'oder per Telegram' };
+        var DL = { en: 'You can still open the guide here', ru: 'Гид можно открыть и сейчас', de: 'Den Leitfaden können Sie trotzdem hier öffnen' };
+        summary.innerHTML = '<strong>' + esc(F.title) + '.</strong> ' + esc(F.text) + (mailTo ? ' <a href="mailto:' + esc(mailTo) + '">' + esc(mailTo) + '</a>' : '') +
+          ' ' + (TG[DATA.lang] || TG.en) + ' <a href="https://t.me/inna_zyimmo" target="_blank" rel="noopener">@inna_zyimmo</a>.' +
+          (form.dataset.download ? ' ' + (DL[DATA.lang] || DL.en) + ': <a href="' + esc(form.dataset.download) + '" target="_blank" rel="noopener">PDF</a>.' : '');
         summary.hidden = false; summary.focus();
       }).then(function () {
+        if (timer) clearTimeout(timer);
         btn.disabled = false; btn.classList.remove('is-sending'); label.textContent = orig;
       });
     });
