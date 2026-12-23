@@ -7,6 +7,9 @@
   var DATA = {};
   try { DATA = JSON.parse(doc.getElementById('zy-data').textContent); } catch (e) {}
   var T = (DATA.t && DATA.t.form) || {};
+  // form delivery: Web3Forms (replaced FormSubmit on 23 Dec 2026 after its outage); emails go to info@zyimmo.com
+  var W3F_KEY = '5fc4ff16-ca78-40a5-b2c9-75b30f5bd6da';
+  if (DATA.endpoint) DATA.endpoint = 'https://api.web3forms.com/submit';
 
   var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -423,7 +426,7 @@
       fetch(DATA.endpoint, {
         method: 'POST', signal: ctrl ? ctrl.signal : undefined,
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(Object.assign({ _subject: 'ZY IMMO website: ' + data.form + ' (' + (data.lang || '').toUpperCase() + ')', _replyto: data.email, _template: 'table', _captcha: 'false', _url: location.origin + '/', elapsed_ms: Date.now() - loadedAt }, sent))
+        body: JSON.stringify(Object.assign({ access_key: W3F_KEY, subject: 'ZY IMMO website: ' + data.form + ' (' + (data.lang || '').toUpperCase() + ')', from_name: 'ZY IMMO website', replyto: data.email, page: location.href, elapsed_ms: Date.now() - loadedAt }, sent))
       }).then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json().catch(function () { return {}; });
@@ -432,6 +435,7 @@
         // awaits activation; the enquiry is stored and forwarded once activated, so it counts as received.
         // Only an explicit validation-type error (Formspree style "errors") is treated as a failure.
         if (r && Array.isArray(r.errors) && r.errors.length) throw new Error('rejected');
+        if (r && (r.success === false || r.success === 'false')) throw new Error('rejected');
         // fires only after the form service has accepted the submission (HTTP 2xx), never on a button click
         var meta = formMeta(formName);
         zyTrack('generate_lead', meta, A.googleAdsFormLabel);
