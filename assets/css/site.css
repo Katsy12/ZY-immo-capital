@@ -845,3 +845,11 @@ p,li{text-wrap:pretty}
 }
 @media (max-width:620px){.zf-path .btn,.zf-cross .btn{width:100%;justify-content:center}}
 body.form-in-view .tg-float{opacity:0;visibility:hidden;pointer-events:none}
+.form-more{border:1px solid var(--field);border-radius:var(--r);padding:0 18px}
+.form-more summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;cursor:pointer;list-style:none;font-weight:500;font-size:.94rem;color:var(--navy)}
+.form-more summary::-webkit-details-marker{display:none}
+.form-more summary small{display:block;margin-top:3px;font-weight:400;font-size:.84rem;color:var(--muted,#5c636b)}
+.form-more summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.form-more .i-plus{flex:none;color:var(--gold-ink);transition:transform .3s var(--ease)}
+.form-more[open] .i-plus{transform:rotate(45deg)}
+.form-more .form-grid{padding:8px 0 20px}
