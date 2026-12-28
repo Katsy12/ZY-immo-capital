@@ -844,3 +844,4 @@ p,li{text-wrap:pretty}
   .zf-cover-sm img{max-width:200px;margin-left:0}
 }
 @media (max-width:620px){.zf-path .btn,.zf-cross .btn{width:100%;justify-content:center}}
+body.form-in-view .tg-float{opacity:0;visibility:hidden;pointer-events:none}

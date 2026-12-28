@@ -107,6 +107,7 @@
     roadmap: ['new_business_setup', 'roadmap_request'],
     'company-support': ['existing_company_support', 'initial_assessment'],
     consultation: [null, 'consultation_request'],
+    'nondom-calc': ['non_dom', 'nondom_calc'],
     contact: [null, 'contact'],
     diagnostic: [null, 'diagnostic']
   };
@@ -338,7 +339,7 @@
 
   function labelFor(form, name) {
     var el = form.querySelector('[name="' + name + '"]'); if (!el) return name;
-    var fs = el.closest('fieldset'); if (fs) return fs.querySelector('legend').textContent.replace('*', '').trim();
+    var fs = el.closest('fieldset'); if (fs) return fs.querySelector('legend').textContent.replace(/\*|\(.*\)/g, '').trim();
     var l = form.querySelector('label[for="' + el.id + '"]');
     return l ? l.textContent.replace(/\*|\(.*\)/g, '').trim() : name;
   }
@@ -362,9 +363,23 @@
     box.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
   }
 
+  /* Forms marked data-measure: "form seen" and "first answer" events (sent only with analytics consent, no personal
+     data), and the floating Telegram button steps aside while the form is on screen. */
+  doc.querySelectorAll('form[data-measure]').forEach(function (form) {
+    var ev = form.dataset.measure, seen = false, started = false, meta = formMeta(form.dataset.form);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) {
+      var on = en[en.length - 1].isIntersecting;
+      doc.body.classList.toggle('form-in-view', on);
+      if (on && !seen && hasConsent()) { seen = true; zyTrack(ev + '_view', meta); }
+    }, { threshold: [0, 0.15, 0.3] }).observe(form.parentNode);
+    form.addEventListener('input', function () { if (!started && hasConsent()) { started = true; zyTrack(ev + '_start', meta); } });
+  });
+
   doc.querySelectorAll('form[data-form]').forEach(function (form) {
     var summary = form.querySelector('.form-summary');
     var btn = form.querySelector('button[type=submit]');
+    var busy = false; // one request at a time, and none after a confirmed one
+    var requestId = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); // same id if the visitor retries
 
     fieldsOf(form).forEach(function (el) {
       var ev = el.tagName === 'FIELDSET' || el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'blur';
@@ -374,6 +389,7 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (busy) return;
       var bad = fieldsOf(form).filter(function (el) { return !validateField(el); });
       if (bad.length) {
         summary.textContent = (T.errors || {}).summary; summary.hidden = false;
@@ -392,12 +408,22 @@
       Object.keys(data).forEach(function (k) {
         var v = data[k], el = form.querySelector('[name="' + k + '"]');
         if (el && el.tagName === 'SELECT' && k !== 'form') { var o = el.querySelector('option[value="' + v + '"]'); if (o && v) v = o.textContent.trim(); }
+        else if (el && el.type === 'checkbox' && el.closest('fieldset')) {
+          v = Array.prototype.map.call(form.querySelectorAll('[name="' + k + '"]:checked'), function (c) { return c.nextElementSibling ? c.nextElementSibling.textContent.trim() : c.value; }).join(', ');
+        }
         else if (el && el.type === 'radio') { var r = form.querySelector('[name="' + k + '"][value="' + v + '"]'); if (r && r.nextElementSibling) v = r.nextElementSibling.textContent.trim(); }
         sent[k] = v;
       });
       var formName = data.form || form.dataset.form || 'contact';
       var leadSrc = window.zyLeadSource ? window.zyLeadSource(formName) : {};
       Object.keys(leadSrc).forEach(function (k) { if (!(k in sent)) sent[k] = leadSrc[k]; });
+      // optional: the answers that qualify the lead go first in the email, exactly as the visitor gave them (no scoring)
+      if (form.dataset.leadSummary) {
+        var NA = form.dataset.leadEmpty || '-';
+        sent = Object.assign({ message: form.dataset.leadSummary.split(',').map(function (k) { return labelFor(form, k) + ': ' + (sent[k] || NA); }).join('\n') }, sent);
+        sent.marketing = sent.marketing || 'no';
+        sent.request_id = requestId;
+      }
       var mailTo = DATA.email || '';
 
       if (!DATA.endpoint) {
@@ -418,7 +444,7 @@
         return;
       }
 
-      btn.disabled = true; btn.classList.add('is-sending');
+      busy = true; btn.disabled = true; btn.classList.add('is-sending');
       var label = btn.querySelector('.btn-label'), orig = label.textContent; label.textContent = T.sending;
       // never leave the visitor waiting: give up after 25 s and show the error with direct contacts
       var ctrl = window.AbortController ? new AbortController() : null;
@@ -426,16 +452,14 @@
       fetch(DATA.endpoint, {
         method: 'POST', signal: ctrl ? ctrl.signal : undefined,
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(Object.assign({ access_key: W3F_KEY, subject: 'ZY IMMO website: ' + data.form + ' (' + (data.lang || '').toUpperCase() + ')', from_name: 'ZY IMMO website', replyto: data.email, page: location.href, elapsed_ms: Date.now() - loadedAt }, sent))
+        body: JSON.stringify(Object.assign({ access_key: W3F_KEY, subject: form.dataset.subject || 'ZY IMMO website: ' + data.form + ' (' + (data.lang || '').toUpperCase() + ')', from_name: 'ZY IMMO website', replyto: data.email, page: location.href, elapsed_ms: Date.now() - loadedAt }, sent))
       }).then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json().catch(function () { return {}; });
       }).then(function (r) {
-        // The service accepted the request (HTTP 2xx). FormSubmit may still answer success:"false" while a form
-        // awaits activation; the enquiry is stored and forwarded once activated, so it counts as received.
-        // Only an explicit validation-type error (Formspree style "errors") is treated as a failure.
-        if (r && Array.isArray(r.errors) && r.errors.length) throw new Error('rejected');
-        if (r && (r.success === false || r.success === 'false')) throw new Error('rejected');
+        // Web3Forms confirms every accepted enquiry with success:true. Anything else (an error, an empty or
+        // unreadable answer) counts as not sent, so the visitor never sees a false confirmation.
+        if (!r || String(r.success) !== 'true') throw new Error('rejected');
         // fires only after the form service has accepted the submission (HTTP 2xx), never on a button click
         var meta = formMeta(formName);
         zyTrack('generate_lead', meta, A.googleAdsFormLabel);
@@ -449,6 +473,7 @@
         }
         showResult(form, '<div class="result-mark">' + checkSvg + '</div><h3>' + esc(form.dataset.successTitle || S.title) + '</h3><p>' + esc(form.dataset.successText || S.text) + '</p>');
       }).catch(function () {
+        busy = false;
         var F = T.failed || {};
         var TG = { en: 'or on Telegram', ru: 'или в Telegram', de: 'oder per Telegram' };
         summary.innerHTML = '<strong>' + esc(F.title) + '.</strong> ' + esc(F.text) + (mailTo ? ' <a href="mailto:' + esc(mailTo) + '">' + esc(mailTo) + '</a>' : '') +
