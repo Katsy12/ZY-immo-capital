@@ -991,9 +991,17 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/insights/cyprus-tax-residency-60-day-rule/"/>
   </url>
   <url>
+    <loc>https://zyimmo.com/en/seafarers/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/seafarers/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/seafarers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/seafarers/"/>
+  </url>
+  <url>
     <loc>https://zyimmo.com/ru/seafarers/</loc>
     <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/seafarers/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/seafarers/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/ru/seafarers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/seafarers/"/>
   </url>
 </urlset>
