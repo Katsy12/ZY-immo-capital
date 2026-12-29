@@ -119,10 +119,7 @@
     if (form.querySelector('[name=website]').value) return; // honeypot
     var r = score();
     var g = function (n) { var el = form.querySelector('[name="' + n + '"]'); return el ? (el.type === 'checkbox' ? (el.checked ? 'yes' : 'no') : el.value.trim()) : ''; };
-    var payload = {
-      _subject: 'ZY IMMO website: structure risk diagnostic (' + (doc.documentElement.lang || 'en').slice(0, 2).toUpperCase() + ') ' + C.bands[r.overall],
-      _replyto: g('email'), _template: 'table', _captcha: 'false',
-      form: 'diagnostic', lang: (doc.documentElement.lang || 'en').slice(0, 2), page: location.href.split('#')[0],
+    var payload = { access_key: '5fc4ff16-ca78-40a5-b2c9-75b30f5bd6da', subject: 'ZY IMMO website: structure risk diagnostic (' + (doc.documentElement.lang || 'en').slice(0, 2).toUpperCase() + ') ' + C.bands[r.overall], from_name: 'ZY IMMO website', replyto: g('email'), form: 'diagnostic', lang: (doc.documentElement.lang || 'en').slice(0, 2), page: location.href.split('#')[0],
       name: g('name'), email: g('email'), country: g('country'), citizenship: g('citizenship'),
       consent: g('consent'), marketing_consent: g('marketing_consent'),
       result_overall: C.bands[r.overall], elapsed_ms: Date.now() - loadedAt
@@ -134,7 +131,7 @@
     btn.disabled = true; label.textContent = M.sending;
     var ctrl = window.AbortController ? new AbortController() : null;
     if (ctrl) setTimeout(function () { ctrl.abort(); }, 25000);
-    fetch(C.endpoint, { method: 'POST', signal: ctrl ? ctrl.signal : undefined, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
+    fetch('https://api.web3forms.com/submit', { method: 'POST', signal: ctrl ? ctrl.signal : undefined, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
       .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json().catch(function () { return {}; }); })
       .then(function () {
         // only after the form service accepted the submission; site.js sends nothing without analytics consent
