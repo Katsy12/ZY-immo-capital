@@ -82,7 +82,7 @@
       '<ul class="dg-zones">' + zones + '</ul>' +
       '<p class="small muted">' + esc(M.disclaimer) + '</p>' +
       (sendFailed ? '<p class="small" style="color:var(--error)">' + esc(M.sendFail) + '</p>' : '') +
-      '<div class="cta-panel" style="margin-top:32px"><div><h2>' + esc(M.next) + '</h2><p>' + esc(M.nextText) + '</p><p class="fee-line fee-line-light"><span class="fee-badge">€450</span> ' + esc(C.cta.fee) + '</p></div>' +
+      '<div class="cta-panel" style="margin-top:32px"><div><h2>' + esc(M.next) + '</h2><p>' + esc(M.nextText) + '</p><p class="fee-line fee-line-light"><span class="fee-badge">€550</span> ' + esc(C.cta.fee) + '</p></div>' +
       '<div class="cta-actions"><a class="btn btn-light" href="' + esc(C.cta.href) + '">' + esc(C.cta.label) + ARROW + '</a>' +
       '<a class="link-light" href="' + esc(C.checklist) + '" target="_blank" rel="noopener">' + esc(M.pdf) + '</a></div></div>';
     root.hidden = true;
