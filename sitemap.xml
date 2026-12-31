@@ -1012,4 +1012,28 @@
     <loc>https://zyimmo.com/ru/founders/</loc>
     <lastmod>2026-12-28</lastmod>
     </url>
+  <url>
+    <loc>https://zyimmo.com/en/insights/cyprus-company-formation-cost/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/insights/cyprus-company-formation-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/insights/cyprus-company-formation-cost/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/insights/cyprus-company-formation-cost/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/insights/cyprus-company-formation-cost/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/ru/insights/cyprus-company-formation-cost/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/insights/cyprus-company-formation-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/insights/cyprus-company-formation-cost/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/insights/cyprus-company-formation-cost/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/insights/cyprus-company-formation-cost/"/>
+  </url>
+  <url>
+    <loc>https://zyimmo.com/de/insights/cyprus-company-formation-cost/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/insights/cyprus-company-formation-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zyimmo.com/ru/insights/cyprus-company-formation-cost/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/insights/cyprus-company-formation-cost/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/insights/cyprus-company-formation-cost/"/>
+  </url>
 </urlset>
