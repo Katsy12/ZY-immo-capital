@@ -1036,4 +1036,10 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://zyimmo.com/de/insights/cyprus-company-formation-cost/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/insights/cyprus-company-formation-cost/"/>
   </url>
+  <url>
+    <loc>https://zyimmo.com/en/uk-guide/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zyimmo.com/en/uk-guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zyimmo.com/en/uk-guide/"/>
+  </url>
 </urlset>
